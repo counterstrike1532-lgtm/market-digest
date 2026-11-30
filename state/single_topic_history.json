@@ -153,5 +153,28 @@
       "French"
     ],
     "headline": "EU Budget Deadlock Threatens Year-End Deal"
+  },
+  {
+    "timestamp": "2026-11-30T15:30:01.701235+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Benchmark",
+      "JGB",
+      "JGBs",
+      "Treasuries"
+    ],
+    "headline": "Institutional Hurdles Block Japan Bond Repatriation"
+  },
+  {
+    "timestamp": "2026-11-30T15:31:05.332529+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Spain",
+      "People",
+      "Party",
+      "Vox",
+      "Congress"
+    ],
+    "headline": "Spain's Political Shift and EU Implications"
   }
 ]
