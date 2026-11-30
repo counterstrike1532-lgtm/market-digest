@@ -31,10 +31,10 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 
 # GEMINI_MODEL можно задать списком через запятую — пробуем по очереди.
 # Актуальные имена для своего ключа: .\run.ps1 models
-_DEFAULT_MODELS = "gemini-3.6-flash,gemini-3.5-flash,gemini-2.5-flash,gemini-3.8-flash,gemini-3.7-flash"
+_DEFAULT_MODELS = "gemini-2.5-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-2.5-flash-lite"
 MODELS = [m.strip() for m in (os.getenv("GEMINI_MODEL") or _DEFAULT_MODELS).split(",") if m.strip()]
-_REQUEST_TIMEOUT = 45    # максимальный таймаут одного HTTP-запроса к Gemini (сек.)
-_RETRY_PAUSE = 3         # короткая пауза перед единственным повтором при 429/500/503/MAX_TOKENS/таймауте (сек.)
+_REQUEST_TIMEOUT = 75    # максимальный таймаут одного HTTP-запроса к Gemini (сек.)
+_RETRY_PAUSE = 3         # короткая пауза перед единственным повтором при HTTP 503 и минутном 429 (сек.)
 
 _requests_made = 0
 _successful_calls = 0    # реально вернувшие пригодный текст
@@ -42,6 +42,7 @@ _quota_refusals = 0      # HTTP 429 с "PerDay" - дневной лимит мо
 _day_exhausted: set[str] = set()   # модели с исчерпанной дневной квотой в этом прогоне
 _last_model: str | None = None     # какая модель ответила на последний успешный _call (T9d)
 _last_rank_degraded = False        # rank() отработал без модели, эвристическим top-N (T13a)
+_last_editor_error: str | None = None  # причина последнего сбоя edit_and_humanize_draft
 
 
 def rank_degraded() -> bool:
@@ -66,6 +67,11 @@ def requests_made() -> int:
     return _requests_made
 
 
+def last_editor_error() -> str | None:
+    """Короткая однострочная причина последнего сбоя edit_and_humanize_draft()."""
+    return _last_editor_error
+
+
 def quota_summary() -> dict:
     """Разбивка для лога: всего HTTP-попыток, сколько из них реально вернули текст,
     сколько получили отказ по дневному лимиту (429 "PerDay")."""
@@ -78,8 +84,9 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
           system_instruction: str | None = None,
           models: list[str] | None = None) -> str:
     """Перебирает модели из models (или MODELS) с быстрым failover:
-    - HTTP 404 / 429 PerDay: мгновенный переход к следующей модели без ожидания.
-    - HTTP 429 (в минуту) / 500 / 503 / MAX_TOKENS / сетевой сбой или таймаут (>45с):
+    - HTTP 404 / 429 PerDay / 500 / MAX_TOKENS / ReadTimeout (или сетевой сбой):
+      мгновенный переход к следующей модели без повтора на той же модели.
+    - HTTP 429 (в минуту) и HTTP 503:
       максимум 1 повтор с короткой паузой _RETRY_PAUSE (3 с), затем переход к следующей модели.
     - HTTP 400: упрощает параметры запроса, а не повторяет то же самое.
 
@@ -167,13 +174,18 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                     log.warning("%s: HTTP 429 (в минуту), следующая модель", model)
                     break
 
-                if r.status_code in (500, 503):
-                    last = f"{model}: HTTP {r.status_code}"
+                if r.status_code == 503:
+                    last = f"{model}: HTTP 503"
                     if attempt < retries:
-                        log.warning("%s: HTTP %s, ждём %ss", model, r.status_code, _RETRY_PAUSE)
+                        log.warning("%s: HTTP 503, ждём %ss", model, _RETRY_PAUSE)
                         time.sleep(_RETRY_PAUSE)
                         continue
-                    log.warning("%s: HTTP %s, следующая модель", model, r.status_code)
+                    log.warning("%s: HTTP 503, следующая модель", model)
+                    break
+
+                if r.status_code == 500:
+                    last = f"{model}: HTTP 500"
+                    log.warning("%s: HTTP 500, следующая модель", model)
                     break
 
                 r.raise_for_status()
@@ -181,13 +193,10 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                 text = "".join(x.get("text", "")
                                for x in cand.get("content", {}).get("parts", []))
                 if cand.get("finishReason") == "MAX_TOKENS":
-                    log.warning("%s: ответ обрезан по лимиту токенов", model)
+                    log.warning("%s: ответ обрезан по лимиту токенов — следующая модель", model)
                     if text.strip() and truncated_fallback is None:
                         truncated_fallback = (model, text)
                     last = f"{model}: ответ обрезан (MAX_TOKENS)"
-                    if attempt < retries:
-                        time.sleep(_RETRY_PAUSE)
-                        continue
                     break
                 if text.strip():
                     _successful_calls += 1
@@ -196,12 +205,17 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                     return text
                 last = f"{model}: пустой ответ ({cand.get('finishReason')})"
                 log.warning(last)
+                break
 
+            except requests.exceptions.Timeout as exc:
+                last = f"{model}: ReadTimeout ({_REQUEST_TIMEOUT}s)"
+                log.warning("%s: таймаут (%ss), следующая модель: %s",
+                            model, _REQUEST_TIMEOUT, str(exc)[:160])
+                break
             except Exception as exc:
                 last = f"{model}: {exc}"
-                log.warning("%s попытка %d: %s", model, attempt, str(exc)[:160])
-                if attempt < retries:
-                    time.sleep(_RETRY_PAUSE)
+                log.warning("%s: %s — следующая модель", model, str(exc)[:160])
+                break
 
     if truncated_fallback:
         fb_model, fb_text = truncated_fallback
@@ -220,8 +234,8 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
 
 
 def call_gemini_api(prompt: str, system_instruction: str | None = None,
-                    temperature: float = 0.7, max_tokens: int = 4096) -> str:
-    """Вызов Gemini API через _call с быстрым failover (таймаут 45 с, до 1 повтора на модель)."""
+                    temperature: float = 0.7, max_tokens: int = 16384) -> str:
+    """Вызов Gemini API через _call с быстрым failover (таймаут 75 с, повтор 3 с только на 503/429)."""
     return _call(prompt, temperature=temperature, max_tokens=max_tokens,
                  system_instruction=system_instruction)
 
@@ -1176,6 +1190,8 @@ def prune_digest_bullets(text: str, max_bullets: int = 3) -> str:
 
 
 def edit_and_humanize_draft(raw_draft: str, draft_type: str = "single", context_summary: str = "") -> str:
+    global _last_editor_error
+    _last_editor_error = None
     clean_draft = (raw_draft or "").strip()
     if not clean_draft:
         return ""
@@ -1216,9 +1232,14 @@ Strictly obey word limits ({ '105-115 words' if draft_type == 'single' else '115
             if ok_trunc and ok_len and ok_nums:
                 return edited_text
             else:
-                logger.warning(f"Editor pass validation failed (trunc={ok_trunc}, len={len_msg}, nums={num_msg}), using raw draft with badge")
+                _last_editor_error = f"validation failed (trunc={ok_trunc}, len={len_msg}, nums={num_msg})"
+                logger.warning("Editor pass %s, using raw draft with badge", _last_editor_error)
+        else:
+            _last_editor_error = "пустой ответ модели редактора"
+            logger.warning("Editor pass failed (%s), using raw draft with badge", _last_editor_error)
     except Exception as e:
-        logger.warning(f"Editor pass failed, falling back to raw draft: {e}")
+        _last_editor_error = " ".join(str(e).split())
+        logger.warning("Editor pass failed, falling back to raw draft: %s", _last_editor_error)
     
     return f"{FALLBACK_BADGE}\n\n{clean_draft}" 
 
@@ -1258,8 +1279,10 @@ def judge_draft(text: str) -> dict:
 #  Weekly Phrase Ledger: неблокирующий сборщик подозрительных фраз
 # ------------------------------------------------------------------
 def _pick_fast_model() -> str | None:
-    """Выбирает одну быструю стабильную модель из MODELS для неблокирующих шагов."""
-    for pref in ("gemini-3.6-flash", "gemini-2.5-flash"):
+    """Выбирает облегчённую модель из MODELS для фонового инспектора фраз:
+    исключительно gemini-2.5-flash-lite (если доступна в MODELS, иначе gemini-2.5-flash),
+    чтобы не расходовать дневную квоту основных моделей."""
+    for pref in ("gemini-2.5-flash-lite", "gemini-2.5-flash"):
         if pref in MODELS:
             return pref
     return MODELS[0] if MODELS else None

@@ -550,3 +550,34 @@ def test_hugs_7d_anti_duplicate_draft2(mock_call, tmp_path):
     # День 9 (+8 дней): старая запись про CoreWeave истекла за пределами 7 дней
     recent_after_8d = get_recent_draft2_entities(hours=168, now=t2, path=history_file)
     assert "CoreWeave" not in recent_after_8d
+
+
+def test_hugs_editor_failed_logs_single_line_reason(monkeypatch, caplog):
+    import logging
+    from src.hugs_workflow import humanize_hugs_briefing
+
+    sample_briefing = (
+        "📌 <b>KEY HIGHLIGHTS</b>\n\n"
+        "• Story 1 [Bloomberg]\n\n"
+        "───────────────\n\n"
+        "📝 <b>DRAFT 1 — DIGEST</b> (110-130 words)\n\n"
+        "Raw digest body text.\n\n"
+        "───────────────\n\n"
+        "💡 <b>DRAFT 2 — SINGLE TOPIC</b> (100-120 words)\n\n"
+        "Raw single topic body text.\n"
+    )
+
+    def _fail_503(*a, **kw):
+        raise RuntimeError("Gemini недоступен.\nПоследнее: HTTP 503")
+
+    monkeypatch.setattr(brain, "call_gemini_api", _fail_503)
+    monkeypatch.setattr(brain, "inspect_and_collect_flagged_phrases", lambda *a, **kw: None)
+
+    with caplog.at_level(logging.WARNING):
+        out = humanize_hugs_briefing(sample_briefing)
+
+    assert out.count("[RAW DRAFT: EDITOR FAILED]") == 2
+    d1_logs = [r.getMessage() for r in caplog.records if "Hugs DRAFT 1 EDITOR FAILED" in r.getMessage()]
+    d2_logs = [r.getMessage() for r in caplog.records if "Hugs DRAFT 2 EDITOR FAILED" in r.getMessage()]
+    assert len(d1_logs) == 1 and "\n" not in d1_logs[0] and "HTTP 503" in d1_logs[0]
+    assert len(d2_logs) == 1 and "\n" not in d2_logs[0] and "HTTP 503" in d2_logs[0]

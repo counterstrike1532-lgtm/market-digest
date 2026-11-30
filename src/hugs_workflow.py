@@ -514,8 +514,14 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
         raw_d1 = m1.group(2).strip()
         if raw_d1:
             raw_d1 = brain.prune_digest_bullets(raw_d1, max_bullets=3)
-            edited_d1 = brain.edit_and_humanize_draft(raw_d1, draft_type="digest")
+            try:
+                edited_d1 = brain.edit_and_humanize_draft(raw_d1, draft_type="digest")
+                d1_err = brain.last_editor_error()
+            except Exception as exc:
+                edited_d1 = f"{brain.FALLBACK_BADGE}\n\n{raw_d1}"
+                d1_err = " ".join(str(exc).split())
             if brain.FALLBACK_BADGE in edited_d1:
+                log.warning("Hugs DRAFT 1 EDITOR FAILED: %s", d1_err or "неизвестная ошибка редактора")
                 clean_body = edited_d1.replace(brain.FALLBACK_BADGE, "").strip()
                 header = m1.group(1).rstrip("\n") + badge + "\n\n"
                 text = text[:m1.start(1)] + header + clean_body + "\n\n" + text[m1.end(2):]
@@ -535,8 +541,14 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
     if m2:
         raw_d2 = m2.group(2).strip()
         if raw_d2:
-            edited_d2 = brain.edit_and_humanize_draft(raw_d2, draft_type="single")
+            try:
+                edited_d2 = brain.edit_and_humanize_draft(raw_d2, draft_type="single")
+                d2_err = brain.last_editor_error()
+            except Exception as exc:
+                edited_d2 = f"{brain.FALLBACK_BADGE}\n\n{raw_d2}"
+                d2_err = " ".join(str(exc).split())
             if brain.FALLBACK_BADGE in edited_d2:
+                log.warning("Hugs DRAFT 2 EDITOR FAILED: %s", d2_err or "неизвестная ошибка редактора")
                 clean_body = edited_d2.replace(brain.FALLBACK_BADGE, "").strip()
                 header = m2.group(1).rstrip("\n") + badge + "\n\n"
                 text = text[:m2.start(1)] + header + clean_body + ("\n" if not clean_body.endswith("\n") else "") + text[m2.end(2):]

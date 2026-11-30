@@ -375,20 +375,30 @@ def process_newsletter(
     headline, raw_body, _figures_raw = parse_stage1_output(stage1_raw)
 
     editor_failed = False
+    editor_err: str | None = None
     try:
         edited = brain.edit_and_humanize_draft(raw_body, draft_type="single")
         if brain.FALLBACK_BADGE in edited:
             editor_failed = True
+            editor_err = brain.last_editor_error() or "FALLBACK_BADGE"
             final_body = edited.replace(brain.FALLBACK_BADGE, "").strip() or raw_body
         elif edited and edited.strip():
             final_body = edited.strip()
         else:
             editor_failed = True
+            editor_err = brain.last_editor_error() or "пустой ответ модели редактора"
             final_body = raw_body
     except Exception as exc:
-        log.warning("FT Stage 2 (Editor) упал: %s", exc)
         editor_failed = True
+        editor_err = " ".join(str(exc).split())
         final_body = raw_body
+
+    if editor_failed:
+        log.warning(
+            "FT Stage 2 EDITOR FAILED (%s): %s",
+            newsletter.newsletter_name,
+            editor_err or "неизвестная ошибка редактора",
+        )
 
     verify_footer = verify_ft_draft(
         final_body,

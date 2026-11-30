@@ -35,6 +35,7 @@ def _reset_brain_state(monkeypatch):
     monkeypatch.setattr(brain, "_quota_refusals", 0)
     monkeypatch.setattr(brain, "_day_exhausted", set())
     monkeypatch.setattr(brain, "_last_rank_degraded", False)
+    monkeypatch.setattr(brain, "_last_editor_error", None)
     monkeypatch.setenv("GEMINI_API_KEY", "fake-key-for-tests")
     monkeypatch.setenv("NEWSBOT_ALLOW_LIVE", "1")
     monkeypatch.setattr(brain.time, "sleep", lambda *_a, **_k: None)
@@ -704,19 +705,27 @@ def test_brain_draft_7d_company_anti_duplicate_shared_registry(monkeypatch, tmp_
 
 # ---------------------------------------------------------------- быстрый failover моделей Gemini
 
-def test_default_models_prefers_stable_36_first():
-    assert brain._DEFAULT_MODELS.split(",")[0] == "gemini-3.6-flash"
+def test_default_models_prefers_25_flash_first_and_excludes_overloaded():
+    models = brain._DEFAULT_MODELS.split(",")
+    assert models == [
+        "gemini-2.5-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+        "gemini-2.5-flash-lite",
+    ]
+    assert "gemini-3.8-flash" not in models
+    assert "gemini-3.7-flash" not in models
 
 
 def test_call_404_switches_model_instantly(monkeypatch):
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.8-flash", "gemini-3.6-flash"])
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash", "gemini-3.6-flash"])
     sleeps = []
     monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
     urls = []
 
     def fake_post(url, **kw):
         urls.append(url)
-        if "gemini-3.8-flash" in url:
+        if "gemini-2.5-flash" in url:
             return FakeResponse(404)
         return _ok("ok")
 
@@ -728,13 +737,13 @@ def test_call_404_switches_model_instantly(monkeypatch):
 
 
 def test_call_503_one_short_retry_then_next_model(monkeypatch):
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.8-flash", "gemini-3.6-flash"])
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash", "gemini-3.6-flash"])
     sleeps = []
     monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
     first_posts = []
 
     def fake_post(url, **kw):
-        if "gemini-3.8-flash" in url:
+        if "gemini-2.5-flash" in url:
             first_posts.append(url)
             return FakeResponse(503, text="service unavailable")
         return _ok("from second model")
@@ -744,11 +753,53 @@ def test_call_503_one_short_retry_then_next_model(monkeypatch):
     assert result == "from second model"
     assert len(first_posts) == 2
     assert len(sleeps) == 1
-    assert sleeps[0] <= 4
+    assert sleeps[0] == 3
 
 
-def test_call_uses_request_timeout_at_most_45s(monkeypatch):
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.6-flash"])
+def test_call_429_per_minute_one_short_retry_then_next_model(monkeypatch):
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash", "gemini-3.6-flash"])
+    sleeps = []
+    monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
+    first_posts = []
+
+    def fake_post(url, **kw):
+        if "gemini-2.5-flash" in url:
+            first_posts.append(url)
+            return FakeResponse(429, text='{"error": {"quotaId": "PerMinute"}}')
+        return _ok("from second model")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    result = brain._call("prompt")
+    assert result == "from second model"
+    assert len(first_posts) == 2
+    assert sleeps == [3]
+
+
+def test_call_read_timeout_switches_model_without_retry(monkeypatch):
+    import requests as req
+
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash", "gemini-3.6-flash"])
+    sleeps = []
+    monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
+    urls = []
+
+    def fake_post(url, **kw):
+        urls.append(url)
+        if "gemini-2.5-flash" in url:
+            raise req.exceptions.ReadTimeout("HTTPSConnectionPool: Read timed out. (read timeout=75)")
+        return _ok("from backup model")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    result = brain._call("prompt")
+    assert result == "from backup model"
+    assert sleeps == []
+    assert len(urls) == 2
+    assert "gemini-2.5-flash" in urls[0]
+    assert "gemini-3.6-flash" in urls[1]
+
+
+def test_call_uses_request_timeout_75s(monkeypatch):
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash"])
     timeouts = []
 
     def fake_post(url, **kw):
@@ -757,17 +808,17 @@ def test_call_uses_request_timeout_at_most_45s(monkeypatch):
 
     monkeypatch.setattr(brain.requests, "post", fake_post)
     assert brain._call("prompt") == "ok"
-    assert timeouts == [brain._REQUEST_TIMEOUT]
-    assert timeouts[0] <= 45
+    assert brain._REQUEST_TIMEOUT == 75
+    assert timeouts == [75]
 
 
 def test_call_max_tokens_moves_to_next_model(monkeypatch):
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.8-flash", "gemini-3.6-flash"])
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash", "gemini-3.6-flash"])
     sleeps = []
     monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
 
     def fake_post(url, **kw):
-        if "gemini-3.8-flash" in url:
+        if "gemini-2.5-flash" in url:
             return FakeResponse(200, json_data={"candidates": [
                 {"content": {"parts": [{"text": "cut"}]}, "finishReason": "MAX_TOKENS"}
             ]})
@@ -776,10 +827,11 @@ def test_call_max_tokens_moves_to_next_model(monkeypatch):
     monkeypatch.setattr(brain.requests, "post", fake_post)
     result = brain._call("prompt")
     assert result == "full"
+    assert sleeps == []
 
 
 def test_call_all_truncated_returns_truncated_text(monkeypatch):
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.8-flash"])
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash"])
     sleeps = []
     monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
 
@@ -791,11 +843,16 @@ def test_call_all_truncated_returns_truncated_text(monkeypatch):
     monkeypatch.setattr(brain.requests, "post", fake_post)
     result = brain._call("prompt")
     assert result == "cut"
+    assert sleeps == []
 
 
-def test_inspect_uses_single_fast_model_no_chain(monkeypatch, tmp_path):
+def test_inspect_uses_flash_lite_exclusively_without_burning_primary_quota(monkeypatch, tmp_path):
     monkeypatch.setattr(brain, "FLAGGED_PHRASES_PATH", tmp_path / "flagged_phrases.json")
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"])
+    monkeypatch.setattr(
+        brain,
+        "MODELS",
+        ["gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite"],
+    )
     sleeps = []
     monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
     urls = []
@@ -807,5 +864,59 @@ def test_inspect_uses_single_fast_model_no_chain(monkeypatch, tmp_path):
     monkeypatch.setattr(brain.requests, "post", fake_post)
     brain.inspect_and_collect_flagged_phrases("Some draft text", "t")
     assert len(urls) == 1
-    assert "gemini-3.6-flash" in urls[0]
+    assert "gemini-2.5-flash-lite:" in urls[0]
+    assert "gemini-3.6-flash" not in urls[0]
     assert sleeps == []
+
+
+def test_inspect_falls_back_to_25_flash_only_when_lite_not_in_models(monkeypatch, tmp_path):
+    monkeypatch.setattr(brain, "FLAGGED_PHRASES_PATH", tmp_path / "flagged_phrases.json")
+    monkeypatch.setattr(brain, "MODELS", ["gemini-3.6-flash", "gemini-2.5-flash"])
+    sleeps = []
+    monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
+    urls = []
+
+    def fake_post(url, **kw):
+        urls.append(url)
+        return FakeResponse(503, text="overloaded")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    brain.inspect_and_collect_flagged_phrases("Some draft text", "t")
+    assert len(urls) == 1
+    assert "gemini-2.5-flash:" in urls[0]
+    assert sleeps == []
+
+
+def test_workflows_audit_cron_permissions_model_and_staggering():
+    import yaml
+
+    wf_dir = Path(".github/workflows")
+    expected_files = ("hugs_digest.yml", "digest.yml", "ft_digest.yml")
+    minutes_from_midnight = []
+
+    for fname in expected_files:
+        wf_path = wf_dir / fname
+        assert wf_path.exists(), f"{fname} missing"
+        raw_text = wf_path.read_text(encoding="utf-8")
+        data = yaml.safe_load(raw_text)
+
+        # В YAML ключ 'on' парсится как bool True в YAML 1.1 (PyYAML)
+        on_block = data.get("on") or data.get(True)
+        assert on_block and "schedule" in on_block, f"{fname}: missing on.schedule"
+        cron_expr = on_block["schedule"][0]["cron"]
+        parts = cron_expr.split()
+        assert len(parts) == 5, f"{fname}: invalid cron {cron_expr}"
+        minute, hour = int(parts[0]), int(parts[1])
+        assert 0 <= minute <= 59 and 0 <= hour <= 23
+        minutes_from_midnight.append(hour * 60 + minute)
+
+        assert data.get("permissions", {}).get("contents") == "write", (
+            f"{fname}: permissions.contents must be 'write'"
+        )
+        assert "${{ secrets.GEMINI_MODEL }}" in raw_text, (
+            f"{fname}: GEMINI_MODEL secret env missing"
+        )
+
+    minutes_from_midnight.sort()
+    for a, b in zip(minutes_from_midnight, minutes_from_midnight[1:]):
+        assert (b - a) >= 30, f"Workflow schedules too close: {minutes_from_midnight}"

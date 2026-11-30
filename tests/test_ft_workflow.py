@@ -1008,4 +1008,41 @@ def test_defaults_and_inspect_inbox_mode(tmp_path, monkeypatch, capsys):
     assert not mock_send.called
 
 
+def test_ft_editor_failed_logs_single_line_reason(tmp_path, monkeypatch, caplog):
+    nl = ft_imap.FTNewsletter(
+        message_id="<ft-log-err@ft.com>",
+        newsletter_name="Unhedged",
+        subject="Unhedged: Repatriation hurdles",
+        date="2026-11-30T08:00:00+00:00",
+        clean_text=_make_long_ft_body(),
+    )
+    stage1_out = (
+        "HEADLINE: Repatriation hurdles\n"
+        f"BODY:\n{_make_long_ft_body()}\n"
+        "FIGURES: none used"
+    )
+    monkeypatch.setattr(brain, "_call", lambda *a, **kw: stage1_out)
+
+    def _fail_quota(*a, **kw):
+        raise RuntimeError("дневная квота Gemini исчерпана\n429 PerDay")
+
+    monkeypatch.setattr(brain, "call_gemini_api", _fail_quota)
+    monkeypatch.setattr(brain, "inspect_and_collect_flagged_phrases", lambda *a, **kw: None)
+
+    with caplog.at_level(logging.WARNING):
+        res = ft_workflow.process_newsletter(
+            nl,
+            history_path=tmp_path / "hist.json",
+            ledger_path=tmp_path / "ledger.json",
+            dry_run=True,
+        )
+
+    assert res["editor_failed"] is True
+    editor_lines = [r.getMessage() for r in caplog.records if "FT Stage 2 EDITOR FAILED" in r.getMessage()]
+    assert len(editor_lines) == 1
+    assert "\n" not in editor_lines[0]
+    assert "429 PerDay" in editor_lines[0]
+
+
+
 
