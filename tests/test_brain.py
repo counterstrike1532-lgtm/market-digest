@@ -711,7 +711,7 @@ def test_default_models_prefers_25_flash_first_and_excludes_overloaded():
         "gemini-2.5-flash",
         "gemini-3.6-flash",
         "gemini-3.5-flash",
-        "gemini-2.5-flash-lite",
+        "gemini-3.5-flash-lite",
     ]
     assert "gemini-3.8-flash" not in models
     assert "gemini-3.7-flash" not in models
@@ -846,12 +846,12 @@ def test_call_all_truncated_returns_truncated_text(monkeypatch):
     assert sleeps == []
 
 
-def test_inspect_uses_flash_lite_exclusively_without_burning_primary_quota(monkeypatch, tmp_path):
+def test_inspect_uses_35_flash_lite_with_25_flash_lite_reserve_and_retries_1(monkeypatch, tmp_path):
     monkeypatch.setattr(brain, "FLAGGED_PHRASES_PATH", tmp_path / "flagged_phrases.json")
     monkeypatch.setattr(
         brain,
         "MODELS",
-        ["gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite"],
+        ["gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"],
     )
     sleeps = []
     monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
@@ -863,28 +863,30 @@ def test_inspect_uses_flash_lite_exclusively_without_burning_primary_quota(monke
 
     monkeypatch.setattr(brain.requests, "post", fake_post)
     brain.inspect_and_collect_flagged_phrases("Some draft text", "t")
-    assert len(urls) == 1
-    assert "gemini-2.5-flash-lite:" in urls[0]
-    assert "gemini-3.6-flash" not in urls[0]
+    assert len(urls) == 2
+    assert "gemini-3.5-flash-lite:" in urls[0]
+    assert "gemini-2.5-flash-lite:" in urls[1]
+    assert all("gemini-2.5-flash:" not in u and "gemini-3.6-flash:" not in u for u in urls)
     assert sleeps == []
 
 
-def test_inspect_falls_back_to_25_flash_only_when_lite_not_in_models(monkeypatch, tmp_path):
+def test_inspect_succeeds_on_35_flash_lite_in_one_call(monkeypatch, tmp_path):
     monkeypatch.setattr(brain, "FLAGGED_PHRASES_PATH", tmp_path / "flagged_phrases.json")
-    monkeypatch.setattr(brain, "MODELS", ["gemini-3.6-flash", "gemini-2.5-flash"])
-    sleeps = []
-    monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
+    monkeypatch.setattr(
+        brain,
+        "MODELS",
+        ["gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"],
+    )
     urls = []
 
     def fake_post(url, **kw):
         urls.append(url)
-        return FakeResponse(503, text="overloaded")
+        return _ok('["clunky phrase"]')
 
     monkeypatch.setattr(brain.requests, "post", fake_post)
-    brain.inspect_and_collect_flagged_phrases("Some draft text", "t")
+    brain.inspect_and_collect_flagged_phrases("Some draft text with clunky phrase", "t")
     assert len(urls) == 1
-    assert "gemini-2.5-flash:" in urls[0]
-    assert sleeps == []
+    assert "gemini-3.5-flash-lite:" in urls[0]
 
 
 def test_workflows_audit_cron_permissions_model_and_staggering():

@@ -31,7 +31,7 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 
 # GEMINI_MODEL можно задать списком через запятую — пробуем по очереди.
 # Актуальные имена для своего ключа: .\run.ps1 models
-_DEFAULT_MODELS = "gemini-2.5-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-2.5-flash-lite"
+_DEFAULT_MODELS = "gemini-2.5-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite"
 MODELS = [m.strip() for m in (os.getenv("GEMINI_MODEL") or _DEFAULT_MODELS).split(",") if m.strip()]
 _REQUEST_TIMEOUT = 75    # максимальный таймаут одного HTTP-запроса к Gemini (сек.)
 _RETRY_PAUSE = 3         # короткая пауза перед единственным повтором при HTTP 503 и минутном 429 (сек.)
@@ -1278,14 +1278,12 @@ def judge_draft(text: str) -> dict:
 # ------------------------------------------------------------------
 #  Weekly Phrase Ledger: неблокирующий сборщик подозрительных фраз
 # ------------------------------------------------------------------
+_INSPECTOR_MODELS = ("gemini-3.5-flash-lite", "gemini-2.5-flash-lite")
+
+
 def _pick_fast_model() -> str | None:
-    """Выбирает облегчённую модель из MODELS для фонового инспектора фраз:
-    исключительно gemini-2.5-flash-lite (если доступна в MODELS, иначе gemini-2.5-flash),
-    чтобы не расходовать дневную квоту основных моделей."""
-    for pref in ("gemini-2.5-flash-lite", "gemini-2.5-flash"):
-        if pref in MODELS:
-            return pref
-    return MODELS[0] if MODELS else None
+    """Возвращает основную облегчённую модель инспектора фраз."""
+    return _INSPECTOR_MODELS[0] if MODELS else None
 
 
 def inspect_and_collect_flagged_phrases(draft_text: str, draft_title: str) -> None:
@@ -1300,8 +1298,7 @@ def inspect_and_collect_flagged_phrases(draft_text: str, draft_title: str) -> No
     if not clean_text:
         return
 
-    fast = _pick_fast_model()
-    if fast is None:
+    if not MODELS:
         logger.warning("Weekly Phrase Ledger: список MODELS пуст, пропускаю проверку")
         return
 
@@ -1313,7 +1310,7 @@ def inspect_and_collect_flagged_phrases(draft_text: str, draft_title: str) -> No
             f"DRAFT:\n{clean_text}"
         )
         raw = _call(prompt, as_json=True, temperature=0.1, max_tokens=1024,
-                    no_thinking=True, retries=1, models=[fast])
+                    no_thinking=True, retries=1, models=list(_INSPECTOR_MODELS))
         parsed = _parse_json(raw)
         if not isinstance(parsed, list):
             logger.warning("inspect_and_collect_flagged_phrases: ожидался JSON-список, получено: %s", type(parsed))
