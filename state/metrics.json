@@ -1,34 +1,5 @@
 [
 {
-"date": "2026-09-02T09:39:02.453876+00:00",
-"collected": 198,
-"after_dedup": 198,
-"after_freshness": 198,
-"prefiltered": 100,
-"ranked": 7,
-"drafted": 2,
-"verdicts": {
-"POST": 1,
-"MAYBE": 1,
-"SKIP": 0
-},
-"figures": {
-"found": 2,
-"not_found": 1,
-"mismatch": 1,
-"unparsed": 0,
-"no_source": 0
-},
-"gemini_successful": 3,
-"gemini_quota_refused": 0,
-"draft_model": "gemini-3.5-flash",
-"market_source": {
-"WIG20 TR (ETF)": "yfinance",
-"sp500": "yfinance",
-"nasdaq": "yfinance"
-}
-},
-{
 "date": "2026-09-03T10:01:53.217112+00:00",
 "collected": 189,
 "after_dedup": 188,
@@ -1703,6 +1674,35 @@
 },
 "gemini_successful": 5,
 "gemini_quota_refused": 0,
+"draft_model": "gemini-2.5-flash",
+"market_source": {
+"WIG20 TR (ETF)": "yfinance",
+"sp500": "yfinance",
+"nasdaq": "yfinance"
+}
+},
+{
+"date": "2026-12-01T13:57:17.422123+00:00",
+"collected": 180,
+"after_dedup": 179,
+"after_freshness": 179,
+"prefiltered": 100,
+"ranked": 8,
+"drafted": 2,
+"verdicts": {
+"POST": 0,
+"MAYBE": 2,
+"SKIP": 0
+},
+"figures": {
+"found": 9,
+"not_found": 2,
+"mismatch": 0,
+"unparsed": 2,
+"no_source": 0
+},
+"gemini_successful": 5,
+"gemini_quota_refused": 1,
 "draft_model": "gemini-2.5-flash",
 "market_source": {
 "WIG20 TR (ETF)": "yfinance",
