@@ -70,5 +70,13 @@
     "value": "100",
     "numeric_value": 100.0,
     "date": "2026-11-27"
+  },
+  {
+    "entity": "Paradox",
+    "metric": "capex",
+    "period": "",
+    "value": "$900 billion",
+    "numeric_value": 900000000000.0,
+    "date": "2026-12-01"
   }
 ]

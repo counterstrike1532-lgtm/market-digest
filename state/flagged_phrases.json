@@ -65,5 +65,29 @@
       "military-industrial complex (VPK)"
     ],
     "context_snippet": "Russia’s State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings, a move impacting 70 million citizens without their consent.\n\nHalf of these funds will be directed to a state fund with the right to purchase shares in defense enterprises. The remaining 3.6 trillion..."
+  },
+  {
+    "date": "2026-12-01",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Capital deployment is diverging",
+      "bypassing citizen consent",
+      "scaling weapons manufacturing",
+      "AI Capex Efficiency",
+      "return on $900 billion in AI capex",
+      "diverging capital priorities",
+      "re-evaluation of investment efficiency"
+    ],
+    "context_snippet": "Capital deployment is diverging, with states directing funds to defense while private AI investment faces efficiency questions:\n\n1.  **Forced Pension Reallocation:** Russia's Duma approved converting 6.6 trillion rubles of pension savings into a long-term program. Half will finance the military-indu..."
+  },
+  {
+    "date": "2026-12-01",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "aims to finance the military-industrial complex without their consent",
+      "This forced reallocation bypasses market mechanisms",
+      "exposes pension holders to higher risk and lower transparency"
+    ],
+    "context_snippet": "Russia's State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings into a long-term savings program. This move, affecting 70 million citizens, aims to finance the military-industrial complex without their consent.\n\nHalf of this sum will go to a state fund, enabling..."
   }
 ]

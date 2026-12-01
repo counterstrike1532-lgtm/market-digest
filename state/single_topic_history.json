@@ -1,48 +1,5 @@
 [
   {
-    "timestamp": "2026-11-24T19:46:07.642968+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Asian",
-      "South",
-      "Korea",
-      "Japan",
-      "Reserve"
-    ],
-    "headline": "Macro Drag and Decelerating Capex Challenge Equity Valuations"
-  },
-  {
-    "timestamp": "2026-11-24T19:47:01.737313+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Nvidia",
-      "Jensen",
-      "Huang",
-      "CEO",
-      "President"
-    ],
-    "headline": "Nvidia's Governance, Political Lobbying, and Market Reaction"
-  },
-  {
-    "timestamp": "2026-11-24T19:47:50.591874+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Brent",
-      "Gulf",
-      "North"
-    ],
-    "headline": "Crude Balance Hides Refined Product Price Divergence"
-  },
-  {
-    "timestamp": "2026-11-24T19:48:19.473667+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Bruegel",
-      "Europe"
-    ],
-    "headline": "EU AI Gains: Single Market Leverage Needed"
-  },
-  {
     "timestamp": "2026-11-25T18:47:44.041643+00:00",
     "pipeline": "ft",
     "entities": [
@@ -168,5 +125,17 @@
       "VPK"
     ],
     "headline": "Russia’s State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings, a move impacting 70 million citizens without their consent."
+  },
+  {
+    "timestamp": "2026-12-01T22:32:11.998950+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Russia",
+      "State",
+      "Duma",
+      "United",
+      "Aircraft"
+    ],
+    "headline": "Russia's State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings into a long-term savings program."
   }
 ]
