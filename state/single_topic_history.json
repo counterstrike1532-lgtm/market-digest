@@ -1,24 +1,5 @@
 [
   {
-    "timestamp": "2026-11-23T20:31:21.895607+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Looking",
-      "Broadcom",
-      "Nvidia",
-      "Micron"
-    ],
-    "headline": "Semiconductor Valuation Traps in Peak Earnings Cycles"
-  },
-  {
-    "timestamp": "2026-11-23T20:32:08.346794+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Parliament"
-    ],
-    "headline": "EU Budget: €1.58tn Proposal Faces Allocation Conflict"
-  },
-  {
     "timestamp": "2026-11-24T19:46:07.642968+00:00",
     "pipeline": "ft",
     "entities": [
@@ -176,5 +157,16 @@
       "Congress"
     ],
     "headline": "Spain's Political Shift and EU Implications"
+  },
+  {
+    "timestamp": "2026-12-01T13:56:08.130997+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Russia",
+      "State",
+      "Duma",
+      "VPK"
+    ],
+    "headline": "Russia’s State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings, a move impacting 70 million citizens without their consent."
   }
 ]
