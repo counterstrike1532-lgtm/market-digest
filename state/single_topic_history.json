@@ -137,5 +137,47 @@
       "Aircraft"
     ],
     "headline": "Russia's State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings into a long-term savings program."
+  },
+  {
+    "timestamp": "2026-12-02T06:03:10.774221+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Headline",
+      "PCE"
+    ],
+    "headline": "Federal Reserve policy path faces sticky inflation and market valuation pressures"
+  },
+  {
+    "timestamp": "2026-12-02T06:03:14.804556+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "OpenAI",
+      "ChatGPT"
+    ],
+    "headline": "OpenAI faces funding divergence while Anthropic scales up"
+  },
+  {
+    "timestamp": "2026-12-02T06:03:18.899649+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Prada",
+      "Group",
+      "Versace",
+      "Capri",
+      "Holdings"
+    ],
+    "headline": "Prada Group Rebrands to 1913 Group After Versace Acquisition"
+  },
+  {
+    "timestamp": "2026-12-02T06:03:23.846608+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Flash",
+      "Eurozone",
+      "Hernandez",
+      "Cos",
+      "Bank"
+    ],
+    "headline": "ECB Leadership Transition and the Euro Safe Asset Gap"
   }
 ]

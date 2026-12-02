@@ -78,5 +78,29 @@
     "value": "$900 billion",
     "numeric_value": 900000000000.0,
     "date": "2026-12-01"
+  },
+  {
+    "entity": "ChatGPT",
+    "metric": "loss",
+    "period": "quarterly",
+    "value": "13.5 billion",
+    "numeric_value": 13500000000.0,
+    "date": "2026-12-02"
+  },
+  {
+    "entity": "Collective",
+    "metric": "debt",
+    "period": "",
+    "value": "1.6 trillion",
+    "numeric_value": 1600000000000.0,
+    "date": "2026-12-02"
+  },
+  {
+    "entity": "Spain",
+    "metric": "debt",
+    "period": "",
+    "value": "32 trillion",
+    "numeric_value": 32000000000000.0,
+    "date": "2026-12-02"
   }
 ]
