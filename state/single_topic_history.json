@@ -146,5 +146,47 @@
       "Yields"
     ],
     "headline": "Yields on ten-year U.S."
+  },
+  {
+    "timestamp": "2026-12-03T10:33:59.869591+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Chicago",
+      "Fed",
+      "Conditions",
+      "Index",
+      "Reserve"
+    ],
+    "headline": "Assessing US Financial Conditions and Corporate Credit Distress"
+  },
+  {
+    "timestamp": "2026-12-03T10:34:15.659448+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Looking",
+      "Berkshire",
+      "Hathaway"
+    ],
+    "headline": "Berkshire Hathaway performance convergence with index returns"
+  },
+  {
+    "timestamp": "2026-12-03T10:34:37.926909+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Warren",
+      "Buffett",
+      "Geico",
+      "BNSF",
+      "Greg"
+    ],
+    "headline": "Greg Abel faces Berkshire Hathaway capital allocation test post Buffett"
+  },
+  {
+    "timestamp": "2026-12-03T10:34:54.680079+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Vistry"
+    ],
+    "headline": "Vistry Capital Raise Amid UK Housebuilder Plunge"
   }
 ]

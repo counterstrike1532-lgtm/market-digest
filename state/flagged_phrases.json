@@ -157,5 +157,39 @@
       "sustained shift in yield baselines"
     ],
     "context_snippet": "Yields on ten-year U.S. Treasury bonds have pushed back above 5%, directly increasing the cost of capital for high-multiple growth equities.\n\nThis rising rate environment places immediate pressure on forward valuation multiples, particularly as long-duration assets compete with risk-free yields. Tec..."
+  },
+  {
+    "date": "2026-12-03",
+    "draft_title": "FT PREMIUM · Unhedged",
+    "flagged_phrases": [
+      "accumulating beneath the surface",
+      "underperformed materially",
+      "heavy issuance volumes",
+      "technical headwinds",
+      "hurdle rate"
+    ],
+    "context_snippet": "The Chicago Fed National Financial Conditions Index shows policy remains loose by historical averages despite recent market volatility. Aggregate measures miss specific credit strains accumulating beneath the surface.\n\nHyperscaler debt underperformed materially over the 2025 to 2026 period due to he..."
+  },
+  {
+    "date": "2026-12-03",
+    "draft_title": "FT PREMIUM · Unhedged",
+    "flagged_phrases": [
+      "alters return dynamics entirely",
+      "generating alpha becomes exceptionally difficult",
+      "active alpha generator",
+      "The financial profile resembles market returns closely"
+    ],
+    "context_snippet": "Looking at Berkshire Hathaway over the past two decades, the scale of assets under management alters return dynamics entirely. Over the past 20 years, Berkshire outperformed the S&P 500 by 27 basis points a year. Over the past decade, it underperformed it by 89 basis points a year. \n\nThis shift high..."
+  },
+  {
+    "date": "2026-12-03",
+    "draft_title": "FT PREMIUM · Lex",
+    "flagged_phrases": [
+      "equity valuation plunge by 75 percent",
+      "repair operational holes",
+      "weighing whether to commit new funds against cheaper sector alternatives",
+      "Capital allocation priorities shift rapidly under such pressure"
+    ],
+    "context_snippet": "UK housebuilder Vistry recently watched its equity valuation plunge by 75 percent. Management now states the business requires 500 million pounds of fresh capital to repair operational holes. \n\nThis leaves portfolio managers weighing whether to commit new funds against cheaper sector alternatives. W..."
   }
 ]
