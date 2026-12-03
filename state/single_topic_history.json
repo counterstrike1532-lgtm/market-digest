@@ -1,46 +1,5 @@
 [
   {
-    "timestamp": "2026-11-25T18:47:44.041643+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Nifty",
-      "India",
-      "Bank"
-    ],
-    "headline": "India's AI Deployment Strategy: Nifty 50's Growth Path"
-  },
-  {
-    "timestamp": "2026-11-25T18:48:04.082429+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "SpaceX",
-      "Tesla",
-      "Elon",
-      "Musk",
-      "CEO"
-    ],
-    "headline": "SpaceX Tesla $3.5tn Merger Governance Challenges"
-  },
-  {
-    "timestamp": "2026-11-25T18:48:27.912516+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Anthropic"
-    ],
-    "headline": "Anthropic's $1.1 Trillion Spending Commitment Looms"
-  },
-  {
-    "timestamp": "2026-11-25T18:48:56.561241+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "DiversifyEU",
-      "Brussels",
-      "China",
-      "Beijing"
-    ],
-    "headline": "EU Trade Tools Reshape China Supply Chains"
-  },
-  {
     "timestamp": "2026-11-26T18:36:38.375352+00:00",
     "pipeline": "ft",
     "entities": [
@@ -179,5 +138,13 @@
       "Bank"
     ],
     "headline": "ECB Leadership Transition and the Euro Safe Asset Gap"
+  },
+  {
+    "timestamp": "2026-12-03T03:43:58.252809+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Yields"
+    ],
+    "headline": "Yields on ten-year U.S."
   }
 ]
