@@ -1,25 +1,5 @@
 [
   {
-    "timestamp": "2026-11-26T18:36:38.375352+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "CAPE"
-    ],
-    "headline": "S&P 500 Earnings Bubble vs. Valuation Perception"
-  },
-  {
-    "timestamp": "2026-11-26T18:37:28.595473+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Court",
-      "Justice",
-      "Commission",
-      "Citizens",
-      "Initiative"
-    ],
-    "headline": "ECJ Ruling Forces Farm Capex Shift"
-  },
-  {
     "timestamp": "2026-11-27T18:25:35.281661+00:00",
     "pipeline": "ft",
     "entities": [
@@ -188,5 +168,17 @@
       "Vistry"
     ],
     "headline": "Vistry Capital Raise Amid UK Housebuilder Plunge"
+  },
+  {
+    "timestamp": "2026-12-04T05:09:27.103109+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Denmark",
+      "Patriot",
+      "Franco",
+      "Italian",
+      "SAMP"
+    ],
+    "headline": "Denmark shifted its procurement strategy away from American Patriot systems by committing 1.7 billion dollars to Franco-Italian SAMP/T air defense batteries."
   }
 ]
