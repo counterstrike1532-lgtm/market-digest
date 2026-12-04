@@ -180,5 +180,47 @@
       "SAMP"
     ],
     "headline": "Denmark shifted its procurement strategy away from American Patriot systems by committing 1.7 billion dollars to Franco-Italian SAMP/T air defense batteries."
+  },
+  {
+    "timestamp": "2026-12-04T17:18:06.350052+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Indonesia",
+      "MSCI",
+      "Jakarta",
+      "Composite",
+      "Indonesian"
+    ],
+    "headline": "Indonesia Faces $5.6 Billion Passive Outflow Risk"
+  },
+  {
+    "timestamp": "2026-12-04T17:18:28.869806+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "State",
+      "Wall",
+      "Street",
+      "Apollo"
+    ],
+    "headline": "Private equity insurance exposure and regulatory oversight gaps"
+  },
+  {
+    "timestamp": "2026-12-04T17:19:05.660136+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "About",
+      "Union"
+    ],
+    "headline": "European automotive local content rules spark protectionism debate"
+  },
+  {
+    "timestamp": "2026-12-04T17:20:56.613908+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Commission",
+      "Brexit",
+      "EVs"
+    ],
+    "headline": "European automakers face tariff bill under post-Brexit rule delays"
   }
 ]
