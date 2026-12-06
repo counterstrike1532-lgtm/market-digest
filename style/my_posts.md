@@ -25,3 +25,19 @@ The ECB, European Commission, and Fed had already approved the deal. UniCredit n
 The interesting part for the Polish market is how the deal is structured. UniCredit will hold 49.65% of Commerzbank's voting rights, just below the 50% threshold. This gives Andrea Orcel effective control over the bank without automatically triggering a mandatory tender offer for the remaining mBank shares listed on the Warsaw Stock Exchange.
 
 The deal is expected to use 200 to 225 basis points of UniCredit's CET1 capital. I'm interested to see what this means for mBank's future as a listed company and its dividend policy under a new parent.
+
+4.Poland's National Labour Inspectorate (PIP) has begun using its expanded powers to challenge B2B contracts in the IT sector that operate like standard employment relationships.
+
+The focus is no longer on what the contract is called, but on how daily work is organized. In recent guidance, inspectors flagged clauses requiring management approval for a replacement, strict 15-minute response times, paid standby hours, and mandatory use of company equipment. When someone works under direct operational control on the same schedule as staff, the B2B label stops holding up.
+
+For Polish software houses, this carries direct financial consequences. Payments previously treated as flexible contractor fees shift into fixed payroll overhead, alongside potential backdated ZUS social security liabilities.
+
+For staffing-heavy tech firms, widespread reclassification puts pressure on operating margins and valuation multiples.
+
+5.The European Court of Justice ruled on November 26 in Poland's latest WIBOR mortgage case (C-607/25). The decision is relatively positive for Polish banks: the fact that WIBOR has no fixed upper limit does not automatically make variable-rate mortgages unfair.
+
+But there is an important detail. Polish law sets a maximum interest rate that floats with the National Bank of Poland reference rate, calculated as twice the reference rate plus 3.5 percentage points. As a result, the statutory cap moved from 7.2% in 2021 to 20.5% at the peak of the rate-hiking cycle.
+
+Because borrowers faced no fixed ceiling on monthly payments, the ECJ stressed that national courts must verify whether banks properly explained variable-rate risks at signing, including historical rate swings.
+
+For Warsaw-listed banks, this removes the threat of a sudden systemic shock like the Swiss franc saga, but keeps contract-by-contract litigation risk alive.
