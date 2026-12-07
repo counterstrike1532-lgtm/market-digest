@@ -1014,10 +1014,14 @@ def test_workflows_audit_cron_permissions_model_and_staggering():
     import yaml
 
     wf_dir = Path(".github/workflows")
-    expected_files = ("hugs_digest.yml", "digest.yml", "ft_digest.yml")
+    expected_slots = {
+        "hugs_digest.yml": 3,
+        "digest.yml": 3,
+        "ft_digest.yml": 2,
+    }
     minutes_from_midnight = []
 
-    for fname in expected_files:
+    for fname, slot_count in expected_slots.items():
         wf_path = wf_dir / fname
         assert wf_path.exists(), f"{fname} missing"
         raw_text = wf_path.read_text(encoding="utf-8")
@@ -1026,12 +1030,16 @@ def test_workflows_audit_cron_permissions_model_and_staggering():
         # В YAML ключ 'on' парсится как bool True в YAML 1.1 (PyYAML)
         on_block = data.get("on") or data.get(True)
         assert on_block and "schedule" in on_block, f"{fname}: missing on.schedule"
-        cron_expr = on_block["schedule"][0]["cron"]
-        parts = cron_expr.split()
-        assert len(parts) == 5, f"{fname}: invalid cron {cron_expr}"
-        minute, hour = int(parts[0]), int(parts[1])
-        assert 0 <= minute <= 59 and 0 <= hour <= 23
-        minutes_from_midnight.append(hour * 60 + minute)
+        schedules = on_block["schedule"]
+        assert len(schedules) == slot_count, f"{fname}: expected {slot_count} slots, got {len(schedules)}"
+        for entry in schedules:
+            cron_expr = entry["cron"]
+            parts = cron_expr.split()
+            assert len(parts) == 5, f"{fname}: invalid cron {cron_expr}"
+            minute, hour = int(parts[0]), int(parts[1])
+            assert 0 <= minute <= 59 and 0 <= hour <= 23
+            assert parts[4] == "1-5", f"{fname}: expected weekday schedule 1-5, got {cron_expr}"
+            minutes_from_midnight.append(hour * 60 + minute)
 
         assert data.get("permissions", {}).get("contents") == "write", (
             f"{fname}: permissions.contents must be 'write'"

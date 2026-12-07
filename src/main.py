@@ -512,6 +512,46 @@ def build_message(selected, data, drafts) -> str:
     return "\n\n".join(sections)
 
 
+def _warsaw_tz():
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo("Europe/Warsaw")
+    except Exception:
+        return timezone(timedelta(hours=1))
+
+
+def already_sent_with_drafts_today(
+    metrics_path: pathlib.Path | None = None,
+    now: datetime | None = None,
+) -> bool:
+    """True, если за текущую дату (Europe/Warsaw) в metrics.json уже есть
+    успешный выпуск news digest с готовыми черновиками (drafted > 0)."""
+    path = metrics_path if metrics_path is not None else METRICS
+    tz = _warsaw_tz()
+    today_warsaw = (now or datetime.now(timezone.utc)).astimezone(tz).date()
+    for rec in metrics.load(path):
+        if not isinstance(rec, dict):
+            continue
+        try:
+            drafted = int(rec.get("drafted") or 0)
+        except (TypeError, ValueError):
+            continue
+        if drafted <= 0:
+            continue
+        raw_date = rec.get("date")
+        if not raw_date:
+            continue
+        try:
+            ts = datetime.fromisoformat(str(raw_date))
+        except ValueError:
+            continue
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        if ts.astimezone(tz).date() == today_warsaw:
+            return True
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true", help="не отправлять в Телегу, печатать в консоль")
@@ -522,7 +562,18 @@ def main() -> int:
     ap.add_argument("--markets", action="store_true",
                     help="рисовать и слать график рынков (T11e: выключен по умолчанию, "
                          "цифры остаются в текстовом блоке ЦИФРЫ)")
+    ap.add_argument("--force", action="store_true",
+                    help="игнорировать защиту от повторного schedule-запуска за сегодня")
     args = ap.parse_args()
+
+    if (
+        os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+        and not args.force
+        and already_sent_with_drafts_today()
+    ):
+        log.info("Сегодняшний дайджест с черновиками уже отправлен — "
+                 "пропускаем повторный прогон для экономии квоты")
+        return 0
 
     cfg = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
 

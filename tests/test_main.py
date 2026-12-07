@@ -1138,3 +1138,148 @@ def test_render_draft_message_keeps_editor_failed_badge():
     first = render_draft_message(block, 2).splitlines()[0]
     assert first.startswith("💡 ЧЕРНОВИК 2 — SINGLE TOPIC (3 слов)")
     assert "EDITOR FAILED" in first
+
+
+# ---------------------------------------------------------------- защита от повторного schedule-запуска
+
+def _write_metrics_record(path, *, ts: datetime, drafted: int, draft_model: str | None):
+    record = {
+        "date": ts.isoformat(),
+        "collected": 100,
+        "after_dedup": 100,
+        "after_freshness": 100,
+        "prefiltered": 100,
+        "ranked": 8,
+        "drafted": drafted,
+        "verdicts": {"POST": drafted, "MAYBE": 0, "SKIP": 0},
+        "figures": {"found": 0, "not_found": 0, "mismatch": 0, "unparsed": 0, "no_source": 0},
+        "gemini_successful": 1 if drafted == 0 else 4,
+        "gemini_quota_refused": 0,
+        "draft_model": draft_model,
+        "market_source": {},
+    }
+    path.write_text(json.dumps([record]), encoding="utf-8")
+
+
+def test_schedule_skips_when_today_digest_with_drafts_already_sent(monkeypatch, tmp_path, caplog):
+    import logging
+
+    metrics_path = tmp_path / "metrics.json"
+    _write_metrics_record(
+        metrics_path,
+        ts=datetime.now(timezone.utc),
+        drafted=2,
+        draft_model="gemini-2.5-flash",
+    )
+    monkeypatch.setattr(main, "METRICS", metrics_path)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setattr("sys.argv", ["main.py", "--no-charts"])
+
+    def should_not_run(*a, **kw):
+        raise AssertionError("should not run")
+
+    monkeypatch.setattr(collect, "collect_all", should_not_run)
+    monkeypatch.setattr(brain, "rank", should_not_run)
+    monkeypatch.setattr(brain, "draft", should_not_run)
+
+    with caplog.at_level(logging.INFO):
+        rc = main.main()
+
+    assert rc == 0
+    assert (
+        "Сегодняшний дайджест с черновиками уже отправлен — пропускаем повторный прогон для экономии квоты"
+        in caplog.text
+    )
+
+
+def test_schedule_runs_when_today_previous_run_fell_back_without_drafts(monkeypatch, tmp_path):
+    _stub_common_run(monkeypatch, tmp_path, ["main.py", "--no-charts"])
+    _write_metrics_record(
+        tmp_path / "metrics.json",
+        ts=datetime.now(timezone.utc),
+        drafted=0,
+        draft_model=None,
+    )
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+
+    draft_calls = []
+    monkeypatch.setattr(brain, "draft", lambda *a, **kw: draft_calls.append(1) or _CANNED_DRAFT)
+
+    rc = main.main()
+    assert rc == 0
+    assert len(draft_calls) == 1
+
+
+def test_schedule_force_flag_runs_even_after_successful_today_digest(monkeypatch, tmp_path):
+    _stub_common_run(monkeypatch, tmp_path, ["main.py", "--no-charts", "--force"])
+    _write_metrics_record(
+        tmp_path / "metrics.json",
+        ts=datetime.now(timezone.utc),
+        drafted=2,
+        draft_model="gemini-2.5-flash",
+    )
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+
+    draft_calls = []
+    monkeypatch.setattr(brain, "draft", lambda *a, **kw: draft_calls.append(1) or _CANNED_DRAFT)
+
+    rc = main.main()
+    assert rc == 0
+    assert len(draft_calls) == 1
+
+
+def test_manual_dispatch_and_local_run_bypass_duplicate_guard(monkeypatch, tmp_path):
+    metrics_path = tmp_path / "metrics.json"
+    _write_metrics_record(
+        metrics_path,
+        ts=datetime.now(timezone.utc),
+        drafted=2,
+        draft_model="gemini-2.5-flash",
+    )
+
+    # workflow_dispatch
+    _stub_common_run(monkeypatch, tmp_path, ["main.py", "--no-charts"])
+    _write_metrics_record(
+        metrics_path,
+        ts=datetime.now(timezone.utc),
+        drafted=2,
+        draft_model="gemini-2.5-flash",
+    )
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    draft_calls = []
+    monkeypatch.setattr(brain, "draft", lambda *a, **kw: draft_calls.append(1) or _CANNED_DRAFT)
+    assert main.main() == 0
+    assert len(draft_calls) == 1
+
+    # local run (GITHUB_EVENT_NAME unset)
+    _stub_common_run(monkeypatch, tmp_path, ["main.py", "--no-charts"])
+    _write_metrics_record(
+        metrics_path,
+        ts=datetime.now(timezone.utc),
+        drafted=2,
+        draft_model="gemini-2.5-flash",
+    )
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    draft_calls.clear()
+    monkeypatch.setattr(brain, "draft", lambda *a, **kw: draft_calls.append(1) or _CANNED_DRAFT)
+    assert main.main() == 0
+    assert len(draft_calls) == 1
+
+
+def test_already_sent_with_drafts_today_uses_warsaw_timezone(tmp_path):
+    metrics_path = tmp_path / "metrics.json"
+    # 2026-12-06T23:30:00Z == 2026-12-07 00:30 CET в Europe/Warsaw
+    _write_metrics_record(
+        metrics_path,
+        ts=datetime(2026, 12, 6, 23, 30, 0, tzinfo=timezone.utc),
+        drafted=2,
+        draft_model="gemini-2.5-flash",
+    )
+    assert main.already_sent_with_drafts_today(
+        metrics_path,
+        now=datetime(2026, 12, 7, 11, 47, tzinfo=timezone.utc),
+    ) is True
+    assert main.already_sent_with_drafts_today(
+        metrics_path,
+        now=datetime(2026, 12, 8, 6, 17, tzinfo=timezone.utc),
+    ) is False

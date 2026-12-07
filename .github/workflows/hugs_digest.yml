@@ -2,7 +2,9 @@ name: hugs fund digest
 
 on:
   schedule:
-    - cron: "15 4 * * 1-5"      # 06:15 Варшава летом (UTC+2), 05:15 зимой (UTC+1). Будние дни (пн-пт).
+    - cron: "15 5 * * 1-5"   # 06:15 CET
+    - cron: "15 11 * * 1-5"  # 12:15 CET
+    - cron: "15 15 * * 1-5"  # 16:15 CET
   workflow_dispatch:            # кнопка "Run workflow" для ручного запуска
     inputs:
       hours:

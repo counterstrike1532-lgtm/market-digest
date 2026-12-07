@@ -2,7 +2,8 @@ name: ft premium digest
 
 on:
   schedule:
-    - cron: "30 8 * * 1-5"      # 08:30 UTC / 09:30 CET в будни, после утренних рассылок FT
+    - cron: "30 7 * * 1-5"   # 08:30 CET
+    - cron: "30 12 * * 1-5"  # 13:30 CET
   workflow_dispatch:            # кнопка "Run workflow" для ручного запуска
     inputs:
       hours:
