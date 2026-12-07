@@ -1,28 +1,5 @@
 [
   {
-    "timestamp": "2026-11-30T15:30:01.701235+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Benchmark",
-      "JGB",
-      "JGBs",
-      "Treasuries"
-    ],
-    "headline": "Institutional Hurdles Block Japan Bond Repatriation"
-  },
-  {
-    "timestamp": "2026-11-30T15:31:05.332529+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Spain",
-      "People",
-      "Party",
-      "Vox",
-      "Congress"
-    ],
-    "headline": "Spain's Political Shift and EU Implications"
-  },
-  {
     "timestamp": "2026-12-01T13:56:08.130997+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -201,5 +178,16 @@
       "GLP"
     ],
     "headline": "Hershey is acquiring protein bar maker Built Brands for $2.8 billion in cash, with total payments potentially reaching $3.2 billion based on performance milestones."
+  },
+  {
+    "timestamp": "2026-12-07T21:37:16.496733+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Commission",
+      "Circular",
+      "Economy",
+      "Act"
+    ],
+    "headline": "Brussels drafts recycled content mandates for European public transport procurement"
   }
 ]
