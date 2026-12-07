@@ -1,37 +1,5 @@
 [
   {
-    "timestamp": "2026-11-27T18:25:35.281661+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Miners",
-      "World",
-      "War"
-    ],
-    "headline": "Valuation Gaps and Discount Rates in Mining Capital Allocation"
-  },
-  {
-    "timestamp": "2026-11-27T18:29:35.204734+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Skydance",
-      "Oracle",
-      "Times",
-      "Treasuries"
-    ],
-    "headline": "Oracle and Skydance Debt Expansion Drives Investment Grade Spreads"
-  },
-  {
-    "timestamp": "2026-11-27T18:29:58.657313+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Germany",
-      "Netherlands",
-      "France",
-      "French"
-    ],
-    "headline": "EU Budget Deadlock Threatens Year-End Deal"
-  },
-  {
     "timestamp": "2026-11-30T15:30:01.701235+00:00",
     "pipeline": "ft",
     "entities": [
@@ -222,5 +190,16 @@
       "EVs"
     ],
     "headline": "European automakers face tariff bill under post-Brexit rule delays"
+  },
+  {
+    "timestamp": "2026-12-07T15:08:00.903810+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Hershey",
+      "Built",
+      "Brands",
+      "GLP"
+    ],
+    "headline": "Hershey is acquiring protein bar maker Built Brands for $2.8 billion in cash, with total payments potentially reaching $3.2 billion based on performance milestones."
   }
 ]
