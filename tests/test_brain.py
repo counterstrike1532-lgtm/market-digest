@@ -712,6 +712,7 @@ def test_default_models_prefers_25_flash_first_and_excludes_overloaded():
         "gemini-3.6-flash",
         "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
     ]
     assert "gemini-3.8-flash" not in models
     assert "gemini-3.7-flash" not in models
@@ -844,6 +845,126 @@ def test_call_all_truncated_returns_truncated_text(monkeypatch):
     result = brain._call("prompt")
     assert result == "cut"
     assert sleeps == []
+
+
+def test_call_all_failed_error_includes_per_model_summary(monkeypatch):
+    import requests as req
+
+    monkeypatch.setattr(
+        brain,
+        "MODELS",
+        [
+            "gemini-2.5-flash",
+            "gemini-3.6-flash",
+            "gemini-3.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-2.5-flash-lite",
+        ],
+    )
+
+    def fake_post(url, **kw):
+        if "gemini-2.5-flash-lite:" in url:
+            return FakeResponse(503, text="overloaded")
+        if "gemini-2.5-flash:" in url:
+            return FakeResponse(429, text='{"error": {"quotaId": "PerDay"}}')
+        if "gemini-3.6-flash:" in url:
+            return FakeResponse(503, text="overloaded")
+        if "gemini-3.5-flash-lite:" in url:
+            raise req.exceptions.ReadTimeout("timed out")
+        return FakeResponse(429, text='{"error": {"quotaId": "PerMinute"}}')
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    with pytest.raises(RuntimeError) as exc_info:
+        brain._call("prompt")
+
+    msg = str(exc_info.value)
+    assert (
+        "Gemini недоступен (2.5-flash: 429/day, 3.6-flash: 503, "
+        "3.5-flash: 429, 3.5-flash-lite: timeout, 2.5-flash-lite: 503)"
+    ) in msg
+    assert "Последнее: gemini-2.5-flash-lite: HTTP 503" in msg
+    assert len(msg) <= 200
+
+
+def test_call_503_does_not_blacklist_25_models_across_calls(monkeypatch):
+    monkeypatch.setattr(
+        brain,
+        "MODELS",
+        ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"],
+    )
+    calls = []
+    call_phase = {"second": False}
+
+    def fake_post(url, **kw):
+        calls.append(url)
+        if not call_phase["second"] and "gemini-2.5-flash:" in url:
+            return FakeResponse(503, text="overloaded")
+        if not call_phase["second"] and "gemini-3.5-flash-lite:" in url:
+            return _ok("from 3.5-lite")
+        if call_phase["second"] and "gemini-2.5-flash:" in url:
+            return _ok("from 2.5-flash")
+        raise AssertionError(f"unexpected call: {url}")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    assert brain._call("prompt 1") == "from 3.5-lite"
+    assert "gemini-2.5-flash" not in brain._day_exhausted
+
+    call_phase["second"] = True
+    calls.clear()
+    assert brain._call("prompt 2") == "from 2.5-flash"
+    assert len(calls) == 1
+    assert "gemini-2.5-flash:" in calls[0]
+
+
+def test_call_peak_503_retries_stable_25_reserve_models_before_failing(monkeypatch):
+    monkeypatch.setattr(
+        brain,
+        "MODELS",
+        [
+            "gemini-2.5-flash",
+            "gemini-3.6-flash",
+            "gemini-3.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-2.5-flash-lite",
+        ],
+    )
+    sleeps = []
+    monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
+    counts = {}
+
+    def fake_post(url, **kw):
+        model = url.split("/models/")[1].split(":")[0]
+        counts[model] = counts.get(model, 0) + 1
+        if model == "gemini-2.5-flash-lite" and counts[model] == 3:
+            return _ok("recovered on 2.5-lite")
+        return FakeResponse(503, text="overloaded")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    result = brain._call("prompt")
+    assert result == "recovered on 2.5-lite"
+    assert brain._PEAK_503_RETRY_PAUSE in sleeps
+    assert counts["gemini-2.5-flash"] == 3
+    assert counts["gemini-2.5-flash-lite"] == 3
+    assert brain._day_exhausted == set()
+
+
+def test_call_peak_503_skips_cooldown_when_retries_1(monkeypatch):
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash", "gemini-2.5-flash-lite"])
+    sleeps = []
+    monkeypatch.setattr(brain.time, "sleep", lambda s: sleeps.append(s))
+    urls = []
+
+    def fake_post(url, **kw):
+        urls.append(url)
+        return FakeResponse(503, text="overloaded")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    with pytest.raises(RuntimeError) as exc_info:
+        brain._call("prompt", retries=1)
+
+    assert len(urls) == 2
+    assert sleeps == []
+    assert "2.5-flash: 503, 2.5-flash-lite: 503" in str(exc_info.value)
 
 
 def test_inspect_uses_35_flash_lite_with_25_flash_lite_reserve_and_retries_1(monkeypatch, tmp_path):

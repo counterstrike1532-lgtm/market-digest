@@ -31,10 +31,12 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 
 # GEMINI_MODEL можно задать списком через запятую — пробуем по очереди.
 # Актуальные имена для своего ключа: .\run.ps1 models
-_DEFAULT_MODELS = "gemini-2.5-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite"
+_DEFAULT_MODELS = "gemini-2.5-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-2.5-flash-lite"
 MODELS = [m.strip() for m in (os.getenv("GEMINI_MODEL") or _DEFAULT_MODELS).split(",") if m.strip()]
 _REQUEST_TIMEOUT = 75    # максимальный таймаут одного HTTP-запроса к Gemini (сек.)
 _RETRY_PAUSE = 3         # короткая пауза перед единственным повтором при HTTP 503 и минутном 429 (сек.)
+_STABLE_503_RESERVE_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
+_PEAK_503_RETRY_PAUSE = 8  # доп. пауза перед последним шансом на стабильных 2.5-моделях, если вся цепочка легла по 503
 
 _requests_made = 0
 _successful_calls = 0    # реально вернувшие пригодный текст
@@ -79,6 +81,10 @@ def quota_summary() -> dict:
            "quota_refused": _quota_refusals}
 
 
+def _short_model_name(model: str) -> str:
+    return model.removeprefix("gemini-")
+
+
 def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
           max_tokens: int = 32768, retries: int = 2, no_thinking: bool = False,
           system_instruction: str | None = None,
@@ -88,6 +94,9 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
       мгновенный переход к следующей модели без повтора на той же модели.
     - HTTP 429 (в минуту) и HTTP 503:
       максимум 1 повтор с короткой паузой _RETRY_PAUSE (3 с), затем переход к следующей модели.
+    - Пиковый HTTP 503 по всей цепочке (при retries >= 2):
+      дополнительная пауза _PEAK_503_RETRY_PAUSE (8 с) и последний шанс на стабильных
+      2.5-моделях (_STABLE_503_RESERVE_MODELS), без занесения их в _day_exhausted.
     - HTTP 400: упрощает параметры запроса, а не повторяет то же самое.
 
     no_thinking: у thinking-моделей токены размышлений тратятся из maxOutputTokens,
@@ -103,13 +112,19 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
     key = os.environ["GEMINI_API_KEY"]
     last = "неизвестно"
     model_list = list(models) if models else MODELS
+    model_outcomes: dict[str, str] = {}
+    reserve_503: list[str] = []
     truncated_fallback: tuple[str, str] | None = None
 
-    for model in model_list:
+    def _try_model(model: str, max_attempts: int, record_reserve_503: bool) -> str | None:
+        nonlocal last, truncated_fallback
+        global _requests_made, _successful_calls, _quota_refusals, _last_model
+        short = _short_model_name(model)
         if model in _day_exhausted:
             log.warning("%s: дневная квота уже исчерпана в этом прогоне — пропускаю", model)
             last = f"{model}: дневная квота исчерпана"
-            continue
+            model_outcomes[short] = "429/day"
+            return None
 
         gen: dict = {"temperature": temperature, "maxOutputTokens": max_tokens}
         if as_json:
@@ -118,7 +133,7 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
             gen["thinkingConfig"] = {"thinkingBudget": 0}
 
         attempt = 0
-        while attempt < retries:
+        while attempt < max_attempts:
             attempt += 1
             body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
             if system_instruction:
@@ -131,6 +146,8 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                 _requests_made += 1
 
                 if r.status_code == 404:
+                    last = f"{model}: HTTP 404"
+                    model_outcomes[short] = "404"
                     log.warning("%s: модели нет — следующая", model)
                     break
 
@@ -154,6 +171,7 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                         continue
                     log.warning("%s: 400 без вариантов упрощения. Ответ: %s", model, detail)
                     last = f"{model}: 400 {detail[:120]}"
+                    model_outcomes[short] = "400"
                     break                      # к следующей модели
 
                 if r.status_code == 429:
@@ -163,11 +181,13 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                     if "PerDay" in r.text:
                         log.warning("%s: дневная квота исчерпана, следующая модель", model)
                         last = f"{model}: дневная квота исчерпана"
+                        model_outcomes[short] = "429/day"
                         _quota_refusals += 1
                         _day_exhausted.add(model)
                         break
                     last = f"{model}: HTTP 429"
-                    if attempt < retries:
+                    model_outcomes[short] = "429"
+                    if attempt < max_attempts:
                         log.warning("%s: HTTP 429 (в минуту), ждём %ss", model, _RETRY_PAUSE)
                         time.sleep(_RETRY_PAUSE)
                         continue
@@ -176,15 +196,23 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
 
                 if r.status_code == 503:
                     last = f"{model}: HTTP 503"
-                    if attempt < retries:
+                    model_outcomes[short] = "503"
+                    if attempt < max_attempts:
                         log.warning("%s: HTTP 503, ждём %ss", model, _RETRY_PAUSE)
                         time.sleep(_RETRY_PAUSE)
                         continue
                     log.warning("%s: HTTP 503, следующая модель", model)
+                    if (
+                        record_reserve_503
+                        and model in _STABLE_503_RESERVE_MODELS
+                        and model not in reserve_503
+                    ):
+                        reserve_503.append(model)
                     break
 
                 if r.status_code == 500:
                     last = f"{model}: HTTP 500"
+                    model_outcomes[short] = "500"
                     log.warning("%s: HTTP 500, следующая модель", model)
                     break
 
@@ -197,6 +225,7 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                     if text.strip() and truncated_fallback is None:
                         truncated_fallback = (model, text)
                     last = f"{model}: ответ обрезан (MAX_TOKENS)"
+                    model_outcomes[short] = "MAX_TOKENS"
                     break
                 if text.strip():
                     _successful_calls += 1
@@ -204,18 +233,28 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                     log.info("%s: ответ получен (%d симв.)", model, len(text))
                     return text
                 last = f"{model}: пустой ответ ({cand.get('finishReason')})"
+                model_outcomes[short] = "empty"
                 log.warning(last)
                 break
 
             except requests.exceptions.Timeout as exc:
                 last = f"{model}: ReadTimeout ({_REQUEST_TIMEOUT}s)"
+                model_outcomes[short] = "timeout"
                 log.warning("%s: таймаут (%ss), следующая модель: %s",
                             model, _REQUEST_TIMEOUT, str(exc)[:160])
                 break
             except Exception as exc:
                 last = f"{model}: {exc}"
+                status_code = getattr(getattr(exc, "response", None), "status_code", None)
+                model_outcomes[short] = str(status_code) if status_code else type(exc).__name__
                 log.warning("%s: %s — следующая модель", model, str(exc)[:160])
                 break
+        return None
+
+    for model in model_list:
+        text = _try_model(model, max_attempts=retries, record_reserve_503=True)
+        if text is not None:
+            return text
 
     if truncated_fallback:
         fb_model, fb_text = truncated_fallback
@@ -225,11 +264,34 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
         _last_model = fb_model
         return fb_text
 
+    if retries >= 2 and reserve_503:
+        candidates = [m for m in reserve_503 if m not in _day_exhausted]
+        if candidates:
+            log.warning(
+                "Вся цепочка моделей недоступна (пиковый 503) — пауза %ss и повтор стабильного резерва: %s",
+                _PEAK_503_RETRY_PAUSE, ", ".join(candidates),
+            )
+            time.sleep(_PEAK_503_RETRY_PAUSE)
+            for model in candidates:
+                text = _try_model(model, max_attempts=1, record_reserve_503=False)
+                if text is not None:
+                    return text
+            if truncated_fallback:
+                fb_model, fb_text = truncated_fallback
+                log.warning("Все модели обрезали ответ (MAX_TOKENS) — возвращаю первый обрезанный ответ (%s, %d симв.)",
+                            fb_model, len(fb_text))
+                _successful_calls += 1
+                _last_model = fb_model
+                return fb_text
+
     if model_list and _day_exhausted >= set(model_list):
         raise RuntimeError(
             f"дневная квота Gemini исчерпана на всех моделях ({', '.join(model_list)}). "
             "Free tier сбрасывается около полуночи по тихоокеанскому времени "
             "(~09:00-10:00 UTC) - раньше запросы не пройдут.")
+    if model_outcomes:
+        summary = ", ".join(f"{name}: {code}" for name, code in model_outcomes.items())
+        raise RuntimeError(f"Gemini недоступен ({summary}). Последнее: {last}")
     raise RuntimeError(f"Gemini недоступен. Последнее: {last}")
 
 
