@@ -1,17 +1,5 @@
 [
   {
-    "timestamp": "2026-12-01T22:32:11.998950+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Russia",
-      "State",
-      "Duma",
-      "United",
-      "Aircraft"
-    ],
-    "headline": "Russia's State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings into a long-term savings program."
-  },
-  {
     "timestamp": "2026-12-02T06:03:10.774221+00:00",
     "pipeline": "ft",
     "entities": [
@@ -231,5 +219,16 @@
       "Capital"
     ],
     "headline": "Brighthouse Financial terminated its sale agreement with Aquarian Capital after the prospective buyer failed to confirm full funding for the $70 per share transaction."
+  },
+  {
+    "timestamp": "2026-12-08T23:43:24.352934+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Singapore",
+      "Middle",
+      "Eastern",
+      "Asian"
+    ],
+    "headline": "Singapore Commodity Trade Finance Faces Persistent Bank Retrenchment"
   }
 ]
