@@ -221,5 +221,15 @@
       "Moscow"
     ],
     "headline": "EU Polling Reveals Deep Divergence in Public Sentiment"
+  },
+  {
+    "timestamp": "2026-12-08T22:26:36.792004+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Brighthouse",
+      "Aquarian",
+      "Capital"
+    ],
+    "headline": "Brighthouse Financial terminated its sale agreement with Aquarian Capital after the prospective buyer failed to confirm full funding for the $70 per share transaction."
   }
 ]

@@ -126,5 +126,21 @@
     "value": "2.2%",
     "numeric_value": 2.2,
     "date": "2026-12-08"
+  },
+  {
+    "entity": "Hynix",
+    "metric": "profit",
+    "period": "",
+    "value": "25%",
+    "numeric_value": 25.0,
+    "date": "2026-12-08"
+  },
+  {
+    "entity": "Vernova",
+    "metric": "capex",
+    "period": "",
+    "value": "7%",
+    "numeric_value": 7.0,
+    "date": "2026-12-08"
   }
 ]
