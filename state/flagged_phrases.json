@@ -284,5 +284,39 @@
       "internal cost-reduction measures"
     ],
     "context_snippet": "German automakers Volkswagen, Mercedes-Benz, and BMW posted a combined operating loss of 2.5 billion euros alongside a 5.8% year-over-year revenue decline to 136.4 billion euros in the third quarter of 2026.\n\nThe primary driver was a 36% contraction in unit sales across the Chinese market, which eli..."
+  },
+  {
+    "date": "2026-12-08",
+    "draft_title": "FT PREMIUM · Unhedged",
+    "flagged_phrases": [
+      "wild swings",
+      "equity drawdowns",
+      "opportunity cost of holding non-yielding bullion",
+      "structural price floor"
+    ],
+    "context_snippet": "Gold prices experienced wild swings, surging to a peak of $5,500 an ounce early in the year before sliding below $3,500 in late November.\n\nThe metal currently trades at $3,750 an ounce, leaving spot prices down 12 per cent since January and more than 30 per cent off record highs. Looking at recent l..."
+  },
+  {
+    "date": "2026-12-08",
+    "draft_title": "FT PREMIUM · Due Diligence",
+    "flagged_phrases": [
+      "corporate giant",
+      "under one roof",
+      "killed the transaction"
+    ],
+    "context_snippet": "Deal talks to combine Tesla and SpaceX into a $3.6 trillion corporate giant collapsed after equity valuations diverged sharply following initial public disclosures. \n\nSince October 20, Tesla shares rallied nearly 10 percent while SpaceX shares dropped over 10 percent. Reconciling these diverging mar..."
+  },
+  {
+    "date": "2026-12-08",
+    "draft_title": "FT PREMIUM · Central Banks",
+    "flagged_phrases": [
+      "surged from 1.8% of GDP in the second quarter to 3.1% in the third quarter",
+      "constraining the net real GDP increase to just 0.3%",
+      "after years of steady deflation",
+      "stems from intense domestic demand for specialized chips",
+      "confront renewed goods inflation driven by fierce international competition for electronics",
+      "leaving policymakers tracking whether hardware cost pressures persist"
+    ],
+    "context_snippet": "US spending on data centers and computer equipment surged from 1.8% of GDP in the second quarter to 3.1% in the third quarter.\n\nMost of this capital expenditure went toward imported hardware, constraining the net real GDP increase to just 0.3%. At the same time, supply chain bottlenecks drove US sem..."
   }
 ]

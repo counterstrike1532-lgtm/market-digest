@@ -190,5 +190,36 @@
       "BMW"
     ],
     "headline": "German automakers Volkswagen, Mercedes-Benz, and BMW registered a combined operating loss of 2.5 billion euros alongside a 5.8% year-over-year revenue decline to 136.4 billion euro"
+  },
+  {
+    "timestamp": "2026-12-08T19:41:48.436238+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Gold",
+      "Reserve"
+    ],
+    "headline": "Gold price volatility and margin liquidation dynamics in markets"
+  },
+  {
+    "timestamp": "2026-12-08T19:42:28.793132+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "SpaceX",
+      "Deal",
+      "Tesla"
+    ],
+    "headline": "Valuation divergence halts Tesla and SpaceX merger talks"
+  },
+  {
+    "timestamp": "2026-12-08T19:43:18.983272+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Cluster17",
+      "Union",
+      "Donald",
+      "Trump",
+      "Moscow"
+    ],
+    "headline": "EU Polling Reveals Deep Divergence in Public Sentiment"
   }
 ]
