@@ -1,13 +1,5 @@
 [
   {
-    "entity": "Micron",
-    "metric": "profit",
-    "period": "quarterly",
-    "value": "28",
-    "numeric_value": 28.0,
-    "date": "2026-11-23"
-  },
-  {
     "entity": "Oracle",
     "metric": "debt",
     "period": "",
@@ -86,5 +78,53 @@
     "value": "1",
     "numeric_value": 1.0,
     "date": "2026-12-07"
+  },
+  {
+    "entity": "Samsung",
+    "metric": "profit",
+    "period": "",
+    "value": "25%",
+    "numeric_value": 25.0,
+    "date": "2026-12-08"
+  },
+  {
+    "entity": "German",
+    "metric": "revenue",
+    "period": "quarterly",
+    "value": "136.4 billion",
+    "numeric_value": 136400000000.0,
+    "date": "2026-12-08"
+  },
+  {
+    "entity": "BMW",
+    "metric": "loss",
+    "period": "",
+    "value": "2.5 billion",
+    "numeric_value": 2500000000.0,
+    "date": "2026-12-08"
+  },
+  {
+    "entity": "BMW",
+    "metric": "revenue",
+    "period": "quarterly",
+    "value": "136.4 billion",
+    "numeric_value": 136400000000.0,
+    "date": "2026-12-08"
+  },
+  {
+    "entity": "German",
+    "metric": "revenue",
+    "period": "",
+    "value": "36%",
+    "numeric_value": 36.0,
+    "date": "2026-12-08"
+  },
+  {
+    "entity": "German",
+    "metric": "revenue",
+    "period": "",
+    "value": "2.2%",
+    "numeric_value": 2.2,
+    "date": "2026-12-08"
   }
 ]

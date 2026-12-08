@@ -261,5 +261,28 @@
       "adoption velocity"
     ],
     "context_snippet": "The European Commission is preparing the Circular Economy Act to reshape industrial procurement across member states next week. The upcoming legislation introduces mandatory material standards for heavy public transport assets.\n\nUnder the draft rules, new rolling stock must contain at least 25 perce..."
+  },
+  {
+    "date": "2026-12-08",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "squeezing manufacturing margins across global supply chains"
+    ],
+    "context_snippet": "Escalating memory component costs and stretched consumer hardware budgets are squeezing manufacturing margins across global supply chains:\n\n1. Memory forecast downgrades: Goldman Sachs slashed SK Hynix and Samsung operating profit estimates by 25% for 2028, while Morgan Stanley cut long-term operati..."
+  },
+  {
+    "date": "2026-12-08",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "primary driver",
+      "contraction in unit sales",
+      "legacy original equipment manufacturers",
+      "expanded aggregate revenue",
+      "production footprints",
+      "sharp divergence",
+      "severe margin compression",
+      "internal cost-reduction measures"
+    ],
+    "context_snippet": "German automakers Volkswagen, Mercedes-Benz, and BMW posted a combined operating loss of 2.5 billion euros alongside a 5.8% year-over-year revenue decline to 136.4 billion euros in the third quarter of 2026.\n\nThe primary driver was a 36% contraction in unit sales across the Chinese market, which eli..."
   }
 ]

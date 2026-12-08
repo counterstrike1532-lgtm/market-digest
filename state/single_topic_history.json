@@ -1,16 +1,5 @@
 [
   {
-    "timestamp": "2026-12-01T13:56:08.130997+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Russia",
-      "State",
-      "Duma",
-      "VPK"
-    ],
-    "headline": "Russia’s State Duma approved a bill to automatically transfer 6.6 trillion rubles of pension savings, a move impacting 70 million citizens without their consent."
-  },
-  {
     "timestamp": "2026-12-01T22:32:11.998950+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -189,5 +178,17 @@
       "Act"
     ],
     "headline": "Brussels drafts recycled content mandates for European public transport procurement"
+  },
+  {
+    "timestamp": "2026-12-08T16:37:53.241564+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "German",
+      "Volkswagen",
+      "Mercedes",
+      "Benz",
+      "BMW"
+    ],
+    "headline": "German automakers Volkswagen, Mercedes-Benz, and BMW registered a combined operating loss of 2.5 billion euros alongside a 5.8% year-over-year revenue decline to 136.4 billion euro"
   }
 ]
