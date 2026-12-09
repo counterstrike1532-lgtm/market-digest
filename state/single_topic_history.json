@@ -210,5 +210,43 @@
       "Europe"
     ],
     "headline": "Chinese industrial machinery exports to Germany rose 12.4% over nine months while German inbound shipments fell 12%, reversing historical trade balances."
+  },
+  {
+    "timestamp": "2026-12-09T22:42:57.241049+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "America",
+      "General",
+      "Account"
+    ],
+    "headline": "Fed Reserve Management Pressures and Funding Market Mechanics"
+  },
+  {
+    "timestamp": "2026-12-09T22:43:01.856707+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Moody",
+      "KBRA",
+      "Apollo",
+      "Athene",
+      "GPU"
+    ],
+    "headline": "Private credit ratings face scrutiny over AI infrastructure debt"
+  },
+  {
+    "timestamp": "2026-12-09T22:43:06.891252+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Nvidia"
+    ],
+    "headline": "Nvidia Filing Delay Threatens Market Access and Transparency"
+  },
+  {
+    "timestamp": "2026-12-09T22:43:23.888305+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "DiversifyEU"
+    ],
+    "headline": "Brussels Unveils Trade Defences Amid Surging Chinese Exports"
   }
 ]
