@@ -142,5 +142,13 @@
     "value": "7%",
     "numeric_value": 7.0,
     "date": "2026-12-08"
+  },
+  {
+    "entity": "Micron",
+    "metric": "profit",
+    "period": "",
+    "value": "45%",
+    "numeric_value": 45.0,
+    "date": "2026-12-09"
   }
 ]

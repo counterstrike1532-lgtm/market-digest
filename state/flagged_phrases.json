@@ -328,5 +328,34 @@
       "absorb ongoing advisory expenses"
     ],
     "context_snippet": "Brighthouse Financial terminated its sale agreement with Aquarian Capital after the prospective buyer failed to confirm full funding for the $70 per share transaction. The insurer immediately resumed its search for an alternative buyer to clear the stalled divestment. \n\nThe collapse highlights how r..."
+  },
+  {
+    "date": "2026-12-09",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Slowing infrastructure returns and aggressive capacity expansion are driving sharp downward revisions",
+      "Memory margin compression",
+      "slashed SK Hynix projected operating margins",
+      "Earnings deterioration",
+      "land 45% below consensus as memory pricing cycles turn sharply downward",
+      "Equipment delivery bottlenecks",
+      "structural delays in data center deployment constrain capital expenditure recovery",
+      "threaten to compress valuation multiples"
+    ],
+    "context_snippet": "Slowing infrastructure returns and aggressive capacity expansion are driving sharp downward revisions across semiconductor memory and industrial suppliers:\n\n1. Memory margin compression: Morgan Stanley slashed SK Hynix projected operating margins for 2029 to 2035 down to 28% from 53% amid severe ove..."
+  },
+  {
+    "date": "2026-12-09",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "mounting supply adjustments",
+      "dramatic adjustment",
+      "extreme cyclical volatility",
+      "fab buildouts catch up with demand",
+      "coordinated downward revisions",
+      "severe margin normalization",
+      "capital spending pressures migrate down the value chain"
+    ],
+    "context_snippet": "Morgan Stanley reduced projected operating profitability for SK Hynix across the 2029 to 2035 period from 53% down to 28% amid mounting supply adjustments. \n\nThis dramatic adjustment highlights the extreme cyclical volatility embedded within high-bandwidth memory production as fab buildouts catch up..."
   }
 ]

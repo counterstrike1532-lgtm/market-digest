@@ -230,5 +230,17 @@
       "Asian"
     ],
     "headline": "Singapore Commodity Trade Finance Faces Persistent Bank Retrenchment"
+  },
+  {
+    "timestamp": "2026-12-09T01:19:33.777163+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Morgan",
+      "Stanley",
+      "Hynix",
+      "Sachs",
+      "Samsung"
+    ],
+    "headline": "Morgan Stanley reduced projected operating profitability for SK Hynix across the 2029 to 2035 period from 53% down to 28% amid mounting supply adjustments."
   }
 ]
