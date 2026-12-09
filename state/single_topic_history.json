@@ -1,47 +1,5 @@
 [
   {
-    "timestamp": "2026-12-02T06:03:10.774221+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Headline",
-      "PCE"
-    ],
-    "headline": "Federal Reserve policy path faces sticky inflation and market valuation pressures"
-  },
-  {
-    "timestamp": "2026-12-02T06:03:14.804556+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "OpenAI",
-      "ChatGPT"
-    ],
-    "headline": "OpenAI faces funding divergence while Anthropic scales up"
-  },
-  {
-    "timestamp": "2026-12-02T06:03:18.899649+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Prada",
-      "Group",
-      "Versace",
-      "Capri",
-      "Holdings"
-    ],
-    "headline": "Prada Group Rebrands to 1913 Group After Versace Acquisition"
-  },
-  {
-    "timestamp": "2026-12-02T06:03:23.846608+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Flash",
-      "Eurozone",
-      "Hernandez",
-      "Cos",
-      "Bank"
-    ],
-    "headline": "ECB Leadership Transition and the Euro Safe Asset Gap"
-  },
-  {
     "timestamp": "2026-12-03T03:43:58.252809+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -242,5 +200,15 @@
       "Samsung"
     ],
     "headline": "Morgan Stanley reduced projected operating profitability for SK Hynix across the 2029 to 2035 period from 53% down to 28% amid mounting supply adjustments."
+  },
+  {
+    "timestamp": "2026-12-09T18:53:24.184403+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Germany",
+      "German",
+      "Europe"
+    ],
+    "headline": "Chinese industrial machinery exports to Germany rose 12.4% over nine months while German inbound shipments fell 12%, reversing historical trade balances."
   }
 ]
