@@ -248,5 +248,16 @@
       "DiversifyEU"
     ],
     "headline": "Brussels Unveils Trade Defences Amid Surging Chinese Exports"
+  },
+  {
+    "timestamp": "2026-12-10T01:32:56.120687+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Audi",
+      "Germany",
+      "Mercedes",
+      "Metall"
+    ],
+    "headline": "Audi plans to eliminate up to 12.5 thousand jobs in Germany by the early 2030s and cut working hours by 20% for remaining staff."
   }
 ]
