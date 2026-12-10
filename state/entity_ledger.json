@@ -158,5 +158,21 @@
     "value": "42",
     "numeric_value": 42.0,
     "date": "2026-12-09"
+  },
+  {
+    "entity": "EBI",
+    "metric": "profit",
+    "period": "",
+    "value": "30%",
+    "numeric_value": 30.0,
+    "date": "2026-12-10"
+  },
+  {
+    "entity": "Non",
+    "metric": "debt",
+    "period": "",
+    "value": "41%",
+    "numeric_value": 41.0,
+    "date": "2026-12-10"
   }
 ]

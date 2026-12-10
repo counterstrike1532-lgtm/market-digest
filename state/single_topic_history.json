@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-03T03:43:58.252809+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Yields"
-    ],
-    "headline": "Yields on ten-year U.S."
-  },
-  {
     "timestamp": "2026-12-03T10:33:59.869591+00:00",
     "pipeline": "ft",
     "entities": [
@@ -259,5 +251,14 @@
       "Metall"
     ],
     "headline": "Audi plans to eliminate up to 12.5 thousand jobs in Germany by the early 2030s and cut working hours by 20% for remaining staff."
+  },
+  {
+    "timestamp": "2026-12-10T05:44:11.753942+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "High",
+      "Intelligence"
+    ],
+    "headline": "High borrowing costs and power shortages are forcing a sharp reassessment of capital expenditure across the artificial intelligence sector."
   }
 ]
