@@ -1,47 +1,5 @@
 [
   {
-    "timestamp": "2026-12-03T10:33:59.869591+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Chicago",
-      "Fed",
-      "Conditions",
-      "Index",
-      "Reserve"
-    ],
-    "headline": "Assessing US Financial Conditions and Corporate Credit Distress"
-  },
-  {
-    "timestamp": "2026-12-03T10:34:15.659448+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Looking",
-      "Berkshire",
-      "Hathaway"
-    ],
-    "headline": "Berkshire Hathaway performance convergence with index returns"
-  },
-  {
-    "timestamp": "2026-12-03T10:34:37.926909+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Warren",
-      "Buffett",
-      "Geico",
-      "BNSF",
-      "Greg"
-    ],
-    "headline": "Greg Abel faces Berkshire Hathaway capital allocation test post Buffett"
-  },
-  {
-    "timestamp": "2026-12-03T10:34:54.680079+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Vistry"
-    ],
-    "headline": "Vistry Capital Raise Amid UK Housebuilder Plunge"
-  },
-  {
     "timestamp": "2026-12-04T05:09:27.103109+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -260,5 +218,13 @@
       "Intelligence"
     ],
     "headline": "High borrowing costs and power shortages are forcing a sharp reassessment of capital expenditure across the artificial intelligence sector."
+  },
+  {
+    "timestamp": "2026-12-10T20:48:41.505888+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Broadcom"
+    ],
+    "headline": "Broadcom raised its fiscal 2027 AI revenue target to $125 billion after quarterly chip sales reached $22.3 billion, topping analyst estimates."
   }
 ]
