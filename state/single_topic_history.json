@@ -1,47 +1,5 @@
 [
   {
-    "timestamp": "2026-12-04T17:18:06.350052+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Indonesia",
-      "MSCI",
-      "Jakarta",
-      "Composite",
-      "Indonesian"
-    ],
-    "headline": "Indonesia Faces $5.6 Billion Passive Outflow Risk"
-  },
-  {
-    "timestamp": "2026-12-04T17:18:28.869806+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "State",
-      "Wall",
-      "Street",
-      "Apollo"
-    ],
-    "headline": "Private equity insurance exposure and regulatory oversight gaps"
-  },
-  {
-    "timestamp": "2026-12-04T17:19:05.660136+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "About",
-      "Union"
-    ],
-    "headline": "European automotive local content rules spark protectionism debate"
-  },
-  {
-    "timestamp": "2026-12-04T17:20:56.613908+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Commission",
-      "Brexit",
-      "EVs"
-    ],
-    "headline": "European automakers face tariff bill under post-Brexit rule delays"
-  },
-  {
     "timestamp": "2026-12-07T15:08:00.903810+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -297,5 +255,15 @@
       "Ukraine"
     ],
     "headline": "Ukraine adopted its formal state budget for 2027, projecting total expenditures at 7.28 trillion hryvnias alongside a fiscal deficit reaching 1.67 trillion hryvnias."
+  },
+  {
+    "timestamp": "2026-12-11T21:54:48.466282+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Birkenstock",
+      "Executive",
+      "Officer"
+    ],
+    "headline": "Birkenstock shares plunged 23% after management guided 2027 revenue growth to a modest 5 to 6 percent range alongside a weak start to US holiday sales."
   }
 ]
