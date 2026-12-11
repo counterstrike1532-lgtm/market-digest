@@ -437,5 +437,22 @@
       "heavy reliance on extended vendor financing raises the operational hurdle rate as cash conversion cycles lengthen"
     ],
     "context_snippet": "Soaring infrastructure capital requirements and tightening funding conditions are straining corporate balance sheets across the technology hardware ecosystem:\n\n1. Data center freeze: Nscale halted a $45 billion construction project in West Virginia after accumulating $1.69 billion in losses against..."
+  },
+  {
+    "date": "2026-12-11",
+    "draft_title": "FT PREMIUM · Due Diligence",
+    "flagged_phrases": [
+      "Cash burn outpacing revenues leaves few options."
+    ],
+    "context_snippet": "Neocloud provider Nscale halted construction on its 8GW Monarch campus in West Virginia after posting a net loss of $1.7 billion for the nine months ending in September on revenues of $307 million. \n\nThe halt follows a scrapped $1.65 billion acquisition and a failed $3.5 billion initial public offer..."
+  },
+  {
+    "date": "2026-12-11",
+    "draft_title": "FT PREMIUM · Europe Express",
+    "flagged_phrases": [
+      "cross-border arbitrage",
+      "illicit tobacco tourism"
+    ],
+    "context_snippet": "New EU tobacco excise reforms will more than double minimum cigarette duties from 90 to 200 euros per 1,000 sticks by July 2028. \n\nThis policy adjustment targets cross-border arbitrage and uneven retail pricing across member jurisdictions. Minimum taxation on vaping liquids is set at 0.36 euros per..."
   }
 ]

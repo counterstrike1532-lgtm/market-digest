@@ -222,5 +222,21 @@
     "value": "$22.3 billion",
     "numeric_value": 22300000000.0,
     "date": "2026-12-11"
+  },
+  {
+    "entity": "Virginia",
+    "metric": "loss",
+    "period": "",
+    "value": "$1.7 billion",
+    "numeric_value": 1700000000.0,
+    "date": "2026-12-11"
+  },
+  {
+    "entity": "Virginia",
+    "metric": "revenue",
+    "period": "",
+    "value": "$307 million",
+    "numeric_value": 307000000.0,
+    "date": "2026-12-11"
   }
 ]

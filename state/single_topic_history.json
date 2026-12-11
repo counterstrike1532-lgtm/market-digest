@@ -1,17 +1,5 @@
 [
   {
-    "timestamp": "2026-12-04T05:09:27.103109+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Denmark",
-      "Patriot",
-      "Franco",
-      "Italian",
-      "SAMP"
-    ],
-    "headline": "Denmark shifted its procurement strategy away from American Patriot systems by committing 1.7 billion dollars to Franco-Italian SAMP/T air defense batteries."
-  },
-  {
     "timestamp": "2026-12-04T17:18:06.350052+00:00",
     "pipeline": "ft",
     "entities": [
@@ -279,5 +267,27 @@
       "Broadcom"
     ],
     "headline": "Broadcom’s latest quarterly filing reveals a sharp increase in vendor financing liabilities as hardware sales accelerate."
+  },
+  {
+    "timestamp": "2026-12-11T06:05:27.052848+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Neocloud",
+      "Nscale",
+      "Monarch",
+      "West",
+      "Virginia"
+    ],
+    "headline": "Nscale halts data centre construction amid funding crunch"
+  },
+  {
+    "timestamp": "2026-12-11T06:05:32.635340+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "New",
+      "Bulgaria",
+      "Ireland"
+    ],
+    "headline": "EU tobacco tax reform shifts pricing floors across member states"
   }
 ]
