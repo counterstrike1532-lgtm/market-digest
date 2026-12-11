@@ -182,5 +182,45 @@
     "value": "3%",
     "numeric_value": 3.0,
     "date": "2026-12-11"
+  },
+  {
+    "entity": "Virginia",
+    "metric": "loss",
+    "period": "",
+    "value": "$1.69 billion",
+    "numeric_value": 1690000000.0,
+    "date": "2026-12-11"
+  },
+  {
+    "entity": "Virginia",
+    "metric": "revenue",
+    "period": "",
+    "value": "$307.5 million",
+    "numeric_value": 307500000.0,
+    "date": "2026-12-11"
+  },
+  {
+    "entity": "Ciena",
+    "metric": "revenue",
+    "period": "",
+    "value": "$8.6 billion",
+    "numeric_value": 8600000000.0,
+    "date": "2026-12-11"
+  },
+  {
+    "entity": "Broadcom",
+    "metric": "revenue",
+    "period": "quarterly",
+    "value": "$35.4 billion",
+    "numeric_value": 35400000000.0,
+    "date": "2026-12-11"
+  },
+  {
+    "entity": "Broadcom",
+    "metric": "revenue",
+    "period": "",
+    "value": "$22.3 billion",
+    "numeric_value": 22300000000.0,
+    "date": "2026-12-11"
   }
 ]

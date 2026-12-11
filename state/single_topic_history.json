@@ -271,5 +271,13 @@
       "ACCR"
     ],
     "headline": "Energy majors post profit surge amid upstream capital debate"
+  },
+  {
+    "timestamp": "2026-12-11T04:27:19.028622+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Broadcom"
+    ],
+    "headline": "Broadcom’s latest quarterly filing reveals a sharp increase in vendor financing liabilities as hardware sales accelerate."
   }
 ]
