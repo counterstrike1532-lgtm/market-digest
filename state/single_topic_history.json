@@ -226,5 +226,50 @@
       "Broadcom"
     ],
     "headline": "Broadcom raised its fiscal 2027 AI revenue target to $125 billion after quarterly chip sales reached $22.3 billion, topping analyst estimates."
+  },
+  {
+    "timestamp": "2026-12-11T00:32:25.709861+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Open",
+      "Committee"
+    ],
+    "headline": "Federal Reserve dots signal higher terminal rates amid stretched earnings"
+  },
+  {
+    "timestamp": "2026-12-11T00:32:30.251937+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Industrial",
+      "Melrose",
+      "Industries",
+      "International",
+      "Bain"
+    ],
+    "headline": "Melrose faces takeover bid amid London delisting wave"
+  },
+  {
+    "timestamp": "2026-12-11T00:32:34.722884+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Utah",
+      "Red",
+      "Cat",
+      "Austrian",
+      "Steyr"
+    ],
+    "headline": "US Buyout of Steyr Motors Tests European Defense Autonomy"
+  },
+  {
+    "timestamp": "2026-12-11T00:32:39.768772+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "ExxonMobil",
+      "TotalEnergies",
+      "Shell",
+      "Chevron",
+      "ACCR"
+    ],
+    "headline": "Energy majors post profit surge amid upstream capital debate"
   }
 ]

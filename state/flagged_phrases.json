@@ -396,5 +396,32 @@
       "raise the hurdle rate for"
     ],
     "context_snippet": "Tightening monetary policy and slowing capital expenditure growth are increasing financing friction across technology infrastructure.\n\n• <b><b>Data center funding delays:</b></b> Nscale suspended construction on a West Virginia facility due to capital constraints, placing a $44.6 billion client cont..."
+  },
+  {
+    "date": "2026-12-11",
+    "draft_title": "FT PREMIUM · Unhedged",
+    "flagged_phrases": [
+      "visibility gap",
+      "unified dot plot",
+      "repricing short-term rates across the curve"
+    ],
+    "context_snippet": "The Federal Open Market Committee raised its median end-of-year policy rate projection for next year to 4.6%.\n\nOnly eight out of 43 surveyed economists match this hawkish shift, creating a wide visibility gap between the central bank and institutional forecasters. The unified dot plot shows committe..."
+  },
+  {
+    "date": "2026-12-11",
+    "draft_title": "FT PREMIUM · Europe Express",
+    "flagged_phrases": [
+      "exposes ongoing vulnerabilities in the continent's industrial base",
+      "limits of regional integration goals"
+    ],
+    "context_snippet": "Utah based drone maker Red Cat agreed to buy Austrian engine supplier Steyr Motors for 205 million euros. The transaction exposes ongoing vulnerabilities in the continent's industrial base.\n\nSeveral European governments retain veto power over the acquisition because Steyr supplies critical component..."
+  },
+  {
+    "date": "2026-12-11",
+    "draft_title": "FT PREMIUM · Energy Source",
+    "flagged_phrases": [
+      "fossil assets"
+    ],
+    "context_snippet": "ExxonMobil, Shell, Chevron, TotalEnergies, and BP collectively generated over $75 billion in adjusted profits during the first half of the year. This represents a 75% increase from the $43 billion earned in the corresponding period of 2025.\n\nA report from ACCR argues that legacy oil and gas explorat..."
   }
 ]

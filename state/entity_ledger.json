@@ -174,5 +174,13 @@
     "value": "41%",
     "numeric_value": 41.0,
     "date": "2026-12-10"
+  },
+  {
+    "entity": "Chevron",
+    "metric": "capex",
+    "period": "",
+    "value": "3%",
+    "numeric_value": 3.0,
+    "date": "2026-12-11"
   }
 ]
