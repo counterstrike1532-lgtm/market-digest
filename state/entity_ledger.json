@@ -238,5 +238,21 @@
     "value": "$307 million",
     "numeric_value": 307000000.0,
     "date": "2026-12-11"
+  },
+  {
+    "entity": "Broadcom",
+    "metric": "backlog",
+    "period": "",
+    "value": "$1.5 billion",
+    "numeric_value": 1500000000.0,
+    "date": "2026-12-11"
+  },
+  {
+    "entity": "Ukraine",
+    "metric": "profit",
+    "period": "",
+    "value": "30.8",
+    "numeric_value": 30.8,
+    "date": "2026-12-11"
   }
 ]

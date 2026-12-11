@@ -289,5 +289,13 @@
       "Ireland"
     ],
     "headline": "EU tobacco tax reform shifts pricing floors across member states"
+  },
+  {
+    "timestamp": "2026-12-11T07:39:11.533454+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Ukraine"
+    ],
+    "headline": "Ukraine adopted its formal state budget for 2027, projecting total expenditures at 7.28 trillion hryvnias alongside a fiscal deficit reaching 1.67 trillion hryvnias."
   }
 ]
