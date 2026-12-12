@@ -265,5 +265,14 @@
       "Officer"
     ],
     "headline": "Birkenstock shares plunged 23% after management guided 2027 revenue growth to a modest 5 to 6 percent range alongside a weak start to US holiday sales."
+  },
+  {
+    "timestamp": "2026-12-12T00:44:40.413324+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Jason",
+      "Furman"
+    ],
+    "headline": "Assessing equity wealth effects on consumer spending"
   }
 ]
