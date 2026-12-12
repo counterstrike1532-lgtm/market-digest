@@ -1,21 +1,5 @@
 [
   {
-    "entity": "Oracle",
-    "metric": "debt",
-    "period": "",
-    "value": "$500 billion",
-    "numeric_value": 500000000000.0,
-    "date": "2026-11-27"
-  },
-  {
-    "entity": "Times",
-    "metric": "yield",
-    "period": "",
-    "value": "100",
-    "numeric_value": 100.0,
-    "date": "2026-11-27"
-  },
-  {
     "entity": "Paradox",
     "metric": "capex",
     "period": "",
@@ -254,5 +238,13 @@
     "value": "30.8",
     "numeric_value": 30.8,
     "date": "2026-12-11"
+  },
+  {
+    "entity": "Ukrainian",
+    "metric": "profit",
+    "period": "",
+    "value": "30.8%",
+    "numeric_value": 30.8,
+    "date": "2026-12-12"
   }
 ]

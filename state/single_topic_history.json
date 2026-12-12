@@ -274,5 +274,13 @@
       "Furman"
     ],
     "headline": "Assessing equity wealth effects on consumer spending"
+  },
+  {
+    "timestamp": "2026-12-12T04:14:43.583828+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Ukrainian"
+    ],
+    "headline": "Ukrainian banks reduced their aggregate net profit by 30.8% year-over-year during the first ten months of 2026, falling to 91.2 billion hryvnias."
   }
 ]
