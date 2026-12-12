@@ -282,5 +282,13 @@
       "Ukrainian"
     ],
     "headline": "Ukrainian banks reduced their aggregate net profit by 30.8% year-over-year during the first ten months of 2026, falling to 91.2 billion hryvnias."
+  },
+  {
+    "timestamp": "2026-12-12T07:45:05.832302+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Ukraine"
+    ],
+    "headline": "Ukraine adopted its 2027 state budget with total expenditures reaching 7.28 trillion hryvnias, marking a 13.5% increase over the previous year."
   }
 ]

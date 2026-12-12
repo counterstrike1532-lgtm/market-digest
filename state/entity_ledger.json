@@ -246,5 +246,29 @@
     "value": "30.8%",
     "numeric_value": 30.8,
     "date": "2026-12-12"
+  },
+  {
+    "entity": "Nscale",
+    "metric": "loss",
+    "period": "",
+    "value": "$1.69 billion",
+    "numeric_value": 1690000000.0,
+    "date": "2026-12-12"
+  },
+  {
+    "entity": "Nscale",
+    "metric": "revenue",
+    "period": "",
+    "value": "$307.5 million",
+    "numeric_value": 307500000.0,
+    "date": "2026-12-12"
+  },
+  {
+    "entity": "Nibulon",
+    "metric": "debt",
+    "period": "",
+    "value": "68%",
+    "numeric_value": 68.0,
+    "date": "2026-12-12"
   }
 ]
