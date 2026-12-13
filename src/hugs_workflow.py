@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Optional
 
-from . import brain, deliver, verify
+from . import brain, deliver, score_draft, verify
 from .hugs_parser import HugsPost, fetch_channel_posts, filter_posts
 
 log = logging.getLogger("hugs_workflow")
@@ -469,7 +469,16 @@ def verify_hugs_draft_section(
         b = blocks[0]
         countable = [r for r in b.get("_level_a", []) if r["status"] != "YEAR"]
         denom = len(countable)
-        found = sum(1 for r in countable if r["status"] == "FOUND") if denom else 0
+        level_b = b.get("_level_b") or {}
+        mismatched_values = {
+            r["value"] for r in countable
+            if r["status"] == "MISMATCH"
+            or (r["status"] == "FOUND" and (level_b.get(r["value"]) or {}).get("verdict") == "MISMATCH")
+        }
+        found = sum(
+            1 for r in countable
+            if r["status"] == "FOUND" and r["value"] not in mismatched_values
+        ) if denom else 0
         verdict = (b.get("verdict") or "").strip().upper()
         if b.get("_downgrade") and verdict == "POST":
             verdict = "MAYBE"
@@ -528,7 +537,12 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
                 brain.inspect_and_collect_flagged_phrases(clean_body, "DRAFT 1 — DIGEST")
             elif edited_d1:
                 d1_footer = verify_hugs_draft_section(edited_d1, posts=posts, key_highlights=key_highlights)
-                d1_with_footer = f"{edited_d1}\n\n{d1_footer}" if d1_footer else edited_d1
+                style_flags = score_draft.lint_style_ticks(edited_d1)
+                footer_parts = [d1_footer] if d1_footer else []
+                if style_flags:
+                    flags_str = ", ".join(f.replace("[STYLE] ", "") for f in style_flags)
+                    footer_parts.append(f"⚠️ STYLE FLAGS: {flags_str}")
+                d1_with_footer = f"{edited_d1}\n\n" + "\n".join(footer_parts) if footer_parts else edited_d1
                 text = text[:m1.start(2)] + d1_with_footer + "\n\n" + text[m1.end(2):]
                 brain.inspect_and_collect_flagged_phrases(edited_d1, "DRAFT 1 — DIGEST")
 
@@ -555,7 +569,12 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
                 brain.inspect_and_collect_flagged_phrases(clean_body, "DRAFT 2 — SINGLE TOPIC")
             elif edited_d2:
                 d2_footer = verify_hugs_draft_section(edited_d2, posts=posts, key_highlights=key_highlights)
-                d2_with_footer = f"{edited_d2}\n\n{d2_footer}" if d2_footer else edited_d2
+                style_flags = score_draft.lint_style_ticks(edited_d2)
+                footer_parts = [d2_footer] if d2_footer else []
+                if style_flags:
+                    flags_str = ", ".join(f.replace("[STYLE] ", "") for f in style_flags)
+                    footer_parts.append(f"⚠️ STYLE FLAGS: {flags_str}")
+                d2_with_footer = f"{edited_d2}\n\n" + "\n".join(footer_parts) if footer_parts else edited_d2
                 text = text[:m2.start(2)] + d2_with_footer + ("\n" if not d2_with_footer.endswith("\n") else "") + text[m2.end(2):]
                 brain.inspect_and_collect_flagged_phrases(edited_d2, "DRAFT 2 — SINGLE TOPIC")
 

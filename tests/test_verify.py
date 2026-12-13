@@ -1291,3 +1291,50 @@ def test_entity_ledger_no_false_conflict_between_revenue_and_commitments_or_same
         path=next_day_ledger,
     )
     assert conflicts_next_day == []
+
+
+def test_extract_body_figures_keeps_currency_or_unit_years_and_excludes_dates():
+    text = (
+        "Between March 17, 2022 and 17 March 2022, exports held steady in 1999 and 2025, "
+        "while subsidies totaled $2025 and grid output reached 2025 PLN."
+    )
+    extracted = verify.extract_body_figures(text)
+    assert extracted == ["$2025", "2025 PLN"]
+    res = verify.verify_figures_local(
+        [("$2025", "Story 1"), ("2025", "Story 1")],
+        ["Budget support reached $2025 in 2025."],
+        "",
+    )
+    assert res[0]["status"] == "FOUND"
+    assert res[1]["status"] == "YEAR"
+
+
+def test_verify_drafts_filters_word_numerals_and_unquoted_dates_keeps_quoted_date():
+    raw_draft = (
+        "SHAPE: single\n"
+        "BODY: On 17 March 2022 and March 17, 2022, seven lenders cut 15% of exposure.\n"
+        'FIGURES: 15% -> Story 1; seven -> Story 1; 17 March 2022 -> Story 1; March 17, 2022 -> Story 1 "March 17, 2022"\n'
+        "SOURCE: Story 1\n"
+        "WHY_THIS_ONE: test\n"
+        "VERDICT: POST\n"
+        "WHY: ok\n"
+        "CHECK_FIRST: -\n"
+    )
+    source_body = "On March 17, 2022, seven lenders cut 15% of exposure."
+    _, _, blocks = verify.verify_drafts(raw_draft, selected=[{"item": None, "body": source_body}], data_text="")
+    assert len(blocks) == 1
+    b = blocks[0]
+    assert b["_downgrade"] is False
+    assert b["_report"].startswith("✅ verified (2/2 found)")
+
+
+def test_extract_entity_metrics_distant_revenue_not_bound_to_commitments():
+    sentence = (
+        "Anthropic revenue climbed sharply across enterprise contracts, "
+        "with multi-year cloud compute commitments reaching $895.4 billion."
+    )
+    items = verify.extract_entity_metrics(sentence)
+    assert len(items) == 1
+    assert items[0]["metric"] == "backlog"
+    assert items[0]["value"] == "$895.4 billion"
+    assert all(it["metric"] != "revenue" for it in items)

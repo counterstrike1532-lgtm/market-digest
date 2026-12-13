@@ -691,13 +691,12 @@ The fix won't come from traditional insurance. Wall Street is already stepping i
 EXAMPLE 2: SINGLE TOPIC (Corporate Governance & State Capital)
 If you want to see how the state governance discount works in real time, look at Orlen.
 
-The refiner posted a 15.8 billion PLN net profit for H1. Instead of paying out dividends to shareholders, the state is directing Orlen to buy a 40–45% stake in unlisted defense giant PGZ for up to 22 billion PLN.
+The refiner posted a 15.8 billion PLN net profit for H1. Instead of paying out dividends to shareholders, the state is directing Orlen to buy a 40 to 45% stake in unlisted defense giant PGZ for up to 22 billion PLN.
 
-The logic is simple:
 1. The government funds defense spending off-budget, dodging EU deficit caps.
 2. Minority shareholders are stuck financing an illiquid asset with no clear path to cash returns.
 
-When you invest in state champions, you aren't just betting on refining margins—you're underwriting state budget risk.
+Minority shareholders end up funding state budget priorities alongside refining operations.
 
 ---
 
@@ -990,10 +989,11 @@ def draft(
             banned_list = ", ".join(matched if matched else recent_entities)
             prompt += (
                 "\n\n=== 7-DAY ANTI-DUPLICATE BAN FOR DRAFT 2 (SINGLE TOPIC) ===\n"
-                f"STRICTLY FORBIDDEN to feature the following company/entity as the main subject of DRAFT 2 (single) "
-                f"more than once in 7 days: {banned_list}.\n"
-                "Exception: ONLY if a fundamentally new milestone event occurred (for example, official IPO pricing). "
-                "Otherwise select the second most significant story of the day for DRAFT 2 instead.\n"
+                f"UNCONDITIONAL 7-DAY BAN: It is STRICTLY FORBIDDEN under any circumstances (NO exceptions for IPOs, "
+                f"valuation rounds, or new milestones) to feature the following company/entity as the main subject of "
+                f"DRAFT 2 (single) more than once in 7 days: {banned_list}.\n"
+                "If today's top story centers on this entity and other stories exist in today's selection, you MUST NOT use "
+                "it for DRAFT 2 — select the second most significant story of the day from another company/sector instead.\n"
             )
 
     raw = _call(prompt, temperature=0.9, max_tokens=16384)

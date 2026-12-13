@@ -661,7 +661,9 @@ def extract_body_figures(text: str) -> list[str]:
             has_currency_prefix = m.start() > 0 and cl[m.start() - 1] in "$€£"
             if not unit and not sm and not has_currency_prefix and _BARE_YEAR.fullmatch(_normalize_number(num_part)):
                 continue
-            if sm and not unit:
+            if has_currency_prefix and not unit and not sm and _BARE_YEAR.fullmatch(_normalize_number(num_part)):
+                val = f"{cl[m.start() - 1]}{raw_val}"
+            elif sm and not unit:
                 val = f"{raw_val} {sm.group(1)}"
             else:
                 val = raw_val
@@ -1083,6 +1085,9 @@ _LEDGER_ENTITY_STOPWORDS = {
     "PLN", "EUR", "USD", "GDP", "NIM", "WACC", "ROIC", "GAAP", "EBITDA", "CAPEX",
     "IPO", "ETF", "US", "EU", "UK", "AI", "Q1", "Q2", "Q3", "Q4", "H1", "H2", "FY",
     "9M", "YTD", "TTM", "ESA",
+    "TWh", "GWh", "MWh", "Yield", "Yields", "Export", "Exports", "Import", "Imports",
+    "Revenue", "Debt", "Capex", "Profit", "Loss", "Spending", "Credit", "Lending",
+    "Rates", "Spreads", "Margins",
 }
 
 _LEDGER_METRIC_PATTERNS: tuple[tuple[str, re.Pattern], ...] = (

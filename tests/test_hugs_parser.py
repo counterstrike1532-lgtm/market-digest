@@ -581,3 +581,46 @@ def test_hugs_editor_failed_logs_single_line_reason(monkeypatch, caplog):
     d2_logs = [r.getMessage() for r in caplog.records if "Hugs DRAFT 2 EDITOR FAILED" in r.getMessage()]
     assert len(d1_logs) == 1 and "\n" not in d1_logs[0] and "HTTP 503" in d1_logs[0]
     assert len(d2_logs) == 1 and "\n" not in d2_logs[0] and "HTTP 503" in d2_logs[0]
+
+
+def test_humanize_hugs_briefing_appends_nonblocking_style_flags(monkeypatch):
+    from src.hugs_workflow import humanize_hugs_briefing
+
+    post = HugsPost(
+        post_id="HugsFund/401",
+        url="https://t.me/HugsFund/401",
+        published_at=datetime(2026, 11, 15, 10, 0, 0, tzinfo=timezone.utc),
+        text="CoreWeave yields rose from 20% to 22% after $10 billion debt issuance.",
+    )
+
+    key_highlights = (
+        "📌 <b>KEY HIGHLIGHTS</b>\n\n"
+        "• <b>CoreWeave credit repricing</b> — Borrowing costs jumped to 20–22% on <b>$10 billion</b> debt. [FT]"
+    )
+
+    dirty_d1 = "Most investors assume credit stays cheap — yields inevitably climbed 20–22% on $10 billion debt."
+    clean_d2 = "CoreWeave issued $10 billion in debt at yields of 20 to 22%."
+
+    sample_briefing = (
+        f"{key_highlights}\n\n"
+        "───────────────\n\n"
+        "📝 <b>DRAFT 1 — DIGEST</b> (110-130 words)\n\n"
+        f"{dirty_d1}\n\n"
+        "───────────────\n\n"
+        "💡 <b>DRAFT 2 — SINGLE TOPIC</b> (100-120 words)\n\n"
+        f"{clean_d2}\n"
+    )
+
+    monkeypatch.setattr("src.brain.edit_and_humanize_draft", lambda d, draft_type="single", context_summary="": d)
+    monkeypatch.setattr("src.brain.inspect_and_collect_flagged_phrases", lambda *a, **kw: None)
+
+    result = humanize_hugs_briefing(sample_briefing, posts=[post])
+    d1_part, d2_part = result.split("DRAFT 2 — SINGLE TOPIC")
+    assert "⚠️ STYLE FLAGS:" in d1_part
+    assert "most investors assume" in d1_part
+    assert "inevitably" in d1_part
+    assert "dash/range formatting" in d1_part
+    assert "POST · цифры 3/3 ✅" in d1_part
+
+    assert "⚠️ STYLE FLAGS:" not in d2_part
+    assert "POST · цифры 3/3 ✅" in d2_part

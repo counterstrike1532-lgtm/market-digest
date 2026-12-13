@@ -1283,3 +1283,35 @@ def test_already_sent_with_drafts_today_uses_warsaw_timezone(tmp_path):
         metrics_path,
         now=datetime(2026, 12, 8, 6, 17, tzinfo=timezone.utc),
     ) is False
+
+
+def test_main_normalizes_shape_for_editor_and_preserves_editor_failed_badge(monkeypatch, tmp_path, capsys):
+    _stub_common_run(monkeypatch, tmp_path, ["main.py", "--no-charts", "--dry"])
+    monkeypatch.setattr(
+        brain,
+        "draft",
+        lambda *a, **kw: (
+            "SHAPE: B. TWO NUMBERS\n"
+            "BODY: Raw single body with 15% rate.\n"
+            "FIGURES: 15% -> Story 1\n"
+            "SOURCE: https://example.com/story1\n"
+            "WHY_THIS_ONE: test\n"
+            "VERDICT: POST\n"
+            "WHY: ok\n"
+            "CHECK_FIRST: -"
+        ),
+    )
+
+    editor_calls = []
+
+    def fake_editor(text, draft_type="single"):
+        editor_calls.append(draft_type)
+        return f"{brain.FALLBACK_BADGE}\n\n{text}"
+
+    monkeypatch.setattr(brain, "edit_and_humanize_draft", fake_editor)
+
+    rc = main.main()
+    assert rc == 0
+    assert editor_calls == ["single"]
+    out = capsys.readouterr().out
+    assert "⚠️ [RAW DRAFT: EDITOR FAILED]" in out

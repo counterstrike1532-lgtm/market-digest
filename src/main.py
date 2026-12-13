@@ -654,12 +654,14 @@ def main() -> int:
 
         if drafts:
             log.info("--- editor/humanizer pass (второй проход) ---")
+            editor_failed_flags: list[bool] = []
             try:
                 raw_blocks = verify.parse_drafts(drafts)
                 if raw_blocks:
                     critiqued_blocks = []
                     for b in raw_blocks:
-                        draft_type = b.get("type") or b.get("shape", "single")
+                        raw_shape = (b.get("type") or b.get("shape") or "single").strip().lower()
+                        draft_type = "digest" if "digest" in raw_shape else "single"
                         orig_body = b.get("body", "")
                         edited_body = _fix_glued_punctuation(
                             brain.edit_and_humanize_draft(orig_body, draft_type=draft_type))
@@ -672,6 +674,7 @@ def main() -> int:
                             b["_editor_failed"] = True
                             b["body"] = orig_body
                         critiqued_blocks.append(b)
+                        editor_failed_flags.append(bool(b.get("_editor_failed")))
 
                     drafts = "\n\n".join(
                         f"SHAPE: {b.get('shape', '')}\n"
@@ -708,6 +711,9 @@ def main() -> int:
                     v = (b.get("verdict") or "").strip().upper()
                     if v in draft_stats["verdicts"]:
                         draft_stats["verdicts"][v] += 1
+            for idx, b in enumerate(draft_blocks):
+                if idx < len(editor_failed_flags) and editor_failed_flags[idx]:
+                    b["_editor_failed"] = True
 
     # Полный отчёт (FIGURES, оба URL, "неочевидно", сырые заголовки модели,
     # полный текст ЦИФРЫ) в Telegram не идёт (T10d) - только в лог. Лог уже

@@ -694,13 +694,21 @@ def test_brain_draft_7d_company_anti_duplicate_shared_registry(monkeypatch, tmp_
     brain.draft(selected, data={}, style_text="", n=2, history_path=history_file, now=t_within_7d)
     assert "7-DAY ANTI-DUPLICATE BAN FOR DRAFT 2" in captured_prompts[-1]
     assert "Meta" in captured_prompts[-1]
-    assert "official IPO pricing" in captured_prompts[-1]
+    assert "UNCONDITIONAL 7-DAY BAN" in captured_prompts[-1]
+    assert "NO exceptions" in captured_prompts[-1]
+    assert "Exception:" not in captured_prompts[-1]
 
     recent = brain.get_recent_single_topic_entities(days=7, now=t_within_7d, path=history_file)
     assert "Orlen" in recent
 
     # День 9 (+8 дней): Meta истекла за пределами 7-дневного окна
     assert "Meta" not in brain.get_recent_single_topic_entities(days=7, now=t_after_7d, path=history_file)
+
+
+def test_draft_prompt_example2_clean_of_banned_ranges_and_scaffolding():
+    assert "40 to 45%" in brain.DRAFT_PROMPT
+    assert "40–45%" not in brain.DRAFT_PROMPT
+    assert "The logic is simple:" not in brain.DRAFT_PROMPT
 
 
 # ---------------------------------------------------------------- быстрый failover моделей Gemini

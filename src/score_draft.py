@@ -77,7 +77,7 @@ ROLE_PHRASES = [
 BANNED_OPENERS = [
     "what caught my eye", "a few developments caught my eye", "a few stories caught my eye",
     "i've been tracking", "these two numbers", "these two trends", "at the same time",
-    "many investors assume", "most retail investors think",
+    "many investors assume", "most investors assume", "most retail investors think",
     "everyone is watching", "everyone is talking about",
     "in today's volatile market", "in today's fast-paced world",
     "it is no secret that", "the market is shifting",
@@ -527,7 +527,7 @@ def lint_style_ticks(text: str) -> list[str]:
             flags.append(f"[STYLE] cliche opener/jargon: {name}")
 
     # 8. Запрет всех длинных/средних тире (— / –) и дефисов в числовых диапазонах
-    if "—" in text or "–" in text or re.search(r"\b\d+(?:[.,]\d+)?%?\s*[–—-]\s*[\$€£]?\d+(?:[.,]\d+)?", text):
+    if "—" in text or "–" in text or re.search(r"\b\d+(?:[.,]\d+)?(?:%|[BMTk])?\s*[–—-]\s*[\$€£]?\d+(?:[.,]\d+)?", text):
         flags.append("[STYLE] dash/range formatting: use 'to' instead of dashes")
 
     return flags

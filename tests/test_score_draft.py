@@ -508,3 +508,24 @@ def test_lint_style_ticks_dash_ranges_and_new_banned_phrases():
     assert "[STYLE] scaffolding: two critical figures" in flags
     assert "[STYLE] parasite word: bottleneck" in flags
     assert "[STYLE] mentor tone: must" in flags
+
+
+def test_banned_openers_and_lint_style_ticks_ranges_and_clean_text():
+    ok, detail = score_draft.check_banned_openers(
+        "Most investors assume sovereign yields stay capped.",
+        "most investors assume sovereign yields stay capped.",
+    )
+    assert not ok
+    assert "most investors assume" in detail
+
+    t_mag_range = "Hyperscalers lifted capex to $100B-$150B across 2026."
+    assert "[STYLE] dash/range formatting: use 'to' instead of dashes" in score_draft.lint_style_ticks(t_mag_range)
+
+    t_safe_hyphens = "A 5-year bond in EU-27 traded at 4.1% with 10-year spreads unchanged."
+    assert "[STYLE] dash/range formatting: use 'to' instead of dashes" not in score_draft.lint_style_ticks(t_safe_hyphens)
+
+    clean = (
+        "Orlen posted 15.8 billion PLN in H1 net profit and allocated 22 billion PLN toward domestic projects.\n\n"
+        "Dividend payout ratios fell to 25% as capital spending absorbed operating cash flow."
+    )
+    assert score_draft.lint_style_ticks(clean) == []
