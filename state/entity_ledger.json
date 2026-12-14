@@ -270,5 +270,13 @@
     "value": "68%",
     "numeric_value": 68.0,
     "date": "2026-12-12"
+  },
+  {
+    "entity": "Nov",
+    "metric": "revenue",
+    "period": "",
+    "value": "42%",
+    "numeric_value": 42.0,
+    "date": "2026-12-14"
   }
 ]

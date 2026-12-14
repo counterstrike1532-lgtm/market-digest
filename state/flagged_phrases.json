@@ -508,5 +508,32 @@
       "balance-sheet retrenchment across capital-intensive sectors"
     ],
     "context_snippet": "Sustained structural constraints and capital costs are reshaping baseline corporate margins across heavy industries:\n\n1. Refinery output drop: Russian primary oil processing fell to 2.6 to 2.7 million barrels per day in early December, forcing fuel rationing across four major distribution networks...."
+  },
+  {
+    "date": "2026-12-14",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Vendor-financed hardware leasing: Nvidia retains the equipment on its books to keep client capital expenditure low, altering traditional cash realization cycles.",
+      "Enterprise adoption drag",
+      "Collateral limits on leased gear",
+      "Neocloud operators"
+    ],
+    "context_snippet": "Nvidia is shifting hardware delivery models for Vera Rubin servers by leasing directly to cloud providers, keeping equipment off customer books while deferring upfront revenue recognition.\n\n1. Vendor-financed hardware leasing: Nvidia retains the equipment on its books to keep client capital expendit..."
+  },
+  {
+    "date": "2026-12-14",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "deep margin pressure",
+      "accelerates across European markets",
+      "revenue contraction",
+      "pushing equity valuations to historical lows",
+      "unify component sourcing and manufacturing platforms",
+      "operational restructuring",
+      "protect cash flows against aggressive pricing pressure from international rivals",
+      "platform integrations",
+      "shared supply chains"
+    ],
+    "context_snippet": "Volvo faces deep margin pressure and declining quarterly unit sales as competition from foreign manufacturers accelerates across European markets. \n\nThe Swedish automaker recorded a 17% drop in quarterly deliveries alongside a nearly 50% revenue contraction in China, pushing equity valuations to his..."
   }
 ]

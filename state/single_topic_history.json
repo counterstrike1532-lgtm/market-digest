@@ -1,27 +1,5 @@
 [
   {
-    "timestamp": "2026-12-07T15:08:00.903810+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Hershey",
-      "Built",
-      "Brands",
-      "GLP"
-    ],
-    "headline": "Hershey is acquiring protein bar maker Built Brands for $2.8 billion in cash, with total payments potentially reaching $3.2 billion based on performance milestones."
-  },
-  {
-    "timestamp": "2026-12-07T21:37:16.496733+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Commission",
-      "Circular",
-      "Economy",
-      "Act"
-    ],
-    "headline": "Brussels drafts recycled content mandates for European public transport procurement"
-  },
-  {
     "timestamp": "2026-12-08T16:37:53.241564+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -290,5 +268,15 @@
       "Ukraine"
     ],
     "headline": "Ukraine adopted its 2027 state budget with total expenditures reaching 7.28 trillion hryvnias, marking a 13.5% increase over the previous year."
+  },
+  {
+    "timestamp": "2026-12-14T22:26:01.621514+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Volvo",
+      "Swedish",
+      "China"
+    ],
+    "headline": "Volvo faces deep margin pressure and declining quarterly unit sales as competition from foreign manufacturers accelerates across European markets."
   }
 ]
