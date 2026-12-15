@@ -310,5 +310,13 @@
     "value": "$664 billion",
     "numeric_value": 664000000000.0,
     "date": "2026-12-15"
+  },
+  {
+    "entity": "SoftBank",
+    "metric": "debt",
+    "period": "",
+    "value": "25",
+    "numeric_value": 25.0,
+    "date": "2026-12-15"
   }
 ]
