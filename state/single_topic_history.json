@@ -338,5 +338,16 @@
       "Kyriakos"
     ],
     "headline": "Spyware Scandal Threatens Greek Government Ahead of Budget Vote"
+  },
+  {
+    "timestamp": "2026-12-15T12:02:42.059193+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Stellantis",
+      "North",
+      "America",
+      "RBC"
+    ],
+    "headline": "Stellantis will temporarily idle nine manufacturing plants across North America for durations ranging from one to eight weeks to absorb excess inventory."
   }
 ]
