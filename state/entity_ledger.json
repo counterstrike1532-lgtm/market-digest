@@ -286,5 +286,29 @@
     "value": "45",
     "numeric_value": 45.0,
     "date": "2026-12-15"
+  },
+  {
+    "entity": "Oracle",
+    "metric": "capex",
+    "period": "quarterly",
+    "value": "$31 billion",
+    "numeric_value": 31000000000.0,
+    "date": "2026-12-15"
+  },
+  {
+    "entity": "Cloud",
+    "metric": "revenue",
+    "period": "",
+    "value": "146%",
+    "numeric_value": 146.0,
+    "date": "2026-12-15"
+  },
+  {
+    "entity": "Cloud",
+    "metric": "backlog",
+    "period": "",
+    "value": "$664 billion",
+    "numeric_value": 664000000000.0,
+    "date": "2026-12-15"
   }
 ]

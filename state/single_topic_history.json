@@ -297,5 +297,13 @@
       "Computer"
     ],
     "headline": "Memory chip inflation surges amid AI demand"
+  },
+  {
+    "timestamp": "2026-12-15T08:42:33.072428+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Oracle"
+    ],
+    "headline": "Oracle incurred $31 billion in quarterly capital expenditures to accelerate cloud infrastructure deployment, generating a cash outflow exceeding analyst projections by $10 billion."
   }
 ]
