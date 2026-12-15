@@ -278,5 +278,13 @@
     "value": "42%",
     "numeric_value": 42.0,
     "date": "2026-12-14"
+  },
+  {
+    "entity": "Equities",
+    "metric": "yield",
+    "period": "",
+    "value": "45",
+    "numeric_value": 45.0,
+    "date": "2026-12-15"
   }
 ]

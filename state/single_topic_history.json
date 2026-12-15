@@ -278,5 +278,24 @@
       "China"
     ],
     "headline": "Volvo faces deep margin pressure and declining quarterly unit sales as competition from foreign manufacturers accelerates across European markets."
+  },
+  {
+    "timestamp": "2026-12-15T03:58:13.191149+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Equities",
+      "Reserve",
+      "Costco",
+      "Walmart"
+    ],
+    "headline": "Broadening S and P Sell Off Tests Quality Valuations"
+  },
+  {
+    "timestamp": "2026-12-15T03:58:20.536349+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Computer"
+    ],
+    "headline": "Memory chip inflation surges amid AI demand"
   }
 ]
