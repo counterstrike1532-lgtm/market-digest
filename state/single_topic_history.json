@@ -1,69 +1,5 @@
 [
   {
-    "timestamp": "2026-12-08T16:37:53.241564+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "German",
-      "Volkswagen",
-      "Mercedes",
-      "Benz",
-      "BMW"
-    ],
-    "headline": "German automakers Volkswagen, Mercedes-Benz, and BMW registered a combined operating loss of 2.5 billion euros alongside a 5.8% year-over-year revenue decline to 136.4 billion euro"
-  },
-  {
-    "timestamp": "2026-12-08T19:41:48.436238+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Gold",
-      "Reserve"
-    ],
-    "headline": "Gold price volatility and margin liquidation dynamics in markets"
-  },
-  {
-    "timestamp": "2026-12-08T19:42:28.793132+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "SpaceX",
-      "Deal",
-      "Tesla"
-    ],
-    "headline": "Valuation divergence halts Tesla and SpaceX merger talks"
-  },
-  {
-    "timestamp": "2026-12-08T19:43:18.983272+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Cluster17",
-      "Union",
-      "Donald",
-      "Trump",
-      "Moscow"
-    ],
-    "headline": "EU Polling Reveals Deep Divergence in Public Sentiment"
-  },
-  {
-    "timestamp": "2026-12-08T22:26:36.792004+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Brighthouse",
-      "Aquarian",
-      "Capital"
-    ],
-    "headline": "Brighthouse Financial terminated its sale agreement with Aquarian Capital after the prospective buyer failed to confirm full funding for the $70 per share transaction."
-  },
-  {
-    "timestamp": "2026-12-08T23:43:24.352934+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Singapore",
-      "Middle",
-      "Eastern",
-      "Asian"
-    ],
-    "headline": "Singapore Commodity Trade Finance Faces Persistent Bank Retrenchment"
-  },
-  {
     "timestamp": "2026-12-09T01:19:33.777163+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -349,5 +285,14 @@
       "RBC"
     ],
     "headline": "Stellantis will temporarily idle nine manufacturing plants across North America for durations ranging from one to eight weeks to absorb excess inventory."
+  },
+  {
+    "timestamp": "2026-12-16T01:05:39.233007+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Goldman",
+      "Sachs"
+    ],
+    "headline": "Goldman Sachs advises shifting portfolio exposure away from semiconductor makers toward service sectors where artificial intelligence can automate labor costs."
   }
 ]
