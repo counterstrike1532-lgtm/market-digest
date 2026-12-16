@@ -345,5 +345,23 @@
       "Cloudflare"
     ],
     "headline": "Cloudflare secured an $8.6 billion compute contract to supply central processing units for major artificial intelligence infrastructure."
+  },
+  {
+    "timestamp": "2026-12-16T18:14:25.906646+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Bank",
+      "America"
+    ],
+    "headline": "Bank equity drawdowns reflect broader macroeconomic risks"
+  },
+  {
+    "timestamp": "2026-12-16T18:14:34.551267+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Official",
+      "Lex"
+    ],
+    "headline": "AI infrastructure spending faces sharp reset as plans stall"
   }
 ]

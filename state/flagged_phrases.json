@@ -707,5 +707,28 @@
       "capital cycles lengthen"
     ],
     "context_snippet": "Tightening US export controls and shifting trade policies are directly disrupting cross-border supply chains and tech revenue streams. \n\n• <b>[Chip Shipment Halts]:</b> Nvidia suspended deliveries of over 3 million processors to Chinese clients, wiping out more than $35 billion in anticipated orders..."
+  },
+  {
+    "date": "2026-12-16",
+    "draft_title": "FT PREMIUM · Unhedged",
+    "flagged_phrases": [
+      "rising sensitivity to the real economy",
+      "safety cushions"
+    ],
+    "context_snippet": "Bank shares are trading down almost 25 percent from their August peak. This correction highlights rising sensitivity to the real economy. Large institutional cash allocations continue to shrink as fund managers stay fully exposed to equities.\n\nThe Bank of America investor survey details this decline..."
+  },
+  {
+    "date": "2026-12-16",
+    "draft_title": "FT PREMIUM · Lex",
+    "flagged_phrases": [
+      "actual construction activity",
+      "capital deployed into electrical power infrastructure",
+      "theoretical forecasts",
+      "capital remains on the drawing board rather than committed in active construction contracts",
+      "limits immediate financial damage if demand expectations moderate",
+      "navigating a massive execution gap",
+      "planned outlays and actual money spent on the ground"
+    ],
+    "context_snippet": "Official US data for the past twelve months shows just $72 billion in actual construction activity for data centers. Adding capital deployed into electrical power infrastructure brings the total to $234 billion. \n\nThese figures sit far below theoretical forecasts, such as the $9 trillion of spending..."
   }
 ]
