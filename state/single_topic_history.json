@@ -337,5 +337,13 @@
       "Pfizer"
     ],
     "headline": "Pfizer projects fiscal year 2027 revenue between $58 billion and $61 billion with earnings of $2.70 to $2.90 per share."
+  },
+  {
+    "timestamp": "2026-12-16T15:59:45.079599+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Cloudflare"
+    ],
+    "headline": "Cloudflare secured an $8.6 billion compute contract to supply central processing units for major artificial intelligence infrastructure."
   }
 ]
