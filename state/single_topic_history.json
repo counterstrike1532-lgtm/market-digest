@@ -311,5 +311,23 @@
       "Oracle"
     ],
     "headline": "Oracle posted $22.1 billion in quarterly revenue, yet recorded a $24.4 billion cash deficit as heavy infrastructure deployment outpaced cash generation."
+  },
+  {
+    "timestamp": "2026-12-16T06:04:22.583033+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "KBW"
+    ],
+    "headline": "KBW bank index slips into bear market territory"
+  },
+  {
+    "timestamp": "2026-12-16T06:04:37.933830+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Nato",
+      "Jens",
+      "Stoltenberg"
+    ],
+    "headline": "NATO Support Commitments Versus Ukraine Capital Needs"
   }
 ]
