@@ -329,5 +329,13 @@
       "Stoltenberg"
     ],
     "headline": "NATO Support Commitments Versus Ukraine Capital Needs"
+  },
+  {
+    "timestamp": "2026-12-16T07:23:58.100403+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Pfizer"
+    ],
+    "headline": "Pfizer projects fiscal year 2027 revenue between $58 billion and $61 billion with earnings of $2.70 to $2.90 per share."
   }
 ]

@@ -326,5 +326,29 @@
     "value": "$31 billion",
     "numeric_value": 31000000000.0,
     "date": "2026-12-16"
+  },
+  {
+    "entity": "Oracle",
+    "metric": "capex",
+    "period": "quarterly",
+    "value": "$31 billion",
+    "numeric_value": 31000000000.0,
+    "date": "2026-12-16"
+  },
+  {
+    "entity": "Pfizer",
+    "metric": "revenue",
+    "period": "",
+    "value": "$58",
+    "numeric_value": 58.0,
+    "date": "2026-12-16"
+  },
+  {
+    "entity": "Pfizer",
+    "metric": "revenue",
+    "period": "",
+    "value": "$5 billion",
+    "numeric_value": 5000000000.0,
+    "date": "2026-12-16"
   }
 ]
