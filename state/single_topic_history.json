@@ -365,5 +365,13 @@
       "Labubu"
     ],
     "headline": "Pop Mart founder Wang Ning saw his net worth drop by $16.4 billion over eighteen months as consumer enthusiasm for Labubu toys faded rapidly."
+  },
+  {
+    "timestamp": "2026-12-16T22:39:30.814312+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Cloudflare"
+    ],
+    "headline": "Cloudflare expanded its compute infrastructure footprint by securing an $8.6 billion contract to supply central processors for a major US AI developer."
   }
 ]
