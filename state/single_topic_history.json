@@ -1,17 +1,5 @@
 [
   {
-    "timestamp": "2026-12-09T01:19:33.777163+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Morgan",
-      "Stanley",
-      "Hynix",
-      "Sachs",
-      "Samsung"
-    ],
-    "headline": "Morgan Stanley reduced projected operating profitability for SK Hynix across the 2029 to 2035 period from 53% down to 28% amid mounting supply adjustments."
-  },
-  {
     "timestamp": "2026-12-09T18:53:24.184403+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -294,5 +282,26 @@
       "Sachs"
     ],
     "headline": "Goldman Sachs advises shifting portfolio exposure away from semiconductor makers toward service sectors where artificial intelligence can automate labor costs."
+  },
+  {
+    "timestamp": "2026-12-16T03:05:16.369497+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Reserve",
+      "FOMC",
+      "Turkish"
+    ],
+    "headline": "Federal Reserve Independence Faces Political Pressures"
+  },
+  {
+    "timestamp": "2026-12-16T03:05:33.058550+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Britain",
+      "North",
+      "Sea",
+      "Link"
+    ],
+    "headline": "European power grids face severe cross border pricing strains"
   }
 ]
