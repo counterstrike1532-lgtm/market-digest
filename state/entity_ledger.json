@@ -1,13 +1,5 @@
 [
   {
-    "entity": "Paradox",
-    "metric": "capex",
-    "period": "",
-    "value": "$900 billion",
-    "numeric_value": 900000000000.0,
-    "date": "2026-12-01"
-  },
-  {
     "entity": "ChatGPT",
     "metric": "loss",
     "period": "quarterly",
@@ -318,5 +310,21 @@
     "value": "25",
     "numeric_value": 25.0,
     "date": "2026-12-15"
+  },
+  {
+    "entity": "Oracle",
+    "metric": "revenue",
+    "period": "quarterly",
+    "value": "$22.1 billion",
+    "numeric_value": 22100000000.0,
+    "date": "2026-12-16"
+  },
+  {
+    "entity": "Oracle",
+    "metric": "capex",
+    "period": "quarterly",
+    "value": "$31 billion",
+    "numeric_value": 31000000000.0,
+    "date": "2026-12-16"
   }
 ]

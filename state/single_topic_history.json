@@ -303,5 +303,13 @@
       "Link"
     ],
     "headline": "European power grids face severe cross border pricing strains"
+  },
+  {
+    "timestamp": "2026-12-16T05:03:33.382435+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Oracle"
+    ],
+    "headline": "Oracle posted $22.1 billion in quarterly revenue, yet recorded a $24.4 billion cash deficit as heavy infrastructure deployment outpaced cash generation."
   }
 ]
