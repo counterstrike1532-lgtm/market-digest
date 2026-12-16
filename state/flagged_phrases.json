@@ -730,5 +730,27 @@
       "planned outlays and actual money spent on the ground"
     ],
     "context_snippet": "Official US data for the past twelve months shows just $72 billion in actual construction activity for data centers. Adding capital deployed into electrical power infrastructure brings the total to $234 billion. \n\nThese figures sit far below theoretical forecasts, such as the $9 trillion of spending..."
+  },
+  {
+    "date": "2026-12-16",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "hyper-scalers",
+      "liquidity structures",
+      "Export-controlled chip suspension",
+      "Extended payment deferrals",
+      "Sovereign defense financing",
+      "regional munition bottlenecks"
+    ],
+    "context_snippet": "Tightening US export controls and strained credit terms are forcing hyper-scalers and chipmakers to alter procurement and liquidity structures. \n\n• <b><b>Export-controlled chip suspension:</b></b> Nvidia halted shipments of over 3 million advanced AI processors valued at over $35 billion previously..."
+  },
+  {
+    "date": "2026-12-16",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "steep correction exposes the acute revenue volatility tied to trend-driven retail lines",
+      "rapid inventory slowdown highlights how quickly discretionary valuation multiples compress once primary consumer demand retreats"
+    ],
+    "context_snippet": "Pop Mart founder Wang Ning watched his personal net worth drop by $16.4 billion over an eighteen-month stretch as collectible toy demand cooled.\n\nThe founder's wealth fell from $27.5 billion down to $11.1 billion while company shares tumbled nearly 60%. Third-quarter toy sales dropped by half compar..."
   }
 ]
