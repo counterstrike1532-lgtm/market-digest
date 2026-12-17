@@ -380,5 +380,14 @@
       "America"
     ],
     "headline": "Stellantis plans to idle nine manufacturing plants across North America to work down excess vehicle inventories after its stock plummeted 75% over the past year."
+  },
+  {
+    "timestamp": "2026-12-17T19:45:56.485448+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Nvidia",
+      "Oracle"
+    ],
+    "headline": "Nvidia provided Oracle with $15.7 billion in financing to fund chip purchases, covering 63 percent of its supplier financing needs."
   }
 ]
