@@ -1,63 +1,5 @@
 [
   {
-    "timestamp": "2026-12-09T22:42:57.241049+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "America",
-      "General",
-      "Account"
-    ],
-    "headline": "Fed Reserve Management Pressures and Funding Market Mechanics"
-  },
-  {
-    "timestamp": "2026-12-09T22:43:01.856707+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Moody",
-      "KBRA",
-      "Apollo",
-      "Athene",
-      "GPU"
-    ],
-    "headline": "Private credit ratings face scrutiny over AI infrastructure debt"
-  },
-  {
-    "timestamp": "2026-12-09T22:43:06.891252+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Nvidia"
-    ],
-    "headline": "Nvidia Filing Delay Threatens Market Access and Transparency"
-  },
-  {
-    "timestamp": "2026-12-09T22:43:23.888305+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "DiversifyEU"
-    ],
-    "headline": "Brussels Unveils Trade Defences Amid Surging Chinese Exports"
-  },
-  {
-    "timestamp": "2026-12-10T01:32:56.120687+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Audi",
-      "Germany",
-      "Mercedes",
-      "Metall"
-    ],
-    "headline": "Audi plans to eliminate up to 12.5 thousand jobs in Germany by the early 2030s and cut working hours by 20% for remaining staff."
-  },
-  {
-    "timestamp": "2026-12-10T05:44:11.753942+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "High",
-      "Intelligence"
-    ],
-    "headline": "High borrowing costs and power shortages are forcing a sharp reassessment of capital expenditure across the artificial intelligence sector."
-  },
-  {
     "timestamp": "2026-12-10T20:48:41.505888+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -373,5 +315,15 @@
       "Cloudflare"
     ],
     "headline": "Cloudflare expanded its compute infrastructure footprint by securing an $8.6 billion contract to supply central processors for a major US AI developer."
+  },
+  {
+    "timestamp": "2026-12-17T11:38:17.155873+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Stellantis",
+      "North",
+      "America"
+    ],
+    "headline": "Stellantis plans to idle nine manufacturing plants across North America to work down excess inventory after sales slowed and dealership lots filled up."
   }
 ]
