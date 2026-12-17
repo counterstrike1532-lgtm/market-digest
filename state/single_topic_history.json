@@ -325,5 +325,50 @@
       "America"
     ],
     "headline": "Stellantis plans to idle nine manufacturing plants across North America to work down excess inventory after sales slowed and dealership lots filled up."
+  },
+  {
+    "timestamp": "2026-12-17T14:33:11.118806+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Bank",
+      "Stanley"
+    ],
+    "headline": "ECB ponders reserve requirement hike to curb losses"
+  },
+  {
+    "timestamp": "2026-12-17T14:33:32.738239+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Altria",
+      "Japan",
+      "Tobacco",
+      "Imperial",
+      "Brands"
+    ],
+    "headline": "Altria and Japan Tobacco pursue Imperial Brands buyout"
+  },
+  {
+    "timestamp": "2026-12-17T14:33:50.704011+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Ukraine",
+      "Brussels",
+      "Spain",
+      "Chancellor",
+      "Friedrich"
+    ],
+    "headline": "EU links Ukraine loan to budget deadlock"
+  },
+  {
+    "timestamp": "2026-12-17T14:34:13.869610+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Brent",
+      "OPEC",
+      "Saudi",
+      "Arabia",
+      "Iraq"
+    ],
+    "headline": "Brent Crude Market Faces Fragile Surplus Amid Rising Middle East Risks"
   }
 ]
