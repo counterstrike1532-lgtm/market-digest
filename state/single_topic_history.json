@@ -346,5 +346,14 @@
       "Japan"
     ],
     "headline": "The Bank of Japan lifted its benchmark interest rate to 1.5%, marking the highest policy rate recorded since 1995."
+  },
+  {
+    "timestamp": "2026-12-18T19:48:11.635369+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Bank",
+      "Japan"
+    ],
+    "headline": "The Bank of Japan raised its benchmark interest rate to 1.5%, marking the highest borrowing cost seen since 1995."
   }
 ]
