@@ -337,5 +337,14 @@
       "Eggert"
     ],
     "headline": "European steel import quotas threaten industrial capacity recovery"
+  },
+  {
+    "timestamp": "2026-12-18T16:48:16.594489+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Bank",
+      "Japan"
+    ],
+    "headline": "The Bank of Japan lifted its benchmark interest rate to 1.5%, marking the highest policy rate recorded since 1995."
   }
 ]
