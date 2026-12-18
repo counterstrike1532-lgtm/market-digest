@@ -382,5 +382,13 @@
     "value": "17%",
     "numeric_value": 17.0,
     "date": "2026-12-18"
+  },
+  {
+    "entity": "Chapter",
+    "metric": "debt",
+    "period": "",
+    "value": "$25",
+    "numeric_value": 25.0,
+    "date": "2026-12-18"
   }
 ]

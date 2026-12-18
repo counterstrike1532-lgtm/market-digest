@@ -306,5 +306,36 @@
       "Micron"
     ],
     "headline": "Micron reported a 367% annual surge in quarterly revenue alongside a ninefold increase in net income to $47.2 billion, driven by heavy infrastructure demand."
+  },
+  {
+    "timestamp": "2026-12-18T14:15:07.780693+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Equities"
+    ],
+    "headline": "Quantitative momentum driving equity market volatility swings"
+  },
+  {
+    "timestamp": "2026-12-18T14:15:56.834923+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Patrick",
+      "Drahi",
+      "Optimum",
+      "Communications",
+      "Chapter"
+    ],
+    "headline": "Optimum Communications files for Chapter 11 bankruptcy restructuring"
+  },
+  {
+    "timestamp": "2026-12-18T14:16:14.755829+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Brussels",
+      "Europe",
+      "Axel",
+      "Eggert"
+    ],
+    "headline": "European steel import quotas threaten industrial capacity recovery"
   }
 ]

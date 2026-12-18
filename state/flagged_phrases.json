@@ -810,5 +810,25 @@
       "simultaneous cost shocks leave industrial producers with narrower operating margins heading into the new year"
     ],
     "context_snippet": "Escalating infrastructure disruptions and rising monetary costs are squeezing industrial operators across European energy markets:\n\n1. Refinery automation: Poland’s Orlen shifted its main Płock refinery to autonomous mode without IT systems following a cyberattack, halting local exchange gas trading..."
+  },
+  {
+    "date": "2026-12-18",
+    "draft_title": "FT PREMIUM · Unhedged",
+    "flagged_phrases": [
+      "directional U-turns",
+      "mechanical trading systems",
+      "Strategy assets for market neutral and long biased quant funds outpace multi-strat funds by two to one",
+      "feeding on itself"
+    ],
+    "context_snippet": "Equities experienced three major directional U-turns over the past month. This volatility stems from mechanical trading systems rather than shifting economic fundamentals. Strategy assets for market neutral and long biased quant funds outpace multi-strat funds by two to one.\n\nWhen trend following al..."
+  },
+  {
+    "date": "2026-12-18",
+    "draft_title": "FT PREMIUM · Due Diligence",
+    "flagged_phrases": [
+      "debt pile",
+      "leverage walls"
+    ],
+    "context_snippet": "Patrick Drahi filed Optimum Communications for Chapter 11 bankruptcy with an agreement in place with creditors holding nearly all of its $25bn debt pile. This follows a bitter legal dispute over lender coordination that ultimately reached major private credit firms and Wall Street advisors.\n\nUnder t..."
   }
 ]
