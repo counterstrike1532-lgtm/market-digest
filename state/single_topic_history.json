@@ -1,96 +1,5 @@
 [
   {
-    "timestamp": "2026-12-10T20:48:41.505888+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Broadcom"
-    ],
-    "headline": "Broadcom raised its fiscal 2027 AI revenue target to $125 billion after quarterly chip sales reached $22.3 billion, topping analyst estimates."
-  },
-  {
-    "timestamp": "2026-12-11T00:32:25.709861+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Open",
-      "Committee"
-    ],
-    "headline": "Federal Reserve dots signal higher terminal rates amid stretched earnings"
-  },
-  {
-    "timestamp": "2026-12-11T00:32:30.251937+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Industrial",
-      "Melrose",
-      "Industries",
-      "International",
-      "Bain"
-    ],
-    "headline": "Melrose faces takeover bid amid London delisting wave"
-  },
-  {
-    "timestamp": "2026-12-11T00:32:34.722884+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Utah",
-      "Red",
-      "Cat",
-      "Austrian",
-      "Steyr"
-    ],
-    "headline": "US Buyout of Steyr Motors Tests European Defense Autonomy"
-  },
-  {
-    "timestamp": "2026-12-11T00:32:39.768772+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "ExxonMobil",
-      "TotalEnergies",
-      "Shell",
-      "Chevron",
-      "ACCR"
-    ],
-    "headline": "Energy majors post profit surge amid upstream capital debate"
-  },
-  {
-    "timestamp": "2026-12-11T04:27:19.028622+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Broadcom"
-    ],
-    "headline": "Broadcom’s latest quarterly filing reveals a sharp increase in vendor financing liabilities as hardware sales accelerate."
-  },
-  {
-    "timestamp": "2026-12-11T06:05:27.052848+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Neocloud",
-      "Nscale",
-      "Monarch",
-      "West",
-      "Virginia"
-    ],
-    "headline": "Nscale halts data centre construction amid funding crunch"
-  },
-  {
-    "timestamp": "2026-12-11T06:05:32.635340+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "New",
-      "Bulgaria",
-      "Ireland"
-    ],
-    "headline": "EU tobacco tax reform shifts pricing floors across member states"
-  },
-  {
-    "timestamp": "2026-12-11T07:39:11.533454+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Ukraine"
-    ],
-    "headline": "Ukraine adopted its formal state budget for 2027, projecting total expenditures at 7.28 trillion hryvnias alongside a fiscal deficit reaching 1.67 trillion hryvnias."
-  },
-  {
     "timestamp": "2026-12-11T21:54:48.466282+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -389,5 +298,13 @@
       "Oracle"
     ],
     "headline": "Nvidia provided Oracle with $15.7 billion in financing to fund chip purchases, covering 63 percent of its supplier financing needs."
+  },
+  {
+    "timestamp": "2026-12-18T11:14:53.743074+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Micron"
+    ],
+    "headline": "Micron reported a 367% annual surge in quarterly revenue alongside a ninefold increase in net income to $47.2 billion, driven by heavy infrastructure demand."
   }
 ]

@@ -358,5 +358,29 @@
     "value": "$134.9 billion",
     "numeric_value": 134900000000.0,
     "date": "2026-12-17"
+  },
+  {
+    "entity": "Micron",
+    "metric": "revenue",
+    "period": "annual",
+    "value": "367%",
+    "numeric_value": 367.0,
+    "date": "2026-12-18"
+  },
+  {
+    "entity": "Micron",
+    "metric": "profit",
+    "period": "",
+    "value": "$47.2 billion",
+    "numeric_value": 47200000000.0,
+    "date": "2026-12-18"
+  },
+  {
+    "entity": "Micron",
+    "metric": "revenue",
+    "period": "quarterly",
+    "value": "17%",
+    "numeric_value": 17.0,
+    "date": "2026-12-18"
   }
 ]
