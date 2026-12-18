@@ -1767,5 +1767,34 @@
 "sp500": "yfinance",
 "nasdaq": "yfinance"
 }
+},
+{
+"date": "2026-12-18T12:49:10.338421+00:00",
+"collected": 120,
+"after_dedup": 120,
+"after_freshness": 120,
+"prefiltered": 100,
+"ranked": 8,
+"drafted": 2,
+"verdicts": {
+"POST": 2,
+"MAYBE": 0,
+"SKIP": 0
+},
+"figures": {
+"found": 5,
+"not_found": 0,
+"mismatch": 0,
+"unparsed": 0,
+"no_source": 0
+},
+"gemini_successful": 5,
+"gemini_quota_refused": 0,
+"draft_model": "gemini-2.5-flash",
+"market_source": {
+"WIG20 TR (ETF)": "yfinance",
+"sp500": "yfinance",
+"nasdaq": "yfinance"
+}
 }
 ]
