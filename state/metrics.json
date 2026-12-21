@@ -1,63 +1,5 @@
 [
 {
-"date": "2026-09-21T10:46:46.431596+00:00",
-"collected": 172,
-"after_dedup": 172,
-"after_freshness": 172,
-"prefiltered": 100,
-"ranked": 4,
-"drafted": 2,
-"verdicts": {
-"POST": 1,
-"MAYBE": 1,
-"SKIP": 0
-},
-"figures": {
-"found": 5,
-"not_found": 3,
-"mismatch": 0,
-"unparsed": 0,
-"no_source": 0
-},
-"gemini_successful": 5,
-"gemini_quota_refused": 0,
-"draft_model": "gemini-3.5-flash",
-"market_source": {
-"WIG20 TR (ETF)": "yfinance",
-"sp500": "yfinance",
-"nasdaq": "yfinance"
-}
-},
-{
-"date": "2026-09-22T10:11:53.241076+00:00",
-"collected": 201,
-"after_dedup": 201,
-"after_freshness": 201,
-"prefiltered": 100,
-"ranked": 8,
-"drafted": 2,
-"verdicts": {
-"POST": 1,
-"MAYBE": 1,
-"SKIP": 0
-},
-"figures": {
-"found": 4,
-"not_found": 0,
-"mismatch": 2,
-"unparsed": 0,
-"no_source": 0
-},
-"gemini_successful": 5,
-"gemini_quota_refused": 0,
-"draft_model": "gemini-3.5-flash",
-"market_source": {
-"WIG20 TR (ETF)": "yfinance",
-"sp500": "yfinance",
-"nasdaq": "yfinance"
-}
-},
-{
 "date": "2026-09-23T10:13:56.975853+00:00",
 "collected": 211,
 "after_dedup": 211,
@@ -1787,6 +1729,35 @@
 "mismatch": 0,
 "unparsed": 0,
 "no_source": 0
+},
+"gemini_successful": 5,
+"gemini_quota_refused": 0,
+"draft_model": "gemini-2.5-flash",
+"market_source": {
+"WIG20 TR (ETF)": "yfinance",
+"sp500": "yfinance",
+"nasdaq": "yfinance"
+}
+},
+{
+"date": "2026-12-21T15:27:38.142910+00:00",
+"collected": 142,
+"after_dedup": 141,
+"after_freshness": 141,
+"prefiltered": 100,
+"ranked": 8,
+"drafted": 2,
+"verdicts": {
+"POST": 2,
+"MAYBE": 0,
+"SKIP": 0
+},
+"figures": {
+"found": 4,
+"not_found": 0,
+"mismatch": 0,
+"unparsed": 0,
+"no_source": 1
 },
 "gemini_successful": 5,
 "gemini_quota_refused": 0,
