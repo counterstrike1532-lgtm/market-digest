@@ -1,15 +1,5 @@
 [
   {
-    "timestamp": "2026-12-14T22:26:01.621514+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Volvo",
-      "Swedish",
-      "China"
-    ],
-    "headline": "Volvo faces deep margin pressure and declining quarterly unit sales as competition from foreign manufacturers accelerates across European markets."
-  },
-  {
     "timestamp": "2026-12-15T03:58:13.191149+00:00",
     "pipeline": "ft",
     "entities": [
@@ -344,5 +334,14 @@
       "Marsh"
     ],
     "headline": "Marsh recorded 141 cyber insurance claims last week, surging to ten times historical averages as automated attacks accelerate."
+  },
+  {
+    "timestamp": "2026-12-21T22:39:02.343639+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "JPMorgan",
+      "Nasdaq"
+    ],
+    "headline": "US retail participation in equities has contracted sharply over the past year."
   }
 ]
