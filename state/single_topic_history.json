@@ -1,40 +1,5 @@
 [
   {
-    "timestamp": "2026-12-11T21:54:48.466282+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Birkenstock",
-      "Executive",
-      "Officer"
-    ],
-    "headline": "Birkenstock shares plunged 23% after management guided 2027 revenue growth to a modest 5 to 6 percent range alongside a weak start to US holiday sales."
-  },
-  {
-    "timestamp": "2026-12-12T00:44:40.413324+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Jason",
-      "Furman"
-    ],
-    "headline": "Assessing equity wealth effects on consumer spending"
-  },
-  {
-    "timestamp": "2026-12-12T04:14:43.583828+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Ukrainian"
-    ],
-    "headline": "Ukrainian banks reduced their aggregate net profit by 30.8% year-over-year during the first ten months of 2026, falling to 91.2 billion hryvnias."
-  },
-  {
-    "timestamp": "2026-12-12T07:45:05.832302+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Ukraine"
-    ],
-    "headline": "Ukraine adopted its 2027 state budget with total expenditures reaching 7.28 trillion hryvnias, marking a 13.5% increase over the previous year."
-  },
-  {
     "timestamp": "2026-12-14T22:26:01.621514+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -355,5 +320,13 @@
       "Japan"
     ],
     "headline": "The Bank of Japan raised its benchmark interest rate to 1.5%, marking the highest borrowing cost seen since 1995."
+  },
+  {
+    "timestamp": "2026-12-21T12:54:38.540704+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Artificial"
+    ],
+    "headline": "Artificial intelligence infrastructure builders are shifting away from century-long corporate bonds toward short-dated debt secured directly by high-performance hardware."
   }
 ]
