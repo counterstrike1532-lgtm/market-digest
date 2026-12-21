@@ -336,5 +336,13 @@
       "III"
     ],
     "headline": "Dollar hedging demand collides with bank capital limits"
+  },
+  {
+    "timestamp": "2026-12-21T20:16:53.370520+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Marsh"
+    ],
+    "headline": "Marsh recorded 141 cyber insurance claims last week, surging to ten times historical averages as automated attacks accelerate."
   }
 ]
