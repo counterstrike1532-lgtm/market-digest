@@ -1,37 +1,5 @@
 [
   {
-    "entity": "Brands",
-    "metric": "revenue",
-    "period": "",
-    "value": "$500 million",
-    "numeric_value": 500000000.0,
-    "date": "2026-12-07"
-  },
-  {
-    "entity": "Technology",
-    "metric": "backlog",
-    "period": "",
-    "value": "$4.5 trillion",
-    "numeric_value": 4500000000000.0,
-    "date": "2026-12-07"
-  },
-  {
-    "entity": "Built",
-    "metric": "revenue",
-    "period": "",
-    "value": "$500 million",
-    "numeric_value": 500000000.0,
-    "date": "2026-12-07"
-  },
-  {
-    "entity": "GLP",
-    "metric": "loss",
-    "period": "",
-    "value": "1",
-    "numeric_value": 1.0,
-    "date": "2026-12-07"
-  },
-  {
     "entity": "Samsung",
     "metric": "profit",
     "period": "",
@@ -390,5 +358,21 @@
     "value": "$25",
     "numeric_value": 25.0,
     "date": "2026-12-18"
+  },
+  {
+    "entity": "Reserve",
+    "metric": "debt",
+    "period": "",
+    "value": "11",
+    "numeric_value": 11.0,
+    "date": "2026-12-22"
+  },
+  {
+    "entity": "Reserve",
+    "metric": "debt",
+    "period": "",
+    "value": "3",
+    "numeric_value": 3.0,
+    "date": "2026-12-22"
   }
 ]

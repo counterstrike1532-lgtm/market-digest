@@ -280,5 +280,21 @@
       "Cyber"
     ],
     "headline": "Cyber insurance underwriting is undergoing a sharp structural repricing following a tenfold surge in weekly attack claims."
+  },
+  {
+    "timestamp": "2026-12-22T15:14:27.628240+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Reserve"
+    ],
+    "headline": "Regional bank equity sell-off reflects rate fears and growth risks"
+  },
+  {
+    "timestamp": "2026-12-22T15:14:42.726994+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Bank"
+    ],
+    "headline": "Central bank models break down on volatile energy forwards"
   }
 ]
