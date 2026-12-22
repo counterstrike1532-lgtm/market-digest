@@ -1,76 +1,5 @@
 [
   {
-    "timestamp": "2026-12-15T03:58:13.191149+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Equities",
-      "Reserve",
-      "Costco",
-      "Walmart"
-    ],
-    "headline": "Broadening S and P Sell Off Tests Quality Valuations"
-  },
-  {
-    "timestamp": "2026-12-15T03:58:20.536349+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Computer"
-    ],
-    "headline": "Memory chip inflation surges amid AI demand"
-  },
-  {
-    "timestamp": "2026-12-15T08:42:33.072428+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Oracle"
-    ],
-    "headline": "Oracle incurred $31 billion in quarterly capital expenditures to accelerate cloud infrastructure deployment, generating a cash outflow exceeding analyst projections by $10 billion."
-  },
-  {
-    "timestamp": "2026-12-15T10:16:04.555341+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Foreign",
-      "Asian",
-      "Deutsche",
-      "Bank"
-    ],
-    "headline": "Foreign equity inflows drive dollar strength and trade deficit coverage"
-  },
-  {
-    "timestamp": "2026-12-15T10:16:13.025446+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "SoftBank",
-      "OpenAI",
-      "Arm"
-    ],
-    "headline": "SoftBank credit stress highlights venture asset valuation gap"
-  },
-  {
-    "timestamp": "2026-12-15T10:16:16.759525+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Athens",
-      "Greece",
-      "Prime",
-      "Minister",
-      "Kyriakos"
-    ],
-    "headline": "Spyware Scandal Threatens Greek Government Ahead of Budget Vote"
-  },
-  {
-    "timestamp": "2026-12-15T12:02:42.059193+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Stellantis",
-      "North",
-      "America",
-      "RBC"
-    ],
-    "headline": "Stellantis will temporarily idle nine manufacturing plants across North America for durations ranging from one to eight weeks to absorb excess inventory."
-  },
-  {
     "timestamp": "2026-12-16T01:05:39.233007+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -343,5 +272,13 @@
       "Nasdaq"
     ],
     "headline": "US retail participation in equities has contracted sharply over the past year."
+  },
+  {
+    "timestamp": "2026-12-22T12:37:43.534061+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Cyber"
+    ],
+    "headline": "Cyber insurance underwriting is undergoing a sharp structural repricing following a tenfold surge in weekly attack claims."
   }
 ]
