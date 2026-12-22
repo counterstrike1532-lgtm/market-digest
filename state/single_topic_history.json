@@ -296,5 +296,13 @@
       "Bank"
     ],
     "headline": "Central bank models break down on volatile energy forwards"
+  },
+  {
+    "timestamp": "2026-12-22T17:59:41.230983+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "German"
+    ],
+    "headline": "Global corporate and sovereign debt issuance is projected to reach a record $22 trillion in 2027, driven by massive sovereign borrowing needs and heavy cloud capital expenditures."
   }
 ]

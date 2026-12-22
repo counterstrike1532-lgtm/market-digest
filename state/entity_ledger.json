@@ -374,5 +374,45 @@
     "value": "3",
     "numeric_value": 3.0,
     "date": "2026-12-22"
+  },
+  {
+    "entity": "Nvid",
+    "metric": "revenue",
+    "period": "",
+    "value": "6%",
+    "numeric_value": 6.0,
+    "date": "2026-12-22"
+  },
+  {
+    "entity": "Sovereign",
+    "metric": "debt",
+    "period": "",
+    "value": "$22 trillion",
+    "numeric_value": 22000000000000.0,
+    "date": "2026-12-22"
+  },
+  {
+    "entity": "Sovereign",
+    "metric": "revenue",
+    "period": "",
+    "value": "$15 trillion",
+    "numeric_value": 15000000000000.0,
+    "date": "2026-12-22"
+  },
+  {
+    "entity": "Simultaneously",
+    "metric": "debt",
+    "period": "",
+    "value": "$440 billion",
+    "numeric_value": 440000000000.0,
+    "date": "2026-12-22"
+  },
+  {
+    "entity": "Sovereign",
+    "metric": "yield",
+    "period": "",
+    "value": "5%",
+    "numeric_value": 5.0,
+    "date": "2026-12-22"
   }
 ]
