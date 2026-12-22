@@ -304,5 +304,15 @@
       "German"
     ],
     "headline": "Global corporate and sovereign debt issuance is projected to reach a record $22 trillion in 2027, driven by massive sovereign borrowing needs and heavy cloud capital expenditures."
+  },
+  {
+    "timestamp": "2026-12-22T20:52:43.076405+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "ServiceNow",
+      "Enterprise",
+      "Salesforce"
+    ],
+    "headline": "Enterprise software providers face severe valuation headwinds as corporate technology budgets shift toward infrastructure spending and automation tools."
   }
 ]

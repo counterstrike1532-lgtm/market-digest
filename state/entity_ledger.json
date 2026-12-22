@@ -414,5 +414,13 @@
     "value": "5%",
     "numeric_value": 5.0,
     "date": "2026-12-22"
+  },
+  {
+    "entity": "Persistent",
+    "metric": "yield",
+    "period": "",
+    "value": "5%",
+    "numeric_value": 5.0,
+    "date": "2026-12-22"
   }
 ]

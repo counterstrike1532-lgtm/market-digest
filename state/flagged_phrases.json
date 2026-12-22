@@ -932,5 +932,26 @@
       "heavy debt pipeline"
     ],
     "context_snippet": "Global debt issuance is projected to reach $22 trillion in 2027, driven by heavy sovereign borrowing requirements and expansive cloud capital expenditures.\n\nSovereign bond sales will account for $15 trillion of this total, featuring US gross issuance at $4.5 trillion alongside German federal supply..."
+  },
+  {
+    "date": "2026-12-22",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Persistent 5% benchmark bond yields and heavy sovereign issuance are tightening global liquidity conditions as supply pressures build across core markets",
+      "This macro tightening raises borrowing costs for corporate issuers, driving capital away from speculative assets toward high-yield fixed-income instruments"
+    ],
+    "context_snippet": "Persistent 5% benchmark bond yields and heavy sovereign issuance are tightening global liquidity conditions as supply pressures build across core markets:\n\n1. Global debt issuance: Sovereign and corporate bond volume is projected to reach $22 trillion in 2027, driven by $4.5 trillion in gross U.S. b..."
+  },
+  {
+    "date": "2026-12-22",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "acute valuation headwinds",
+      "noticeable multiple compression",
+      "reprice future cash flows against technological disruption",
+      "mask slowing organic top-line expansion",
+      "preserve operational scale"
+    ],
+    "context_snippet": "Enterprise software providers face acute valuation headwinds as corporate IT budgets shift toward raw infrastructure and automation tools.\n\nSoftware firms like ServiceNow and Salesforce have experienced noticeable multiple compression over the past year as investors reprice future cash flows against..."
   }
 ]
