@@ -258,5 +258,13 @@
       "Salesforce"
     ],
     "headline": "Salesforce announced plans to charge between 1 and 10 cents for every autonomous agent action starting in February."
+  },
+  {
+    "timestamp": "2026-12-23T15:06:59.366436+00:00",
+    "pipeline": "ft",
+    "entities": [
+      "Reserve"
+    ],
+    "headline": "Fed funds rate targets and market tightening expectations"
   }
 ]

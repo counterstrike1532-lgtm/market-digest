@@ -366,5 +366,13 @@
     "value": "$44 billion",
     "numeric_value": 44000000000.0,
     "date": "2026-12-23"
+  },
+  {
+    "entity": "Reserve",
+    "metric": "yield",
+    "period": "",
+    "value": "10",
+    "numeric_value": 10.0,
+    "date": "2026-12-23"
   }
 ]
