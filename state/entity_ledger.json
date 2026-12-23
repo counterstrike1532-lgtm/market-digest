@@ -374,5 +374,21 @@
     "value": "10",
     "numeric_value": 10.0,
     "date": "2026-12-23"
+  },
+  {
+    "entity": "Enacted",
+    "metric": "revenue",
+    "period": "",
+    "value": "$44 billion",
+    "numeric_value": 44000000000.0,
+    "date": "2026-12-23"
+  },
+  {
+    "entity": "Capital",
+    "metric": "yield",
+    "period": "",
+    "value": "5.03%",
+    "numeric_value": 5.03,
+    "date": "2026-12-23"
   }
 ]
