@@ -1,69 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16T01:05:39.233007+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Goldman",
-      "Sachs"
-    ],
-    "headline": "Goldman Sachs advises shifting portfolio exposure away from semiconductor makers toward service sectors where artificial intelligence can automate labor costs."
-  },
-  {
-    "timestamp": "2026-12-16T03:05:16.369497+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Reserve",
-      "FOMC",
-      "Turkish"
-    ],
-    "headline": "Federal Reserve Independence Faces Political Pressures"
-  },
-  {
-    "timestamp": "2026-12-16T03:05:33.058550+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Britain",
-      "North",
-      "Sea",
-      "Link"
-    ],
-    "headline": "European power grids face severe cross border pricing strains"
-  },
-  {
-    "timestamp": "2026-12-16T05:03:33.382435+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Oracle"
-    ],
-    "headline": "Oracle posted $22.1 billion in quarterly revenue, yet recorded a $24.4 billion cash deficit as heavy infrastructure deployment outpaced cash generation."
-  },
-  {
-    "timestamp": "2026-12-16T06:04:22.583033+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "KBW"
-    ],
-    "headline": "KBW bank index slips into bear market territory"
-  },
-  {
-    "timestamp": "2026-12-16T06:04:37.933830+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Nato",
-      "Jens",
-      "Stoltenberg"
-    ],
-    "headline": "NATO Support Commitments Versus Ukraine Capital Needs"
-  },
-  {
-    "timestamp": "2026-12-16T07:23:58.100403+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Pfizer"
-    ],
-    "headline": "Pfizer projects fiscal year 2027 revenue between $58 billion and $61 billion with earnings of $2.70 to $2.90 per share."
-  },
-  {
     "timestamp": "2026-12-16T15:59:45.079599+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -314,5 +250,13 @@
       "Salesforce"
     ],
     "headline": "Enterprise software providers face severe valuation headwinds as corporate technology budgets shift toward infrastructure spending and automation tools."
+  },
+  {
+    "timestamp": "2026-12-23T12:14:49.734042+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Salesforce"
+    ],
+    "headline": "Salesforce announced plans to charge between 1 and 10 cents for every autonomous agent action starting in February."
   }
 ]

@@ -953,5 +953,28 @@
       "preserve operational scale"
     ],
     "context_snippet": "Enterprise software providers face acute valuation headwinds as corporate IT budgets shift toward raw infrastructure and automation tools.\n\nSoftware firms like ServiceNow and Salesforce have experienced noticeable multiple compression over the past year as investors reprice future cash flows against..."
+  },
+  {
+    "date": "2026-12-23",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Widening geopolitical friction",
+      "revenue visibility",
+      "Ratings pressure",
+      "Supply choke points",
+      "raise the hurdle rate"
+    ],
+    "context_snippet": "Widening geopolitical friction and regulatory barriers are altering capital allocation across global infrastructure and tech supply chains:\n\n1. Export curbs threaten revenue visibility: US lawmakers approved sweeping restrictions on advanced AI chips and equipment, putting over $44 billion in projec..."
+  },
+  {
+    "date": "2026-12-23",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "capturing the underlying transaction flows",
+      "accelerating demand for independent storage layers",
+      "value creation in enterprise software is migrating",
+      "infrastructure providers managing corporate data"
+    ],
+    "context_snippet": "Salesforce announced plans to charge between 1 and 10 cents for every autonomous agent action starting in February. \n\nAs software tools evolve into independent agents executing multi-step tasks without human oversight, centralized database providers are capturing the underlying transaction flows. En..."
   }
 ]
