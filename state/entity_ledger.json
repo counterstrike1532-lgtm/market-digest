@@ -390,5 +390,21 @@
     "value": "5.03%",
     "numeric_value": 5.03,
     "date": "2026-12-23"
+  },
+  {
+    "entity": "Nvid",
+    "metric": "revenue",
+    "period": "",
+    "value": "6%",
+    "numeric_value": 6.0,
+    "date": "2026-12-23"
+  },
+  {
+    "entity": "PCE",
+    "metric": "yield",
+    "period": "",
+    "value": "5.03%",
+    "numeric_value": 5.03,
+    "date": "2026-12-23"
   }
 ]
