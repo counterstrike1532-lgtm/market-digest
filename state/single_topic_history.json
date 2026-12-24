@@ -1,14 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17T19:45:56.485448+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Nvidia",
-      "Oracle"
-    ],
-    "headline": "Nvidia provided Oracle with $15.7 billion in financing to fund chip purchases, covering 63 percent of its supplier financing needs."
-  },
-  {
     "timestamp": "2026-12-18T11:14:53.743074+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -181,5 +172,16 @@
       "Enterprises"
     ],
     "headline": "Icahn Enterprises faces mounting capital pressures as holding company debt maturities approach alongside sustained losses from market hedges."
+  },
+  {
+    "timestamp": "2026-12-24T20:40:45.971734+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "CoreWeave",
+      "SpaceX",
+      "Credit",
+      "Oracle"
+    ],
+    "headline": "Credit markets are demanding significantly higher risk premiums from enterprise infrastructure providers as capital expenditure outlays accelerate."
   }
 ]

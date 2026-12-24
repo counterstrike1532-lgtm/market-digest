@@ -398,5 +398,13 @@
     "value": "127.2%",
     "numeric_value": 127.2,
     "date": "2026-12-24"
+  },
+  {
+    "entity": "Oracle",
+    "metric": "debt",
+    "period": "annual",
+    "value": "3.56%",
+    "numeric_value": 3.56,
+    "date": "2026-12-24"
   }
 ]
