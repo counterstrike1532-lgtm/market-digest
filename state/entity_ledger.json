@@ -1,21 +1,5 @@
 [
   {
-    "entity": "Micron",
-    "metric": "profit",
-    "period": "",
-    "value": "45%",
-    "numeric_value": 45.0,
-    "date": "2026-12-09"
-  },
-  {
-    "entity": "Future",
-    "metric": "backlog",
-    "period": "",
-    "value": "42",
-    "numeric_value": 42.0,
-    "date": "2026-12-09"
-  },
-  {
     "entity": "EBI",
     "metric": "profit",
     "period": "",
@@ -406,5 +390,13 @@
     "value": "5.03%",
     "numeric_value": 5.03,
     "date": "2026-12-23"
+  },
+  {
+    "entity": "Ukraine",
+    "metric": "debt",
+    "period": "",
+    "value": "127.2%",
+    "numeric_value": 127.2,
+    "date": "2026-12-24"
   }
 ]

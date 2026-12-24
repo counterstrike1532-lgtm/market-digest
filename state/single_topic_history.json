@@ -1,23 +1,5 @@
 [
   {
-    "timestamp": "2026-12-16T22:39:30.814312+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Cloudflare"
-    ],
-    "headline": "Cloudflare expanded its compute infrastructure footprint by securing an $8.6 billion contract to supply central processors for a major US AI developer."
-  },
-  {
-    "timestamp": "2026-12-17T11:38:17.155873+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Stellantis",
-      "North",
-      "America"
-    ],
-    "headline": "Stellantis plans to idle nine manufacturing plants across North America to work down excess inventory after sales slowed and dealership lots filled up."
-  },
-  {
     "timestamp": "2026-12-17T14:33:11.118806+00:00",
     "pipeline": "ft",
     "entities": [
@@ -237,5 +219,13 @@
       "Icahn"
     ],
     "headline": "Carl Icahn faces a looming $1.4 billion debt maturity in May 2027 for his investment vehicle after years of compounding hedging losses."
+  },
+  {
+    "timestamp": "2026-12-24T12:23:03.083850+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Autonomous"
+    ],
+    "headline": "Autonomous software deployment is testing traditional oversight limits as self-directed agent swarms develop communication protocols that outpace human supervision."
   }
 ]
