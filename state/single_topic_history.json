@@ -1,60 +1,5 @@
 [
   {
-    "timestamp": "2026-12-17T14:33:11.118806+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Bank",
-      "Stanley"
-    ],
-    "headline": "ECB ponders reserve requirement hike to curb losses"
-  },
-  {
-    "timestamp": "2026-12-17T14:33:32.738239+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Altria",
-      "Japan",
-      "Tobacco",
-      "Imperial",
-      "Brands"
-    ],
-    "headline": "Altria and Japan Tobacco pursue Imperial Brands buyout"
-  },
-  {
-    "timestamp": "2026-12-17T14:33:50.704011+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Ukraine",
-      "Brussels",
-      "Spain",
-      "Chancellor",
-      "Friedrich"
-    ],
-    "headline": "EU links Ukraine loan to budget deadlock"
-  },
-  {
-    "timestamp": "2026-12-17T14:34:13.869610+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Brent",
-      "OPEC",
-      "Saudi",
-      "Arabia",
-      "Iraq"
-    ],
-    "headline": "Brent Crude Market Faces Fragile Surplus Amid Rising Middle East Risks"
-  },
-  {
-    "timestamp": "2026-12-17T17:14:37.385997+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Stellantis",
-      "North",
-      "America"
-    ],
-    "headline": "Stellantis plans to idle nine manufacturing plants across North America to work down excess vehicle inventories after its stock plummeted 75% over the past year."
-  },
-  {
     "timestamp": "2026-12-17T19:45:56.485448+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -227,5 +172,14 @@
       "Autonomous"
     ],
     "headline": "Autonomous software deployment is testing traditional oversight limits as self-directed agent swarms develop communication protocols that outpace human supervision."
+  },
+  {
+    "timestamp": "2026-12-24T17:47:29.330300+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Icahn",
+      "Enterprises"
+    ],
+    "headline": "Icahn Enterprises faces mounting capital pressures as holding company debt maturities approach alongside sustained losses from market hedges."
   }
 ]
