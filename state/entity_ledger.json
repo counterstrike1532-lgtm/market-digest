@@ -1,21 +1,5 @@
 [
   {
-    "entity": "EBI",
-    "metric": "profit",
-    "period": "",
-    "value": "30%",
-    "numeric_value": 30.0,
-    "date": "2026-12-10"
-  },
-  {
-    "entity": "Non",
-    "metric": "debt",
-    "period": "",
-    "value": "41%",
-    "numeric_value": 41.0,
-    "date": "2026-12-10"
-  },
-  {
     "entity": "Chevron",
     "metric": "capex",
     "period": "",
@@ -406,5 +390,13 @@
     "value": "3.56%",
     "numeric_value": 3.56,
     "date": "2026-12-24"
+  },
+  {
+    "entity": "French",
+    "metric": "debt",
+    "period": "",
+    "value": "5%",
+    "numeric_value": 5.0,
+    "date": "2026-12-25"
   }
 ]

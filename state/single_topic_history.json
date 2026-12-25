@@ -1,14 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18T19:48:11.635369+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Bank",
-      "Japan"
-    ],
-    "headline": "The Bank of Japan raised its benchmark interest rate to 1.5%, marking the highest borrowing cost seen since 1995."
-  },
-  {
     "timestamp": "2026-12-21T12:54:38.540704+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -152,5 +143,15 @@
       "Texas"
     ],
     "headline": "Texas power connection requests have reached 474 gigawatts, driven largely by new data center applications."
+  },
+  {
+    "timestamp": "2026-12-25T20:35:49.252056+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Grid",
+      "Horowitz",
+      "Texas"
+    ],
+    "headline": "Grid connection queues and power supply constraints are emerging as primary bottlenecks for artificial intelligence expansion."
   }
 ]

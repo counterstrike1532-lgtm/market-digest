@@ -1113,5 +1113,30 @@
       "elevate operational hurdles"
     ],
     "context_snippet": "Persistent grid and fuel constraints are testing industrial output limits across major energy markets.\n\n• <b>[Texas Grid Overload:]</b> Power connection requests in Texas reached 474 gigawatts, representing five times the state record peak consumption.\n• <b>[Russian Refinery Drops:]</b> Russian refi..."
+  },
+  {
+    "date": "2026-12-25",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "shifting sovereign backstops",
+      "Data center queue gridlock",
+      "Sovereign yield divergence",
+      "Refining capacity contraction",
+      "binding supply constraints",
+      "capital expenditure hurdle rate",
+      "tightening state fiscal tolerances"
+    ],
+    "context_snippet": "Grid bottlenecks and shifting sovereign backstops are tightening credit conditions across capital-intensive sectors:\n\n1. Data center queue gridlock: Texas power connection applications hit 474 gigawatts, with 90% tied to computing infrastructure. This demand outstrips peak state generation capacity..."
+  },
+  {
+    "date": "2026-12-25",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "processing workloads rely on data centers that require upfront debt financing and immediate grid access",
+      "historical peak demand",
+      "compute scaling faces physical delays",
+      "operational models generate cash flow"
+    ],
+    "context_snippet": "Grid connection queues and power supply constraints are emerging as primary bottlenecks for artificial intelligence expansion. Andreessen Horowitz highlights that processing workloads rely on data centers that require upfront debt financing and immediate grid access. In Texas alone, connection reque..."
   }
 ]
