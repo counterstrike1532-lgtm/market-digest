@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-18T11:14:53.743074+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Micron"
-    ],
-    "headline": "Micron reported a 367% annual surge in quarterly revenue alongside a ninefold increase in net income to $47.2 billion, driven by heavy infrastructure demand."
-  },
-  {
     "timestamp": "2026-12-18T14:15:07.780693+00:00",
     "pipeline": "ft",
     "entities": [
@@ -183,5 +175,14 @@
       "Oracle"
     ],
     "headline": "Credit markets are demanding significantly higher risk premiums from enterprise infrastructure providers as capital expenditure outlays accelerate."
+  },
+  {
+    "timestamp": "2026-12-25T12:08:14.675805+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Connection",
+      "Texas"
+    ],
+    "headline": "Connection queues for Texas data centers hit 474 gigawatts, exceeding the state's record peak power consumption by five times."
   }
 ]
