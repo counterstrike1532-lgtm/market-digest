@@ -1161,5 +1161,25 @@
       "raises operational hurdle rates across the entire technology sector"
     ],
     "context_snippet": "Morgan Stanley calculations show US artificial intelligence data centers face a 38 gigawatt power deficit by 2028 that regional utility grids cannot supply for approximately six years. \n\nThis generation shortfall threatens the infrastructure expansion assumptions underpinning projected equity market..."
+  },
+  {
+    "date": "2026-12-28",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Tightening grid constraints and escalating hardware expenditures are exposing capital-efficiency limits across the artificial intelligence sector.",
+      "Operational Cash Burn",
+      "incoming revenue streams dependent on unproven model adoption",
+      "capacity bottlenecks force hyperscalers to re-evaluate capital allocation as high hurdle rates test infrastructure payback periods"
+    ],
+    "context_snippet": "Tightening grid constraints and escalating hardware expenditures are exposing capital-efficiency limits across the artificial intelligence sector. \n\n• <b>[Grid Power Deficit]:</b> Morgan Stanley estimates a 38 gigawatt power shortfall for US data centers by 2028, extending connection timelines up to..."
+  },
+  {
+    "date": "2026-12-28",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "shifting the balance of power",
+      "compression accelerates margin normalization"
+    ],
+    "context_snippet": "Falling hourly rental rates for high-performance graphics processing units indicate that compute capacity is beginning to catch up with immediate enterprise demand. \n\nRental prices for Nvidia H100 units dropped 10.3% in a single day to reach $2.52 per hour as market tightness eased across major clou..."
   }
 ]

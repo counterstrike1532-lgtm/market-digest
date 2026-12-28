@@ -1,21 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21T17:04:54.605659+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "III"
-    ],
-    "headline": "Dollar hedging demand collides with bank capital limits"
-  },
-  {
-    "timestamp": "2026-12-21T20:16:53.370520+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Marsh"
-    ],
-    "headline": "Marsh recorded 141 cyber insurance claims last week, surging to ten times historical averages as automated attacks accelerate."
-  },
-  {
     "timestamp": "2026-12-21T22:39:02.343639+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -154,5 +138,14 @@
       "Stanley"
     ],
     "headline": "Morgan Stanley calculations show US artificial intelligence data centers face a 38 gigawatt power deficit by 2028 that regional utility grids cannot supply for approximately six ye"
+  },
+  {
+    "timestamp": "2026-12-28T21:32:02.213639+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Nvidia",
+      "H100"
+    ],
+    "headline": "Falling hourly rental rates for high-performance graphics processing units indicate that compute capacity is beginning to catch up with immediate enterprise demand."
   }
 ]
