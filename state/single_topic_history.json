@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-21T12:54:38.540704+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Artificial"
-    ],
-    "headline": "Artificial intelligence infrastructure builders are shifting away from century-long corporate bonds toward short-dated debt secured directly by high-performance hardware."
-  },
-  {
     "timestamp": "2026-12-21T17:04:54.605659+00:00",
     "pipeline": "ft",
     "entities": [
@@ -153,5 +145,14 @@
       "Texas"
     ],
     "headline": "Grid connection queues and power supply constraints are emerging as primary bottlenecks for artificial intelligence expansion."
+  },
+  {
+    "timestamp": "2026-12-28T14:09:03.972908+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Morgan",
+      "Stanley"
+    ],
+    "headline": "Morgan Stanley calculations show US artificial intelligence data centers face a 38 gigawatt power deficit by 2028 that regional utility grids cannot supply for approximately six ye"
   }
 ]

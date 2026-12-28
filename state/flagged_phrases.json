@@ -1138,5 +1138,28 @@
       "operational models generate cash flow"
     ],
     "context_snippet": "Grid connection queues and power supply constraints are emerging as primary bottlenecks for artificial intelligence expansion. Andreessen Horowitz highlights that processing workloads rely on data centers that require upfront debt financing and immediate grid access. In Texas alone, connection reque..."
+  },
+  {
+    "date": "2026-12-28",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "simultaneous friction",
+      "Software cash burn",
+      "maritime insurance friction",
+      "infrastructure squeeze",
+      "downstream ecosystem participants"
+    ],
+    "context_snippet": "AI infrastructure expansion faces simultaneous friction across energy supply, software monetization, and physical logistics:\n\n1. Grid capacity bottlenecks: US data centers face a 38 gigawatt power shortfall by 2028 that transmission upgrades will take six years to resolve, according to Morgan Stanle..."
+  },
+  {
+    "date": "2026-12-28",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "infrastructure expansion assumptions underpinning projected equity market earnings growth",
+      "margin compression as grid connection delays idle purchased server hardware",
+      "structural mismatch between capital deployment schedules and physical transmission capacity",
+      "raises operational hurdle rates across the entire technology sector"
+    ],
+    "context_snippet": "Morgan Stanley calculations show US artificial intelligence data centers face a 38 gigawatt power deficit by 2028 that regional utility grids cannot supply for approximately six years. \n\nThis generation shortfall threatens the infrastructure expansion assumptions underpinning projected equity market..."
   }
 ]
