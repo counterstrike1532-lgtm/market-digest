@@ -1,29 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22T15:14:27.628240+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Reserve"
-    ],
-    "headline": "Regional bank equity sell-off reflects rate fears and growth risks"
-  },
-  {
-    "timestamp": "2026-12-22T15:14:42.726994+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Bank"
-    ],
-    "headline": "Central bank models break down on volatile energy forwards"
-  },
-  {
-    "timestamp": "2026-12-22T17:59:41.230983+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "German"
-    ],
-    "headline": "Global corporate and sovereign debt issuance is projected to reach a record $22 trillion in 2027, driven by massive sovereign borrowing needs and heavy cloud capital expenditures."
-  },
-  {
     "timestamp": "2026-12-22T20:52:43.076405+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -152,5 +128,14 @@
       "States"
     ],
     "headline": "Analog semiconductor producers are seeing steady demand from automotive and industrial applications despite slowing broader technology spending."
+  },
+  {
+    "timestamp": "2026-12-29T18:52:15.502406+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Low",
+      "Russell"
+    ],
+    "headline": "Low-rated corporate borrowers face a looming $2.1 trillion debt refinancing wall through the end of 2030 as elevated borrowing costs persist."
   }
 ]

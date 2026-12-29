@@ -310,5 +310,29 @@
     "value": "13%",
     "numeric_value": 13.0,
     "date": "2026-12-29"
+  },
+  {
+    "entity": "Low",
+    "metric": "debt",
+    "period": "",
+    "value": "$2.1 trillion",
+    "numeric_value": 2100000000000.0,
+    "date": "2026-12-29"
+  },
+  {
+    "entity": "Russell",
+    "metric": "profit",
+    "period": "",
+    "value": "63%",
+    "numeric_value": 63.0,
+    "date": "2026-12-29"
+  },
+  {
+    "entity": "With",
+    "metric": "yield",
+    "period": "",
+    "value": "5%",
+    "numeric_value": 5.0,
+    "date": "2026-12-29"
   }
 ]
