@@ -1181,5 +1181,29 @@
       "compression accelerates margin normalization"
     ],
     "context_snippet": "Falling hourly rental rates for high-performance graphics processing units indicate that compute capacity is beginning to catch up with immediate enterprise demand. \n\nRental prices for Nvidia H100 units dropped 10.3% in a single day to reach $2.52 per hour as market tightness eased across major clou..."
+  },
+  {
+    "date": "2026-12-29",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "reprice geopolitical risk",
+      "macro friction"
+    ],
+    "context_snippet": "Escalating export controls and high interest rates are forcing supply chains to reprice geopolitical risk across global technology markets:\n\n1. Semiconductor export enforcement: The White House allowed stricter export controls on advanced chips to become law without a signature, shifting compliance..."
+  },
+  {
+    "date": "2026-12-29",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "mounting financial pressure",
+      "cash burn expands",
+      "operating ratio where expenses doubled revenues",
+      "corporate demand softened",
+      "widening deficit",
+      "timely platform monetization",
+      "cash burn compresses software valuations",
+      "restore subscriber momentum"
+    ],
+    "context_snippet": "OpenAI is facing mounting financial pressure as revenue growth slows and cash burn expands ahead of an anticipated initial public offering.\n\nThe artificial intelligence developer spent over $13.5 billion more than it generated in the final quarter, resulting in an operating ratio where expenses doub..."
   }
 ]

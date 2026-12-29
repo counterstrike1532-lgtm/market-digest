@@ -1,13 +1,5 @@
 [
   {
-    "entity": "Nov",
-    "metric": "revenue",
-    "period": "",
-    "value": "42%",
-    "numeric_value": 42.0,
-    "date": "2026-12-14"
-  },
-  {
     "entity": "Equities",
     "metric": "yield",
     "period": "",
@@ -294,5 +286,13 @@
     "value": "13.5 billion",
     "numeric_value": 13500000000.0,
     "date": "2026-12-28"
+  },
+  {
+    "entity": "Escalating",
+    "metric": "yield",
+    "period": "",
+    "value": "5.03%",
+    "numeric_value": 5.03,
+    "date": "2026-12-29"
   }
 ]
