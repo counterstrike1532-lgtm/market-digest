@@ -294,5 +294,21 @@
     "value": "5.03%",
     "numeric_value": 5.03,
     "date": "2026-12-29"
+  },
+  {
+    "entity": "Devices",
+    "metric": "revenue",
+    "period": "quarterly",
+    "value": "24%",
+    "numeric_value": 24.0,
+    "date": "2026-12-29"
+  },
+  {
+    "entity": "Data",
+    "metric": "revenue",
+    "period": "",
+    "value": "13%",
+    "numeric_value": 13.0,
+    "date": "2026-12-29"
   }
 ]

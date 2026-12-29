@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-22T12:37:43.534061+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Cyber"
-    ],
-    "headline": "Cyber insurance underwriting is undergoing a sharp structural repricing following a tenfold surge in weekly attack claims."
-  },
-  {
     "timestamp": "2026-12-22T15:14:27.628240+00:00",
     "pipeline": "ft",
     "entities": [
@@ -148,5 +140,17 @@
       "Oracle"
     ],
     "headline": "OpenAI is facing mounting financial pressure as revenue growth slows and cash burn expands ahead of its anticipated initial public offering."
+  },
+  {
+    "timestamp": "2026-12-29T13:28:35.182218+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Analog",
+      "Texas",
+      "Instruments",
+      "United",
+      "States"
+    ],
+    "headline": "Analog semiconductor producers are seeing steady demand from automotive and industrial applications despite slowing broader technology spending."
   }
 ]
