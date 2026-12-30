@@ -1315,3 +1315,45 @@ def test_main_normalizes_shape_for_editor_and_preserves_editor_failed_badge(monk
     assert editor_calls == ["single"]
     out = capsys.readouterr().out
     assert "⚠️ [RAW DRAFT: EDITOR FAILED]" in out
+
+
+def test_main_logs_editor_failed_reason_and_isolates_per_block_exception(monkeypatch, tmp_path, caplog):
+    import logging
+
+    _stub_common_run(monkeypatch, tmp_path, ["main.py", "--no-charts", "--dry"])
+    monkeypatch.setattr(
+        brain,
+        "draft",
+        lambda *a, **kw: (
+            "SHAPE: digest\n"
+            "BODY: First draft body text.\n"
+            "FIGURES: none used\n"
+            "SOURCE: Story 1\n"
+            "WHY_THIS_ONE: test\n"
+            "VERDICT: POST\n"
+            "WHY: ok\n"
+            "CHECK_FIRST: -\n\n"
+            "SHAPE: A. MECHANISM\n"
+            "BODY: Second draft body text.\n"
+            "FIGURES: none used\n"
+            "SOURCE: Story 1\n"
+            "WHY_THIS_ONE: test\n"
+            "VERDICT: POST\n"
+            "WHY: ok\n"
+            "CHECK_FIRST: -"
+        ),
+    )
+
+    def fake_editor(text, draft_type="single"):
+        if draft_type == "digest":
+            raise RuntimeError("HTTP 503 boom")
+        return "Edited second draft body."
+
+    monkeypatch.setattr(brain, "edit_and_humanize_draft", fake_editor)
+
+    with caplog.at_level(logging.WARNING):
+        rc = main.main()
+
+    assert rc == 0
+    assert "Main DRAFT 1 EDITOR FAILED (digest): HTTP 503 boom" in caplog.text
+    assert "Main DRAFT 2 EDITOR FAILED" not in caplog.text

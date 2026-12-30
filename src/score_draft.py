@@ -119,8 +119,13 @@ def check_length(text: str, low: str, shape: str = "auto"):
 
 
 def check_truncation(text: str, low: str):
-    clean = text.strip().rstrip("` \t\r\n")
-    ok = bool(clean) and (clean[-1] in ('.', '!', '?', '"') or clean.endswith(('."', '!"', '?"')))
+    clean = re.sub(r"(?:\s*</\w+>\s*)+$", "", text.strip()).rstrip("` \t\r\n")
+    valid_endings = ('.', '!', '?', '"', "'", '\u201d', '\u2019')
+    valid_quoted = (
+        '."', '!"', '?"', ".'", "!'", "?'",
+        '.\u201d', '!\u201d', '?\u201d', '.\u2019', '!\u2019', '?\u2019',
+    )
+    ok = bool(clean) and (clean[-1] in valid_endings or clean.endswith(valid_quoted))
     return ok, ("ок" if ok else "текст не завершён закрывающей пунктуацией (. / ! / ? / \"), возможен обрыв")
 
 
@@ -314,23 +319,40 @@ if __name__ == "__main__":
 _WORD_NUMS: dict[str, str] = {
     "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
     "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten",
-    "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty",
+    "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen",
+    "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen",
+    "19": "nineteen", "20": "twenty", "30": "thirty", "40": "forty",
+    "50": "fifty", "60": "sixty", "70": "seventy", "80": "eighty",
+    "90": "ninety", "100": "hundred",
 }
 
-_NUM_TOKEN_RE = re.compile(r'(?<![A-Za-z0-9])(\d+(?:[.,]\d+)?)(?=[A-Za-z%]?|[^\w]|$)')
-_RANGE_RE = re.compile(r'(\d+(?:[.,]\d+)?)\s*%?\s*(?:to|–|-)\s*(\d+(?:[.,]\d+)?)', re.IGNORECASE)
-_SHORT_YEAR_RANGE_RE = re.compile(r'(?<!\d)((?:19|20)\d{2})\s*[-–]\s*(\d{2})(?!\d)')
+_NUM_TOKEN_RE = re.compile(
+    r'(?<![A-Za-z0-9])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)'
+    r'(?=(?:%|(?:bn|mn|tn|mld|mln|bln|tys|bps|TWh|GWh|MWh|GW|MW|[BMTkx])(?![A-Za-z0-9]))|[^\w]|$)',
+    re.IGNORECASE,
+)
+_RANGE_RE = re.compile(
+    r'(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)\s*%?\s*(?:to|–|—|-)\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)',
+    re.IGNORECASE,
+)
+_SHORT_YEAR_RANGE_RE = re.compile(r'(?<!\d)((?:19|20)\d{2})\s*[-–—]\s*(\d{2})(?!\d)')
+
+
+def _normalize_num_token(raw: str) -> str:
+    if re.fullmatch(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?', raw):
+        return raw.replace(',', '')
+    return raw.replace(',', '.')
 
 
 def extract_numbers(text: str) -> list[str]:
     """Извлекает числовые токены (целые и десятичные), исключая маркеры списков в начале строк."""
     cleaned_lines = []
     for line in text.splitlines():
-        cl = re.sub(r'^\s*(?:[•\-*]\s*)?(?:<\w+>\s*)?(?:\d+[.)]\s*)?', '', line)
+        cl = re.sub(r'^\s*(?:[•\-*]\s*)?(?:</?\w+>\s*)*(?:\d+[.)]\s*)?', '', line)
         cleaned_lines.append(cl)
     cleaned = "\n".join(cleaned_lines)
     matches = _NUM_TOKEN_RE.finditer(cleaned)
-    return [m.group(1).replace(',', '.') for m in matches]
+    return [_normalize_num_token(m.group(1)) for m in matches]
 
 
 def check_number_preservation(stage1_text: str, stage2_text: str) -> tuple[bool, str]:
@@ -340,6 +362,7 @@ def check_number_preservation(stage1_text: str, stage2_text: str) -> tuple[bool,
 
     s1_nums = extract_numbers(stage1_text)
     s2_nums = extract_numbers(stage2_text)
+    s1_low = stage1_text.lower()
     s2_low = stage2_text.lower()
 
     # Editor разворачивает сокращённые диапазоны лет (напр., 2028-34 -> 2028 to 2034)
@@ -348,11 +371,11 @@ def check_number_preservation(stage1_text: str, stage2_text: str) -> tuple[bool,
     for m in _SHORT_YEAR_RANGE_RE.finditer(stage1_text):
         start, short = m.group(1), m.group(2)
         full_end = start[:2] + short
-        if re.search(rf'(?<!\d){start}\s*(?:to|through|until|-|–)\s*{full_end}(?!\d)', stage2_text, re.IGNORECASE):
+        if re.search(rf'(?<!\d){start}\s*(?:to|through|until|and|-|–|—)\s*{full_end}(?!\d)', stage2_text, re.IGNORECASE):
             expanded_years.update({start, short})
 
     ranges = _RANGE_RE.findall(stage1_text)
-    range_pairs = [(r[0].replace(',', '.'), r[1].replace(',', '.')) for r in ranges]
+    range_pairs = [(_normalize_num_token(r[0]), _normalize_num_token(r[1])) for r in ranges]
 
     missing = []
     for n_str in s1_nums:
@@ -403,6 +426,18 @@ def check_number_preservation(stage1_text: str, stage2_text: str) -> tuple[bool,
             if matched:
                 continue
 
+        if "bps" in s1_low or "basis point" in s1_low:
+            pct_val = val / 100.0
+            for s2_val_str in s2_nums:
+                try:
+                    if abs(float(s2_val_str) - pct_val) < 1e-4:
+                        matched = True
+                        break
+                except ValueError:
+                    pass
+            if matched:
+                continue
+
         if n_str in _WORD_NUMS and re.search(rf"\b{_WORD_NUMS[n_str]}\b", s2_low):
             continue
 
@@ -421,9 +456,9 @@ def check_number_preservation(stage1_text: str, stage2_text: str) -> tuple[bool,
         # чтобы единичные вспомогательные цифры (вроде "five-year" или второстепенных долей)
         # не приводили к ложному сбою редактора.
         major_s1_nums = {
-            m.group(1).replace(',', '.')
+            _normalize_num_token(m.group(1))
             for m in re.finditer(
-                r'(?:\$|€|£|PLN\s*)?\b(\d+(?:[.,]\d+)?)\s*(?:billion|million|mld|mln|bln|trillion|[BM]\b)',
+                r'(?:\$|€|£|PLN\s*)?(?<![A-Za-z0-9])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)\s*(?:billion|million|trillion|mld|mln|bln|bn|mn|tn|[BMT])(?![A-Za-z0-9])',
                 stage1_text,
                 re.IGNORECASE,
             )

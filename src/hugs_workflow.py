@@ -511,7 +511,7 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
 
     text = analysis_text
     key_highlights = extract_key_highlights(analysis_text)
-    badge = " ⚠️ [RAW DRAFT: EDITOR FAILED]"
+    badge = f" {brain.FALLBACK_BADGE}"
 
     # 1. Секция DRAFT 1 (Digest)
     d1_pattern = re.compile(
@@ -545,6 +545,11 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
                 d1_with_footer = f"{edited_d1}\n\n" + "\n".join(footer_parts) if footer_parts else edited_d1
                 text = text[:m1.start(2)] + d1_with_footer + "\n\n" + text[m1.end(2):]
                 brain.inspect_and_collect_flagged_phrases(edited_d1, "DRAFT 1 — DIGEST")
+            else:
+                log.warning("Hugs DRAFT 1 EDITOR FAILED: %s", d1_err or "пустой ответ модели редактора")
+                header = m1.group(1).rstrip("\n") + badge + "\n\n"
+                text = text[:m1.start(1)] + header + raw_d1 + "\n\n" + text[m1.end(2):]
+                brain.inspect_and_collect_flagged_phrases(raw_d1, "DRAFT 1 — DIGEST")
 
     # 2. Секция DRAFT 2 (Single Topic)
     d2_pattern = re.compile(
@@ -577,6 +582,11 @@ def humanize_hugs_briefing(analysis_text: str, posts: list[HugsPost] | None = No
                 d2_with_footer = f"{edited_d2}\n\n" + "\n".join(footer_parts) if footer_parts else edited_d2
                 text = text[:m2.start(2)] + d2_with_footer + ("\n" if not d2_with_footer.endswith("\n") else "") + text[m2.end(2):]
                 brain.inspect_and_collect_flagged_phrases(edited_d2, "DRAFT 2 — SINGLE TOPIC")
+            else:
+                log.warning("Hugs DRAFT 2 EDITOR FAILED: %s", d2_err or "пустой ответ модели редактора")
+                header = m2.group(1).rstrip("\n") + badge + "\n\n"
+                text = text[:m2.start(1)] + header + raw_d2 + ("\n" if not raw_d2.endswith("\n") else "") + text[m2.end(2):]
+                brain.inspect_and_collect_flagged_phrases(raw_d2, "DRAFT 2 — SINGLE TOPIC")
 
     return text
 

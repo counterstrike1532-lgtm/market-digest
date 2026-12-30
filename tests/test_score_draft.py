@@ -529,3 +529,62 @@ def test_banned_openers_and_lint_style_ticks_ranges_and_clean_text():
         "Dividend payout ratios fell to 25% as capital spending absorbed operating cash flow."
     )
     assert score_draft.lint_style_ticks(clean) == []
+
+
+# ---------------------------------------------------------------- Fix 1 & 2: suffixes, commas, em-dash ranges, truncation
+
+@pytest.mark.parametrize(
+    "stage1,stage2",
+    [
+        ("The EU budget totals €1.58tn over 7 years.", "The EU budget totals €1.58 trillion over seven years."),
+        ("Prada paid €1.25bn for Versace.", "Prada paid €1.25 billion for Versace."),
+        ("Combined net debt hit $104bn.", "Combined net debt hit $104 billion."),
+        ("Combined net debt hit $104 billion.", "Combined net debt hit $104bn."),
+        ("Advisory fees reached $53mn.", "Advisory fees reached $53 million."),
+        ("Nscale paused its 8GW campus.", "Nscale paused its 8 GW campus."),
+        ("Interest coverage fell from 3.8x to 2.4x.", "Interest coverage fell from 3.8 times to 2.4 times."),
+        ("The deficit widened to $1.8T, lifting yields.", "The deficit widened to $1.8 trillion, lifting yields."),
+        ("Minimum duties apply per 1,000 sticks.", "Minimum duties apply per 1000 sticks."),
+        ("Gold peaked near $5,500 an ounce.", "Gold peaked near $5500 an ounce."),
+        ("Spending rises over 2028—34.", "Spending rises from 2028 to 2034."),
+        ("Spending rises over 2028-34.", "Spending rises between 2028 and 2034."),
+        ("Maturities span 18 months across 12 banks.", "Maturities span eighteen months across twelve banks."),
+        ("Spreads widened 50 bps.", "Spreads widened 0.5%."),
+        ("• <b><b>1. First:</b></b> Debt hit $10B.\n• <b><b>2. Second:</b></b> Yields hit 5%.",
+         "1. First: Debt hit $10 billion.\n2. Second: Yields hit 5%."),
+    ],
+)
+def test_check_number_preservation_extended_formats(stage1, stage2):
+    ok, msg = score_draft.check_number_preservation(stage1, stage2)
+    assert ok is True, f"Expected PASS for {stage1!r} -> {stage2!r}, got {msg}"
+
+
+def test_check_number_preservation_rejects_real_mutation_with_suffixes():
+    ok_mut, msg_mut = score_draft.check_number_preservation(
+        "Prada paid €1.25bn for Versace.",
+        "Prada paid €2.25 billion for Versace.",
+    )
+    assert ok_mut is False
+    assert "1.25" in msg_mut
+
+    ok_lost, msg_lost = score_draft.check_number_preservation(
+        "Total debt hit $104bn against $53mn in fees.",
+        "Total debt hit $104bn.",
+    )
+    assert ok_lost is False
+    assert "53" in msg_lost
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Total debt reached $10 billion.</b>",
+        "Margins remain tight.</b></i>",
+        "Managers called it \u201ccost discipline.\u201d",
+        "Analysts flagged \u2018refinancing risk.\u2019",
+        "They called it 'a funding gap.'",
+    ],
+)
+def test_check_truncation_allows_trailing_html_and_typographic_quotes(text):
+    ok, msg = score_draft.check_truncation(text, text.lower())
+    assert ok is True, f"Expected PASS for {text!r}, got {msg}"

@@ -131,12 +131,13 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
             gen["responseMimeType"] = "application/json"
         if no_thinking and not model.startswith("gemini-3"):
             gen["thinkingConfig"] = {"thinkingBudget": 0}
+        use_system_instruction = bool(system_instruction)
 
         attempt = 0
         while attempt < max_attempts:
             attempt += 1
             body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen}
-            if system_instruction:
+            if use_system_instruction:
                 body["systemInstruction"] = {"parts": [{"text": system_instruction}]}
             try:
                 r = requests.post(API.format(model=model),
@@ -164,9 +165,9 @@ def _call(prompt: str, as_json: bool = False, temperature: float = 0.7,
                         gen.pop("responseMimeType")
                         attempt -= 1
                         continue
-                    if "systemInstruction" in body:
+                    if use_system_instruction:
                         log.warning("%s: 400, снимаю systemInstruction. Ответ: %s", model, detail)
-                        body.pop("systemInstruction")
+                        use_system_instruction = False
                         attempt -= 1
                         continue
                     log.warning("%s: 400 без вариантов упрощения. Ответ: %s", model, detail)
@@ -1277,24 +1278,70 @@ Strictly obey word limits ({ '105-115 words' if draft_type == 'single' else '115
 
 [TARGET EDITED POST]:"""
 
+    def _validate_edited(candidate: str) -> tuple[bool, bool, str, bool, str, bool, str]:
+        ok_trunc, trunc_msg = score_draft.check_truncation(candidate, candidate.lower())
+        if len(candidate.split()) >= 50 or len(clean_draft.split()) >= 50:
+            ok_len, len_msg = score_draft.check_length(candidate, candidate.lower(), shape=draft_type)
+        else:
+            ok_len, len_msg = True, "short test draft"
+        ok_nums, num_msg = score_draft.check_number_preservation(clean_draft, candidate)
+        return (ok_trunc and ok_len and ok_nums), ok_trunc, trunc_msg, ok_len, len_msg, ok_nums, num_msg
+
+    def _clean_edited(raw_resp: str) -> str:
+        text = raw_resp.strip()
+        return re.sub(r"^```(?:markdown|text)?\s*|\s*```$", "", text, flags=re.MULTILINE).strip()
+
     try:
         # Вызов Gemini API через существующий в brain.py клиент
         # Используем температуру 0.25 для строгого следования стилю без галлюцинаций
         response = call_gemini_api(prompt, system_instruction=EDITOR_HUMANIZER_PROMPT, temperature=0.25)
-        edited_text = response.strip()
-        edited_text = re.sub(r"^```(?:markdown|text)?\s*|\s*```$", "", edited_text, flags=re.MULTILINE).strip()
+        edited_text = _clean_edited(response)
         if edited_text:
-            ok_trunc, trunc_msg = score_draft.check_truncation(edited_text, edited_text.lower())
-            if len(edited_text.split()) >= 50 or len(clean_draft.split()) >= 50:
-                ok_len, len_msg = score_draft.check_length(edited_text, edited_text.lower(), shape=draft_type)
-            else:
-                ok_len, len_msg = True, "short test draft"
-            ok_nums, num_msg = score_draft.check_number_preservation(clean_draft, edited_text)
-
-            if ok_trunc and ok_len and ok_nums:
+            all_ok, ok_trunc, trunc_msg, ok_len, len_msg, ok_nums, num_msg = _validate_edited(edited_text)
+            if all_ok:
                 return edited_text
-            else:
+
+            is_real_draft = len(edited_text.split()) >= 50 or len(clean_draft.split()) >= 50
+            if not is_real_draft:
                 _last_editor_error = f"validation failed (trunc={ok_trunc}, len={len_msg}, nums={num_msg})"
+                logger.warning("Editor pass %s, using raw draft with badge", _last_editor_error)
+            else:
+                # Один корректирующий повтор при провале локальной валидации (не при API-сбоях)
+                issues: list[str] = []
+                if not ok_len:
+                    target_range = "105-115 words (allowable 95-135)" if draft_type == "single" else "115-125 words (allowable 105-140)"
+                    issues.append(f"- Length check failed ({len_msg}). Rewrite to strictly {target_range}.")
+                if not ok_nums:
+                    issues.append(f"- Number preservation failed ({num_msg}). Restore every missing figure from the raw draft verbatim.")
+                if not ok_trunc:
+                    issues.append(f"- Closing punctuation check failed ({trunc_msg}). End with complete sentence punctuation (. or !).")
+
+                retry_prompt = (
+                    "Your previous edited draft failed automated validation. Fix ONLY the listed issues "
+                    "while keeping the exact author voice, structure, and facts. Return ONLY the corrected post.\n\n"
+                    "ISSUES TO FIX:\n" + "\n".join(issues) + "\n\n"
+                    f"[RAW INPUT DRAFT]:\n{clean_draft}\n\n"
+                    f"[PREVIOUS EDITED ATTEMPT]:\n{edited_text}\n\n"
+                    "[CORRECTED POST]:"
+                )
+                logger.info(
+                    "Editor pass validation failed (trunc=%s, len=%s, nums=%s), retrying once",
+                    ok_trunc, len_msg, num_msg,
+                )
+                try:
+                    retry_resp = call_gemini_api(retry_prompt, system_instruction=EDITOR_HUMANIZER_PROMPT, temperature=0.2)
+                    retry_text = _clean_edited(retry_resp)
+                    if retry_text:
+                        r_all_ok, r_ok_trunc, _r_trunc_msg, _r_ok_len, r_len_msg, _r_ok_nums, r_num_msg = _validate_edited(retry_text)
+                        if r_all_ok:
+                            _last_editor_error = None
+                            return retry_text
+                        _last_editor_error = f"validation failed after retry (trunc={r_ok_trunc}, len={r_len_msg}, nums={r_num_msg})"
+                    else:
+                        _last_editor_error = "пустой ответ модели редактора (retry)"
+                except Exception as retry_exc:
+                    retry_err = " ".join(str(retry_exc).split())
+                    _last_editor_error = f"retry error ({retry_err}); initial: trunc={ok_trunc}, len={len_msg}, nums={num_msg}"
                 logger.warning("Editor pass %s, using raw draft with badge", _last_editor_error)
         else:
             _last_editor_error = "пустой ответ модели редактора"

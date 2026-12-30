@@ -659,20 +659,34 @@ def main() -> int:
                 raw_blocks = verify.parse_drafts(drafts)
                 if raw_blocks:
                     critiqued_blocks = []
-                    for b in raw_blocks:
+                    for idx_b, b in enumerate(raw_blocks, 1):
                         raw_shape = (b.get("type") or b.get("shape") or "single").strip().lower()
                         draft_type = "digest" if "digest" in raw_shape else "single"
                         orig_body = b.get("body", "")
-                        edited_body = _fix_glued_punctuation(
-                            brain.edit_and_humanize_draft(orig_body, draft_type=draft_type))
-                        if brain.FALLBACK_BADGE in edited_body:
-                            b["_editor_failed"] = True
-                            b["body"] = edited_body.replace(brain.FALLBACK_BADGE, "").strip()
-                        elif edited_body:
-                            b["body"] = edited_body
-                        else:
+                        try:
+                            edited_body = _fix_glued_punctuation(
+                                brain.edit_and_humanize_draft(orig_body, draft_type=draft_type))
+                        except Exception as exc:
+                            err_msg = " ".join(str(exc).split())
                             b["_editor_failed"] = True
                             b["body"] = orig_body
+                            log.warning("Main DRAFT %d EDITOR FAILED (%s): %s",
+                                        idx_b, draft_type, err_msg)
+                        else:
+                            if brain.FALLBACK_BADGE in edited_body:
+                                b["_editor_failed"] = True
+                                b["body"] = edited_body.replace(brain.FALLBACK_BADGE, "").strip()
+                                log.warning("Main DRAFT %d EDITOR FAILED (%s): %s",
+                                            idx_b, draft_type,
+                                            brain.last_editor_error() or "неизвестная ошибка редактора")
+                            elif edited_body:
+                                b["body"] = edited_body
+                            else:
+                                b["_editor_failed"] = True
+                                b["body"] = orig_body
+                                log.warning("Main DRAFT %d EDITOR FAILED (%s): %s",
+                                            idx_b, draft_type,
+                                            brain.last_editor_error() or "пустой ответ модели редактора")
                         critiqued_blocks.append(b)
                         editor_failed_flags.append(bool(b.get("_editor_failed")))
 

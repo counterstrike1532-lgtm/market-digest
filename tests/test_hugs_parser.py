@@ -624,3 +624,32 @@ def test_humanize_hugs_briefing_appends_nonblocking_style_flags(monkeypatch):
 
     assert "⚠️ STYLE FLAGS:" not in d2_part
     assert "POST · цифры 3/3 ✅" in d2_part
+
+
+def test_hugs_editor_empty_response_adds_badge_and_logs(monkeypatch, caplog):
+    import logging
+    from src.hugs_workflow import humanize_hugs_briefing
+
+    sample_briefing = (
+        "📌 <b>KEY HIGHLIGHTS</b>\n\n"
+        "• Story 1 [Bloomberg]\n\n"
+        "───────────────\n\n"
+        "📝 <b>DRAFT 1 — DIGEST</b> (110-130 words)\n\n"
+        "Raw digest body text.\n\n"
+        "───────────────\n\n"
+        "💡 <b>DRAFT 2 — SINGLE TOPIC</b> (100-120 words)\n\n"
+        "Raw single topic body text.\n"
+    )
+
+    monkeypatch.setattr(brain, "edit_and_humanize_draft", lambda *a, **kw: "")
+    monkeypatch.setattr(brain, "last_editor_error", lambda: None)
+    monkeypatch.setattr(brain, "inspect_and_collect_flagged_phrases", lambda *a, **kw: None)
+
+    with caplog.at_level(logging.WARNING):
+        out = humanize_hugs_briefing(sample_briefing)
+
+    assert out.count(brain.FALLBACK_BADGE) == 2
+    assert "Raw digest body text." in out
+    assert "Raw single topic body text." in out
+    assert "Hugs DRAFT 1 EDITOR FAILED: пустой ответ модели редактора" in caplog.text
+    assert "Hugs DRAFT 2 EDITOR FAILED: пустой ответ модели редактора" in caplog.text

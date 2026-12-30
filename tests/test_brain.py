@@ -1059,3 +1059,105 @@ def test_workflows_audit_cron_permissions_model_and_staggering():
     minutes_from_midnight.sort()
     for a, b in zip(minutes_from_midnight, minutes_from_midnight[1:]):
         assert (b - a) >= 30, f"Workflow schedules too close: {minutes_from_midnight}"
+
+
+# ---------------------------------------------------------------- Fix 2 & 3: editor 1-shot retry & 400 systemInstruction fix
+
+def _make_words(count: int, extra: str = "$10 billion.") -> str:
+    base = ["word"] * (count - len(extra.split()))
+    return " ".join(base) + " " + extra
+
+
+def test_edit_and_humanize_draft_retries_once_on_length_failure(monkeypatch):
+    raw = _make_words(105, "$10 billion.")
+    too_short = _make_words(85, "$10 billion.")
+    fixed = _make_words(105, "$10 billion.")
+    prompts = []
+
+    def fake_call_api(prompt, system_instruction=None, temperature=0.7, max_tokens=16384):
+        prompts.append(prompt)
+        return too_short if len(prompts) == 1 else fixed
+
+    monkeypatch.setattr(brain, "call_gemini_api", fake_call_api)
+    res = brain.edit_and_humanize_draft(raw, draft_type="single")
+
+    assert res == fixed
+    assert brain.FALLBACK_BADGE not in res
+    assert brain.last_editor_error() is None
+    assert len(prompts) == 2
+    assert "Length check failed" in prompts[1]
+    assert "85" in prompts[1]
+
+
+def test_edit_and_humanize_draft_retries_once_on_number_preservation_failure(monkeypatch):
+    raw = _make_words(100, "$125 billion and 18%.")
+    dropped_num = _make_words(100, "18%.")
+    restored = _make_words(100, "$125 billion and 18%.")
+    prompts = []
+
+    def fake_call_api(prompt, system_instruction=None, temperature=0.7, max_tokens=16384):
+        prompts.append(prompt)
+        return dropped_num if len(prompts) == 1 else restored
+
+    monkeypatch.setattr(brain, "call_gemini_api", fake_call_api)
+    res = brain.edit_and_humanize_draft(raw, draft_type="single")
+
+    assert res == restored
+    assert brain.FALLBACK_BADGE not in res
+    assert brain.last_editor_error() is None
+    assert len(prompts) == 2
+    assert "Number preservation failed" in prompts[1]
+    assert "125" in prompts[1]
+
+
+def test_edit_and_humanize_draft_falls_back_after_retry_also_fails(monkeypatch):
+    raw = _make_words(105, "$10 billion.")
+    too_short = _make_words(80, "$10 billion.")
+    calls = []
+
+    def fake_call_api(prompt, system_instruction=None, temperature=0.7, max_tokens=16384):
+        calls.append(prompt)
+        return too_short
+
+    monkeypatch.setattr(brain, "call_gemini_api", fake_call_api)
+    res = brain.edit_and_humanize_draft(raw, draft_type="single")
+
+    assert len(calls) == 2
+    assert res.startswith(brain.FALLBACK_BADGE)
+    assert raw in res
+    err = brain.last_editor_error()
+    assert err is not None and "validation failed after retry" in err
+
+
+def test_edit_and_humanize_draft_does_not_retry_on_api_exception(monkeypatch):
+    raw = _make_words(105, "$10 billion.")
+    calls = []
+
+    def fake_call_api(*a, **kw):
+        calls.append(1)
+        raise RuntimeError("HTTP 503 service unavailable")
+
+    monkeypatch.setattr(brain, "call_gemini_api", fake_call_api)
+    res = brain.edit_and_humanize_draft(raw, draft_type="single")
+
+    assert len(calls) == 1
+    assert res.startswith(brain.FALLBACK_BADGE)
+    assert "503" in (brain.last_editor_error() or "")
+
+
+def test_call_400_strips_system_instruction_without_infinite_loop(monkeypatch):
+    monkeypatch.setattr(brain, "MODELS", ["gemini-2.5-flash"])
+    seen_bodies = []
+
+    def fake_post(url, **kw):
+        body = kw["json"]
+        seen_bodies.append("systemInstruction" in body)
+        if "systemInstruction" in body:
+            return FakeResponse(400, text="systemInstruction not supported")
+        return _ok("ok without systemInstruction")
+
+    monkeypatch.setattr(brain.requests, "post", fake_post)
+    result = brain._call("prompt", system_instruction="Be concise.")
+
+    assert result == "ok without systemInstruction"
+    assert seen_bodies == [True, False]
