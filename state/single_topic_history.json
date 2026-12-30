@@ -1,14 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23T20:44:33.584820+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Carl",
-      "Icahn"
-    ],
-    "headline": "Carl Icahn faces a looming $1.4 billion debt maturity in May 2027 for his investment vehicle after years of compounding hedging losses."
-  },
-  {
     "timestamp": "2026-12-24T12:23:03.083850+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -142,5 +133,16 @@
       "Zuckerberg"
     ],
     "headline": "Meta is issuing non-voting shares to existing investors on January 19 to fund aggressive infrastructure spending without diluting Mark Zuckerberg's voting control."
+  },
+  {
+    "timestamp": "2026-12-30T21:26:50.826844+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "International",
+      "Monetary",
+      "Fund",
+      "Ukrainian"
+    ],
+    "headline": "European financial institutions face mounting asset quality pressures under severe macroeconomic stress tests."
   }
 ]

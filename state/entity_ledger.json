@@ -342,5 +342,21 @@
     "value": "3.8 billion",
     "numeric_value": 3800000000.0,
     "date": "2026-12-30"
+  },
+  {
+    "entity": "Wider",
+    "metric": "yield",
+    "period": "",
+    "value": "10",
+    "numeric_value": 10.0,
+    "date": "2026-12-30"
+  },
+  {
+    "entity": "Wider",
+    "metric": "yield",
+    "period": "",
+    "value": "5.07%",
+    "numeric_value": 5.07,
+    "date": "2026-12-30"
   }
 ]
