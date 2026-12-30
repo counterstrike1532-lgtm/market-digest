@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23T12:14:49.734042+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Salesforce"
-    ],
-    "headline": "Salesforce announced plans to charge between 1 and 10 cents for every autonomous agent action starting in February."
-  },
-  {
     "timestamp": "2026-12-23T15:06:59.366436+00:00",
     "pipeline": "ft",
     "entities": [
@@ -136,5 +128,17 @@
       "Russell"
     ],
     "headline": "Low-rated corporate borrowers face a severe refinancing wall as $2.1 trillion in debt matures through 2030."
+  },
+  {
+    "timestamp": "2026-12-30T12:46:21.481050+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Union",
+      "Russian",
+      "Arctic",
+      "Asian",
+      "LNG"
+    ],
+    "headline": "European energy markets face an immediate supply contraction as the European Union implements a full ban on Russian liquefied natural gas imports starting January 2027."
   }
 ]
