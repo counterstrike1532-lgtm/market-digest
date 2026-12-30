@@ -1,45 +1,5 @@
 [
   {
-    "entity": "Equities",
-    "metric": "yield",
-    "period": "",
-    "value": "45",
-    "numeric_value": 45.0,
-    "date": "2026-12-15"
-  },
-  {
-    "entity": "Oracle",
-    "metric": "capex",
-    "period": "quarterly",
-    "value": "$31 billion",
-    "numeric_value": 31000000000.0,
-    "date": "2026-12-15"
-  },
-  {
-    "entity": "Cloud",
-    "metric": "revenue",
-    "period": "",
-    "value": "146%",
-    "numeric_value": 146.0,
-    "date": "2026-12-15"
-  },
-  {
-    "entity": "Cloud",
-    "metric": "backlog",
-    "period": "",
-    "value": "$664 billion",
-    "numeric_value": 664000000000.0,
-    "date": "2026-12-15"
-  },
-  {
-    "entity": "SoftBank",
-    "metric": "debt",
-    "period": "",
-    "value": "25",
-    "numeric_value": 25.0,
-    "date": "2026-12-15"
-  },
-  {
     "entity": "Oracle",
     "metric": "revenue",
     "period": "quarterly",
@@ -366,5 +326,21 @@
     "value": "$150 billion",
     "numeric_value": 150000000000.0,
     "date": "2026-12-29"
+  },
+  {
+    "entity": "Persistent",
+    "metric": "profit",
+    "period": "",
+    "value": "$100",
+    "numeric_value": 100.0,
+    "date": "2026-12-30"
+  },
+  {
+    "entity": "Russian",
+    "metric": "revenue",
+    "period": "annual",
+    "value": "3.8 billion",
+    "numeric_value": 3800000000.0,
+    "date": "2026-12-30"
   }
 ]

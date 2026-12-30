@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-23T15:06:59.366436+00:00",
-    "pipeline": "ft",
-    "entities": [
-      "Reserve"
-    ],
-    "headline": "Fed funds rate targets and market tightening expectations"
-  },
-  {
     "timestamp": "2026-12-23T20:44:33.584820+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -140,5 +132,15 @@
       "LNG"
     ],
     "headline": "European energy markets face an immediate supply contraction as the European Union implements a full ban on Russian liquefied natural gas imports starting January 2027."
+  },
+  {
+    "timestamp": "2026-12-30T18:29:14.958019+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Meta",
+      "Mark",
+      "Zuckerberg"
+    ],
+    "headline": "Meta is issuing non-voting shares to existing investors on January 19 to fund aggressive infrastructure spending without diluting Mark Zuckerberg's voting control."
   }
 ]
