@@ -1303,5 +1303,23 @@
       "This dynamic leaves"
     ],
     "context_snippet": "European financial institutions face mounting asset quality pressures under severe macroeconomic stress tests. \n\nAccording to International Monetary Fund projections, 28 out of 59 Ukrainian commercial banks risk breaching capital adequacy requirements during severe economic shocks. Under a prolonged..."
+  },
+  {
+    "date": "2026-12-31",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "Hawk-Dove Meter"
+    ],
+    "context_snippet": "Geopolitical disruptions and tighter monetary conditions are raising operating expenses across industrial supply chains:\n\n1. Mining restart hurdles: US military strikes on Havana sparked speculative rallies in shares like Sherritt International, despite its primary joint-venture nickel mine sitting..."
+  },
+  {
+    "date": "2026-12-31",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "Broadcom is extending up to $15.7 billion in vendor credit",
+      "establishes a closed loop",
+      "Tying equipment monetization directly to the end customer liquidity leaves chip suppliers exposed"
+    ],
+    "context_snippet": "Broadcom is extending up to $15.7 billion in vendor credit to Oracle so the database giant can purchase its new Jalapeño artificial intelligence chips.\n\nUnder this transaction, Oracle will use the borrowed capital to acquire hardware and lease the server capacity back to OpenAI. The arrangement esta..."
   }
 ]
