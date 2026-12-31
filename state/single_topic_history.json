@@ -1,16 +1,5 @@
 [
   {
-    "timestamp": "2026-12-24T20:40:45.971734+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "CoreWeave",
-      "SpaceX",
-      "Credit",
-      "Oracle"
-    ],
-    "headline": "Credit markets are demanding significantly higher risk premiums from enterprise infrastructure providers as capital expenditure outlays accelerate."
-  },
-  {
     "timestamp": "2026-12-25T12:08:14.675805+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -147,5 +136,14 @@
       "Oracle"
     ],
     "headline": "Broadcom is stepping in to finance up to $15.7 billion of hardware purchases for Oracle."
+  },
+  {
+    "timestamp": "2026-12-31T21:25:48.455433+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "Japan",
+      "Treasuries"
+    ],
+    "headline": "Japan's nine largest life insurers cut their foreign asset hedging ratio to 43.3%, marking the lowest level recorded since 2011."
   }
 ]

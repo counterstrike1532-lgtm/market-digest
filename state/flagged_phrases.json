@@ -1333,5 +1333,26 @@
       "strains capital adequacy"
     ],
     "context_snippet": "Broadcom is stepping in to finance up to $15.7 billion of hardware purchases for Oracle.\n\nUnder the arrangement, Broadcom provides the capital for Oracle to acquire custom AI processors, which Oracle then leases out to OpenAI. The software provider uses the generated rental proceeds to service its d..."
+  },
+  {
+    "date": "2026-12-31",
+    "draft_title": "DRAFT 1 — DIGEST",
+    "flagged_phrases": [
+      "corporate margin profiles and capital allocation",
+      "circular credit exposure",
+      "capital allocation pressures"
+    ],
+    "context_snippet": "Rising structural input costs and tightening monetary conditions are forcing a re-evaluation of corporate margin profiles and capital allocation. \n\n• <b>[AI Vendor Financing]</b> — Broadcom extended a $15.7 billion debt facility to Oracle to fund custom chip purchases, creating circular credit expos..."
+  },
+  {
+    "date": "2026-12-31",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "surging cost of currency protection rendered hedging economically unviable",
+      "institutional allocators are absorbing unhedged currency exposure",
+      "anchor of support",
+      "structural duration risk to cross-border capital flows"
+    ],
+    "context_snippet": "Japan's nine largest life insurers cut their foreign asset hedging ratio to 43.3%, marking the lowest level recorded since 2011. \n\nThe surging cost of currency protection rendered hedging economically unviable as 10-year US Treasuries yield below 2% on a hedged basis, trailing domestic Japanese sove..."
   }
 ]
