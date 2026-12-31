@@ -1321,5 +1321,17 @@
       "Tying equipment monetization directly to the end customer liquidity leaves chip suppliers exposed"
     ],
     "context_snippet": "Broadcom is extending up to $15.7 billion in vendor credit to Oracle so the database giant can purchase its new Jalapeño artificial intelligence chips.\n\nUnder this transaction, Oracle will use the borrowed capital to acquire hardware and lease the server capacity back to OpenAI. The arrangement esta..."
+  },
+  {
+    "date": "2026-12-31",
+    "draft_title": "DRAFT 2 — SINGLE TOPIC",
+    "flagged_phrases": [
+      "ties hardware sales directly to customer cash flow generation",
+      "accelerates initial deployment without heavy upfront cash outlays",
+      "concentrates counterparty risk",
+      "delayed debt recovery while holding the underlying infrastructure inventory",
+      "strains capital adequacy"
+    ],
+    "context_snippet": "Broadcom is stepping in to finance up to $15.7 billion of hardware purchases for Oracle.\n\nUnder the arrangement, Broadcom provides the capital for Oracle to acquire custom AI processors, which Oracle then leases out to OpenAI. The software provider uses the generated rental proceeds to service its d..."
   }
 ]
