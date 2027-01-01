@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25T17:48:29.547056+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Texas"
-    ],
-    "headline": "Texas power connection requests have reached 474 gigawatts, driven largely by new data center applications."
-  },
-  {
     "timestamp": "2026-12-25T20:35:49.252056+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -145,5 +137,14 @@
       "QNX"
     ],
     "headline": "BlackBerry recorded a notable operational expansion as its automotive software division achieved record revenue alongside substantial future royalty commitments."
+  },
+  {
+    "timestamp": "2027-01-01T18:53:28.939718+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "BlackBerry",
+      "QNX"
+    ],
+    "headline": "BlackBerry demonstrated strong operational momentum as its QNX automotive software division generated a record $92.7 million in annual revenue, marking a 35% year-over-year increas"
   }
 ]

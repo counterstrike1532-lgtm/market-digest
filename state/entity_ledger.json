@@ -310,5 +310,21 @@
     "value": "9.64 trillion",
     "numeric_value": 9640000000000.0,
     "date": "2027-01-01"
+  },
+  {
+    "entity": "Ten",
+    "metric": "yield",
+    "period": "",
+    "value": "5.2%",
+    "numeric_value": 5.2,
+    "date": "2027-01-01"
+  },
+  {
+    "entity": "QNX",
+    "metric": "revenue",
+    "period": "annual",
+    "value": "$92.7 million",
+    "numeric_value": 92700000.0,
+    "date": "2027-01-01"
   }
 ]
