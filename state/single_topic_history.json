@@ -1,14 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25T12:08:14.675805+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Connection",
-      "Texas"
-    ],
-    "headline": "Connection queues for Texas data centers hit 474 gigawatts, exceeding the state's record peak power consumption by five times."
-  },
-  {
     "timestamp": "2026-12-25T17:48:29.547056+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -145,5 +136,14 @@
       "Treasuries"
     ],
     "headline": "Japan's nine largest life insurers cut their foreign asset hedging ratio to 43.3%, marking the lowest level recorded since 2011."
+  },
+  {
+    "timestamp": "2027-01-01T13:36:10.110111+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "BlackBerry",
+      "QNX"
+    ],
+    "headline": "BlackBerry recorded a notable operational expansion as its automotive software division achieved record revenue alongside substantial future royalty commitments."
   }
 ]
