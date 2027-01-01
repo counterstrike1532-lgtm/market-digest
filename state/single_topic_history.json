@@ -1,15 +1,5 @@
 [
   {
-    "timestamp": "2026-12-25T20:35:49.252056+00:00",
-    "pipeline": "hugs",
-    "entities": [
-      "Grid",
-      "Horowitz",
-      "Texas"
-    ],
-    "headline": "Grid connection queues and power supply constraints are emerging as primary bottlenecks for artificial intelligence expansion."
-  },
-  {
     "timestamp": "2026-12-28T14:09:03.972908+00:00",
     "pipeline": "hugs",
     "entities": [
@@ -146,5 +136,17 @@
       "QNX"
     ],
     "headline": "BlackBerry demonstrated strong operational momentum as its QNX automotive software division generated a record $92.7 million in annual revenue, marking a 35% year-over-year increas"
+  },
+  {
+    "timestamp": "2027-01-01T21:42:27.337757+00:00",
+    "pipeline": "hugs",
+    "entities": [
+      "McMoRan",
+      "White",
+      "House",
+      "Section",
+      "United"
+    ],
+    "headline": "The White House introduced a 15 percent import tariff on refined copper under Section 232, with the duty scheduled to double to 30 percent next year."
   }
 ]
